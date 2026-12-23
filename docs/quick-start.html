@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>快速开始 — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="下载安装易趋灵犀，完成首次启动、登录与模型接入。">
+  <meta property="og:title" content="快速开始 — 文档中心 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="下载安装易趋灵犀，完成首次启动、登录与模型接入。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+  <link rel="stylesheet" href="pygments.css?v=20261223c">
+  <link rel="stylesheet" href="docs.css?v=20261223c">
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="index.html" class="active" aria-current="page">文档</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container docs-container">
+      <nav class="breadcrumb docs-crumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+        <a href="index.html">文档中心</a><span aria-hidden="true">/</span>
+        <a href="index.html#cat-start">快速上手</a><span aria-hidden="true">/</span>
+        <span>快速开始</span>
+      </nav>
+
+      <div class="docs-layout">
+        <aside class="docs-sidebar" id="docsSidebar" aria-label="文档导航">
+          <div class="docs-sidebar-head">
+            <span>文档目录</span>
+            <button class="docs-sidebar-close" type="button" id="docsSidebarClose" aria-label="关闭文档目录">×</button>
+          </div>
+      <nav class="docs-nav" aria-label="文档目录">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">快速上手</div>
+          <ul>
+            <li><a class="is-active" aria-current="page" href="quick-start.html">快速开始</a></li>
+            <li><a href="model-config.html">模型接入</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">扩展开发</div>
+          <ul>
+            <li><a href="plugin-guide.html">插件开发指南</a></li>
+            <li><a href="plugin-python.html">Python 插件示例</a></li>
+            <li><a href="plugin-node.html">Node 插件示例</a></li>
+            <li><a href="plugin-java.html">Java 插件示例</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">集成与 API</div>
+          <ul>
+            <li><a href="mcp.html">MCP 接入指南（独立版）</a></li>
+            <li><a href="mcp-full.html">MCP 接入指南（完整版）</a></li>
+            <li><a href="oauth.html">MCP OAuth 2.1 接入说明</a></li>
+            <li><a href="cli.html">CLI 接入指南</a></li>
+            <li><a href="chat-event.html">ChatEvent 事件契约</a></li>
+            <li><a href="custom-api.html">自定义 API 工作流程</a></li>
+            <li><a href="ai-engine.html">AI 引擎接入文档</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">部署实施</div>
+          <ul>
+            <li><a href="ollama.html">Ollama 本地模型实施手册</a></li>
+            <li><a href="docker.html">Docker 服务实施手册</a></li>
+            <li><a href="deploy-config.html">部署推荐配置</a></li>
+            <li><a href="s3.html">对象存储（S3 兼容）实施手册</a></li>
+            <li><a href="im.html">IM 接入手册（钉钉 / 飞书）</a></li>
+            <li><a href="capability-import.html">AI 能力包导入实施手册</a></li>
+            <li><a href="config-templates.html">部署配置模板</a></li>
+          </ul>
+        </div>
+      </nav>
+        </aside>
+        <div class="docs-backdrop" id="docsBackdrop"></div>
+
+        <article class="docs-article">
+          <header class="docs-article-head">
+            <div class="docs-article-meta">
+              <span class="doc-badge ed-standalone">独立版</span>
+              <span class="docs-cat-pill">快速上手</span>
+            </div>
+            <h1>快速开始</h1>
+            <p class="docs-article-desc">下载安装易趋灵犀，完成首次启动、登录与模型接入。</p>
+            <div class="docs-article-actions">
+              <button class="docs-menu-btn" type="button" id="docsMenuToggle" aria-controls="docsSidebar" aria-expanded="false">☰ 文档目录</button>
+              <a class="docs-dl" href="src/quick-start.md" download>下载 Markdown</a>
+            </div>
+          </header>
+
+          <div class="docs-content">
+<p>易趋灵犀（EasyTrack Mind）是易趋 EasyTrack 出品的个人独立版 AI 智能体工作台：基于易趋 AI 引擎 <code>et-ai</code>，以 GraalVM Native Image 编译为原生可执行文件，前端内嵌、SQLite 存储，无需安装 Java、Docker 或外部数据库。</p>
+<h2 id="1">1. 下载</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>平台</th>
+<th>文件</th>
+<th>下载</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows x64</td>
+<td><code>pm-ai-win-x64.zip</code></td>
+<td><a href="https://github.com/suyouwanggang/pm-ai/releases/latest/download/pm-ai-win-x64.zip">pm-ai-win-x64.zip</a></td>
+</tr>
+<tr>
+<td>Linux x64（glibc ≥ 2.34）</td>
+<td><code>pm-ai-linux-x64.tar.gz</code></td>
+<td><a href="https://github.com/suyouwanggang/pm-ai/releases/latest/download/pm-ai-linux-x64.tar.gz">pm-ai-linux-x64.tar.gz</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>下载后建议先按站点「校验」章节与仓库 <code>README.md</code> 核对 <code>SHA256SUMS.txt</code> 摘要与 GPG 签名。</p>
+<h2 id="2">2. 启动</h2>
+<h3 id="windows">Windows</h3>
+<ol>
+<li>解压 <code>pm-ai-win-x64.zip</code></li>
+<li>双击 <code>run.bat</code>（默认监听 8000，端口被占用时自动顺延到 8010）</li>
+<li>浏览器访问 <a href="http://localhost:8000/pm/">http://localhost:8000/pm/</a>，按页面提示登录并配置模型</li>
+</ol>
+<h3 id="linux">Linux</h3>
+<div class="codehilite"><pre><span></span><code>tar<span class="w"> </span>-xzf<span class="w"> </span>pm-ai-linux-x64.tar.gz
+<span class="nb">cd</span><span class="w"> </span>pm-ai-linux-x64
+./run.sh
+<span class="c1"># 浏览器访问 http://localhost:8000/pm/</span>
+</code></pre></div>
+
+<h2 id="3">3. 首次登录</h2>
+<ul>
+<li>首次启动时初始管理员账号会改为当前系统用户名（或保留 <code>admin</code>），默认密码 <code>admin123</code>，首次登录会提示修改。</li>
+<li>登录后进入对话页。尚未配置模型时，对话页会提示先到「管理后台 → 模型接入」添加模型。</li>
+</ul>
+<h2 id="4">4. 接入模型</h2>
+<p>易趋灵犀随包不携带任何供应商密钥。请按<a href="./model-config.html">模型接入</a>准备接口地址、模型代码与 API Key，然后在「管理后台 → 模型接入」注册模型并点击「测试一下」验证，测试通过后即可回到对话页开始使用。</p>
+<h2 id="5">5. 本地数据与授权</h2>
+<ul>
+<li>服务默认仅监听本机；SQLite 数据库与本机工作目录可整体备份、可迁移。</li>
+<li>API Key 保存在本机配置中，不随安装包分发，也不要在对话、截图或仓库里公开。</li>
+<li>包内附带通用试用授权 <code>license/license.lic</code>，不绑定机器，有效期以包内说明为准；到期或需要正式授权时，联系发布者获取正式授权文件并替换程序目录 <code>license/</code> 下的 <code>license.lic</code>。</li>
+</ul>
+<h2 id="_1">后续阅读</h2>
+<ul>
+<li><a href="./model-config.html">模型接入</a>：配置字段、接入步骤与测试验证</li>
+<li><a href="./plugin-guide.html">插件开发指南</a>：用插件扩展工具、拦截器与 API 钩子</li>
+<li><a href="./mcp.html">MCP 接入指南（独立版）</a>：把独立版 MCP 服务接入外部 AI 客户端</li>
+</ul>
+          </div>
+
+          <nav class="docs-pager-nav" aria-label="上下篇">
+            <span class="docs-pager is-empty" aria-hidden="true"></span>
+            <a class="docs-pager next" href="model-config.html"><span>下一篇</span><strong>模型接入</strong></a>
+          </nav>
+        </article>
+
+      <aside class="docs-toc" aria-label="本页目录">
+        <div class="docs-toc-title">本页目录</div>
+        <ul class="docs-toc-list"><li><a href="#1">1. 下载</a></li><li><a href="#2">2. 启动</a><ul class="docs-toc-list"><li><a href="#windows">Windows</a></li><li><a href="#linux">Linux</a></li></ul></li><li><a href="#3">3. 首次登录</a></li><li><a href="#4">4. 接入模型</a></li><li><a href="#5">5. 本地数据与授权</a></li><li><a href="#_1">后续阅读</a></li></ul>
+      </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="index.html">文档中心</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="docs.js?v=20261223c" defer></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>
