@@ -83,16 +83,26 @@
       <div class="container feature-layout">
         <article class="feature-main">
           
-      <figure class="shot-card">
+      <figure class="shot-card shot-carousel" data-shot-carousel tabindex="0" aria-label="特性截图轮播">
         <div class="shot-window">
           <div class="shot-bar" aria-hidden="true">
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            <span class="shot-url">127.0.0.1:8000/pm/</span>
-            <span class="shot-tag">真实界面</span>
+            <span class="shot-url" data-shot-url>github.com/suyouwanggang/pm-ai/releases/tag/v1.0.0</span>
+            <span class="shot-tag" data-shot-tag>Release 页面</span>
+            <span class="shot-count" data-shot-count aria-hidden="true">1 / 2</span>
           </div>
-          <img src="../assets/screens/login.webp" width="1440" height="900" alt="易趋灵犀登录入口：本地启动后的浏览器界面" loading="eager">
+          <div class="shot-viewport">
+            <div class="shot-slide is-active" data-shot-slide data-url="github.com/suyouwanggang/pm-ai/releases/tag/v1.0.0" data-tag="Release 页面" data-title="下载发布包" data-caption="每次发布提供 Windows x64 便携版（.zip）与 Linux x64（.tar.gz）两个压缩包，下载后解压即可运行。"><img src="../assets/screens/release.webp" width="1440" height="1000" alt="GitHub Release v1.0.0 页面：Windows x64 便携版与 Linux x64 压缩包下载链接，以及平台、文件、大小与 SHA-256 表格" loading="eager" decoding="async"></div>
+            <div class="shot-slide" data-shot-slide data-url="127.0.0.1:8000/pm/" data-tag="本地运行" data-title="解压即用的本地实例" data-caption="运行启动脚本后浏览器打开 127.0.0.1:8000/pm/ 即可使用，无需安装 JVM、Docker 或外部数据库。"><img src="../assets/screens/login.webp" width="1440" height="900" alt="易趋灵犀登录入口：本地启动后的浏览器界面" loading="lazy" decoding="async"></div>
+          </div>
+            <button class="shot-arrow prev" type="button" data-shot-prev aria-label="上一张"><span aria-hidden="true">‹</span></button>
+            <button class="shot-arrow next" type="button" data-shot-next aria-label="下一张"><span aria-hidden="true">›</span></button>
         </div>
-        <figcaption><strong>解压即用的本地实例</strong><span>下载解压后运行启动脚本，浏览器打开 127.0.0.1:8000/pm/ 即可使用，无需安装 JVM、Docker 或外部数据库。</span></figcaption>
+        <figcaption data-shot-caption><strong>下载发布包</strong><span>每次发布提供 Windows x64 便携版（.zip）与 Linux x64（.tar.gz）两个压缩包，下载后解压即可运行。</span></figcaption>
+        <div class="shot-thumbs" role="group" aria-label="截图缩略图">
+            <button class="shot-thumb is-active" type="button" data-shot-index="0" aria-label="查看第 1 张：下载发布包" aria-current="true"><img src="../assets/screens/release.webp" alt="" loading="lazy" decoding="async"></button>
+            <button class="shot-thumb" type="button" data-shot-index="1" aria-label="查看第 2 张：解压即用的本地实例"><img src="../assets/screens/login.webp" alt="" loading="lazy" decoding="async"></button>
+        </div>
       </figure>
     
           <div class="doc" id="doc">
@@ -189,6 +199,70 @@
       <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
     </div>
   </footer>
+
+  
+  <script>
+  (function () {
+    var root = document.querySelector("[data-shot-carousel]");
+    if (!root || !root.classList.contains("shot-carousel")) return;
+    var slides = Array.prototype.slice.call(root.querySelectorAll("[data-shot-slide]"));
+    var thumbs = Array.prototype.slice.call(root.querySelectorAll(".shot-thumb"));
+    var urlEl = root.querySelector("[data-shot-url]");
+    var tagEl = root.querySelector("[data-shot-tag]");
+    var countEl = root.querySelector("[data-shot-count]");
+    var capEl = root.querySelector("[data-shot-caption]");
+    var prev = root.querySelector("[data-shot-prev]");
+    var next = root.querySelector("[data-shot-next]");
+    var viewport = root.querySelector(".shot-viewport");
+    var cur = 0;
+    function show(n) {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle("is-active", i === cur); });
+      thumbs.forEach(function (t, i) {
+        var on = i === cur;
+        t.classList.toggle("is-active", on);
+        if (on) { t.setAttribute("aria-current", "true"); } else { t.removeAttribute("aria-current"); }
+      });
+      var s = slides[cur];
+      if (urlEl) urlEl.textContent = s.getAttribute("data-url") || "";
+      if (tagEl) tagEl.textContent = s.getAttribute("data-tag") || "";
+      if (countEl) countEl.textContent = (cur + 1) + " / " + slides.length;
+      if (capEl) {
+        capEl.textContent = "";
+        var st = document.createElement("strong");
+        st.textContent = s.getAttribute("data-title") || "";
+        var sp = document.createElement("span");
+        sp.textContent = s.getAttribute("data-caption") || "";
+        capEl.appendChild(st);
+        capEl.appendChild(sp);
+      }
+    }
+    if (prev) prev.addEventListener("click", function () { show(cur - 1); });
+    if (next) next.addEventListener("click", function () { show(cur + 1); });
+    thumbs.forEach(function (t) {
+      t.addEventListener("click", function () { show(Number(t.getAttribute("data-shot-index"))); });
+    });
+    root.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+    });
+    var sx = null, sy = null;
+    if (viewport) {
+      viewport.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      }, { passive: true });
+      viewport.addEventListener("touchend", function (e) {
+        if (sx === null) return;
+        var dx = e.changedTouches[0].clientX - sx;
+        var dy = e.changedTouches[0].clientY - sy;
+        sx = null; sy = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    }
+  })();
+  </script>
 
   <script src="../app.js" defer></script>
 </body>
