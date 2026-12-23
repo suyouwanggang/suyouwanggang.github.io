@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Node 插件示例 — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="Node 运行时示例插件：多个工具、敏感操作确认、管理员限定与 API 钩子。">
+  <meta property="og:title" content="Node 插件示例 — 文档中心 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="Node 运行时示例插件：多个工具、敏感操作确认、管理员限定与 API 钩子。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+  <link rel="stylesheet" href="pygments.css?v=20261223c">
+  <link rel="stylesheet" href="docs.css?v=20261223c">
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="index.html" class="active" aria-current="page">文档</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container docs-container">
+      <nav class="breadcrumb docs-crumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+        <a href="index.html">文档中心</a><span aria-hidden="true">/</span>
+        <a href="index.html#cat-dev">扩展开发</a><span aria-hidden="true">/</span>
+        <span>Node 插件示例</span>
+      </nav>
+
+      <div class="docs-layout">
+        <aside class="docs-sidebar" id="docsSidebar" aria-label="文档导航">
+          <div class="docs-sidebar-head">
+            <span>文档目录</span>
+            <button class="docs-sidebar-close" type="button" id="docsSidebarClose" aria-label="关闭文档目录">×</button>
+          </div>
+      <nav class="docs-nav" aria-label="文档目录">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">快速上手</div>
+          <ul>
+            <li><a href="quick-start.html">快速开始</a></li>
+            <li><a href="model-config.html">模型接入</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">扩展开发</div>
+          <ul>
+            <li><a href="plugin-guide.html">插件开发指南</a></li>
+            <li><a href="plugin-python.html">Python 插件示例</a></li>
+            <li><a class="is-active" aria-current="page" href="plugin-node.html">Node 插件示例</a></li>
+            <li><a href="plugin-java.html">Java 插件示例</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">集成与 API</div>
+          <ul>
+            <li><a href="mcp.html">MCP 接入指南（独立版）</a></li>
+            <li><a href="mcp-full.html">MCP 接入指南（完整版）</a></li>
+            <li><a href="oauth.html">MCP OAuth 2.1 接入说明</a></li>
+            <li><a href="cli.html">CLI 接入指南</a></li>
+            <li><a href="chat-event.html">ChatEvent 事件契约</a></li>
+            <li><a href="custom-api.html">自定义 API 工作流程</a></li>
+            <li><a href="ai-engine.html">AI 引擎接入文档</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">部署实施</div>
+          <ul>
+            <li><a href="ollama.html">Ollama 本地模型实施手册</a></li>
+            <li><a href="docker.html">Docker 服务实施手册</a></li>
+            <li><a href="deploy-config.html">部署推荐配置</a></li>
+            <li><a href="s3.html">对象存储（S3 兼容）实施手册</a></li>
+            <li><a href="im.html">IM 接入手册（钉钉 / 飞书）</a></li>
+            <li><a href="capability-import.html">AI 能力包导入实施手册</a></li>
+            <li><a href="config-templates.html">部署配置模板</a></li>
+          </ul>
+        </div>
+      </nav>
+        </aside>
+        <div class="docs-backdrop" id="docsBackdrop"></div>
+
+        <article class="docs-article">
+          <header class="docs-article-head">
+            <div class="docs-article-meta">
+              <span class="doc-badge ed-both">独立版 / 企业版</span>
+              <span class="docs-cat-pill">扩展开发</span>
+            </div>
+            <h1>Node 插件示例</h1>
+            <p class="docs-article-desc">Node 运行时示例插件：多个工具、敏感操作确认、管理员限定与 API 钩子。</p>
+            <div class="docs-article-actions">
+              <button class="docs-menu-btn" type="button" id="docsMenuToggle" aria-controls="docsSidebar" aria-expanded="false">☰ 文档目录</button>
+              <a class="docs-dl" href="src/plugin-node.md" download>下载 Markdown</a>
+            </div>
+          </header>
+
+          <div class="docs-content">
+<p>一个插件覆盖 Node 运行时支持的全部形态：<strong>多个工具 + 敏感操作确认 + 管理员限定 + API 钩子 + et_api</strong>。</p>
+<h2 id="_1">覆盖的能力</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>形态</th>
+<th>文件</th>
+<th>演示内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工具（et_api）</td>
+<td><code>task_export.js</code></td>
+<td><code>require('et_api')</code>、<code>skipAiAdvice=true</code>、结构化 JSON 输出</td>
+</tr>
+<tr>
+<td>工具</td>
+<td><code>node_demo_echo.js</code></td>
+<td>读取 <code>{args, user}</code>、参数容错、宿主注入的调用者身份</td>
+</tr>
+<tr>
+<td>工具（确认）</td>
+<td><code>node_demo_archive.js</code></td>
+<td><code>requireConfirm</code> / <code>confirmType=danger</code> / <code>forceDialog</code></td>
+</tr>
+<tr>
+<td>工具（管理员）</td>
+<td><code>node_demo_admin_ping.js</code></td>
+<td><code>requireAdmin</code>：非管理员在请求校验与执行两层都会被拒</td>
+</tr>
+<tr>
+<td>钩子</td>
+<td><code>hooks/audit.js</code></td>
+<td>pre 短路、post 脱敏、<code>match</code>/<code>phases</code>/<code>order</code>/<code>timeoutSec</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>一个工具对应插件目录下的同名脚本：<code>tools[].name = node_demo_echo</code> → <code>node_demo_echo.js</code>。</p>
+<h2 id="_2">目录</h2>
+<div class="codehilite"><pre><span></span><code>node/
+├── plugin.json
+├── task_export.js
+├── node_demo_echo.js
+├── node_demo_archive.js
+├── node_demo_admin_ping.js
+└── hooks/
+    └── audit.js
+</code></pre></div>
+
+<h2 id="manifest">manifest 要点</h2>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"runtime"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tools"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"task_export"</span><span class="p">,</span><span class="w"> </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node_demo_archive"</span><span class="p">,</span><span class="w"> </span><span class="nt">"requireConfirm"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"confirmType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"danger"</span><span class="p">,</span><span class="w"> </span><span class="nt">"forceDialog"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node_demo_admin_ping"</span><span class="p">,</span><span class="w"> </span><span class="nt">"requireAdmin"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"hooks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"audit"</span><span class="p">,</span><span class="w"> </span><span class="nt">"match"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"et.project.*"</span><span class="p">,</span><span class="w"> </span><span class="s2">"tool.et_*"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"phases"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"pre"</span><span class="p">,</span><span class="w"> </span><span class="s2">"post"</span><span class="p">],</span><span class="w"> </span><span class="nt">"order"</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="nt">"timeoutSec"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<ul>
+<li><code>tools[].name</code> 只允许字母/数字/下划线/中划线，不得使用 <code>et</code>/<code>tool</code>/<code>agent</code>/<code>script</code>/<code>mcp</code> 等系统前缀；</li>
+<li><code>requireConfirm</code> 是能力本身天然敏感，每次执行都要确认；<code>forceDialog</code> 走对话式确认；</li>
+<li><code>requireAdmin</code> 在请求校验与执行两层生效；</li>
+<li><code>match</code> 必须带字面前缀（<code>et.project.*</code>、<code>tool.et_*</code> 可以；<code>*</code>、<code>**</code> 会被拒绝）。</li>
+</ul>
+<h2 id="_3">脚本协议</h2>
+<p>工具：stdin <code>{"args": {...}, "user": {...}}</code>，stdout 返回结果。</p>
+<p>钩子：stdin <code>{"phase": "pre"|"post", "apiCode": "...", "request": {...}, "user": {...}, "result": ...}</code>，
+stdout 返回 <code>{"action": "continue"}</code> 或 <code>{"action": "replace", "result": ...}</code>。</p>
+<ul>
+<li><code>pre</code> + <code>replace</code>：短路，跳过原能力；</li>
+<li><code>post</code> + <code>replace</code>：替换本次执行结果；</li>
+<li>脚本异常/超时：按 continue 处理并记 WARN（fail-open）。</li>
+</ul>
+<h2 id="_4">启用与验证</h2>
+<div class="codehilite"><pre><span></span><code>cp<span class="w"> </span>-r<span class="w"> </span>plugins/_examples/node<span class="w"> </span>plugins/
+<span class="c1"># 调 POST /api/ai/plugin/reload（管理员）</span>
+</code></pre></div>
+
+<ol>
+<li>插件页「扩展」列应出现 <code>工具 ×4</code>、<code>API Hook ×1</code>；</li>
+<li><code>task_export</code> 返回结构化任务 JSON；</li>
+<li><code>node_demo_echo</code> 返回回显文本与调用者公司；</li>
+<li><code>node_demo_archive</code> 先弹确认卡片；<code>node_demo_admin_ping</code> 非管理员被拒；</li>
+<li>调 <code>et.project.list</code>，结果里的手机号字段被脱敏为 <code>***</code>，<code>dryRun=true</code> 时被钩子短路。</li>
+</ol>
+          </div>
+
+          <nav class="docs-pager-nav" aria-label="上下篇">
+            <a class="docs-pager prev" href="plugin-python.html"><span>上一篇</span><strong>Python 插件示例</strong></a>
+            <a class="docs-pager next" href="plugin-java.html"><span>下一篇</span><strong>Java 插件示例</strong></a>
+          </nav>
+        </article>
+
+      <aside class="docs-toc" aria-label="本页目录">
+        <div class="docs-toc-title">本页目录</div>
+        <ul class="docs-toc-list"><li><a href="#_1">覆盖的能力</a></li><li><a href="#_2">目录</a></li><li><a href="#manifest">manifest 要点</a></li><li><a href="#_3">脚本协议</a></li><li><a href="#_4">启用与验证</a></li></ul>
+      </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="index.html">文档中心</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="docs.js?v=20261223c" defer></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>
