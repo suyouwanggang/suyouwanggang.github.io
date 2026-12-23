@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>把外部 MCP 服务器的工具接进来 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="在管理后台配置 MCP 服务器，发现并调用其工具，纳入统一的能力检索与调度。">
+  <meta property="og:title" content="把外部 MCP 服务器的工具接进来 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="在管理后台配置 MCP 服务器，发现并调用其工具，纳入统一的能力检索与调度。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../feature.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="../index.html#verify">校验</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="feature-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="../index.html">首页</a><span>/</span>
+          <a href="../index.html#daily">每日灵犀</a><span>/</span>
+          <span aria-current="page">把外部 MCP 服务器的工具接进来</span>
+        </nav>
+        <div class="feature-hero-grid">
+          <div class="feature-hero-copy">
+            <div class="feature-badges">
+              <span class="f-badge">MCP</span>
+              <span class="f-badge tag">接入外部工具</span>
+              <span class="f-issue">每日灵犀 · 第 05 期</span>
+            </div>
+            <h1>把外部 MCP 服务器的工具接进来</h1>
+            <p class="feature-lead">在管理后台配置 MCP 服务器，发现并调用其工具，纳入统一的能力检索与调度。</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#doc">阅读完整文档</a>
+              <a class="btn btn-ghost" href="../index.html#download">下载体验</a>
+            </div>
+          </div>
+          <aside class="feature-facts" aria-label="特性信息">
+            <div><span>分类</span><strong>MCP</strong></div>
+            <div><span>标签</span><strong>接入外部工具</strong></div>
+            <div><span>阅读</span><strong>3 分钟</strong></div>
+            <div><span>版本</span><strong>v1.0.0</strong></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-body">
+      <div class="container feature-layout">
+        <article class="feature-main">
+          
+      <figure class="shot-card">
+        <div class="shot-window">
+          <div class="shot-bar" aria-hidden="true">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="shot-url">127.0.0.1:8000/pm/</span>
+            <span class="shot-tag">真实界面</span>
+          </div>
+          <img src="../assets/screens/mcp.webp" width="1440" height="900" alt="易趋灵犀 MCP 页：管理服务器、接入指南、搜索" loading="eager">
+        </div>
+        <figcaption><strong>MCP 页</strong><span>MCP 页提供服务器管理、接入指南与搜索；配置完成后，外部工具会出现在能力检索中。</span></figcaption>
+      </figure>
+    
+          <div class="doc" id="doc">
+            <section class="doc-section" id="use-case"><h2>适用场景</h2><ul class="doc-list"><li>团队已经在外部 MCP 服务器上提供了工具，不想重复开发。</li><li>需要把第三方服务、内部系统或行业工具接入对话。</li><li>希望外部工具与本地工具一起参与检索，由模型按任务选择。</li><li>希望接入过程可配置、可启停，而不是写死在代码里。</li></ul></section><section class="doc-section" id="how-it-works"><h2>工作原理</h2><p>易趋灵犀作为 MCP 客户端连接外部 MCP 服务器：保存服务器配置后，平台获取该服务器提供的工具清单，并把它们纳入统一的能力检索与调度。对话中如果用户任务匹配到外部工具，模型按工具说明调用，结果返回上下文。</p><p>这里说的是「接入外部 MCP 工具」。平台也可以按授权范围对外提供 MCP Server 服务，两者方向不同：一个是客户端接入，一个是对外开放。</p></section><section class="doc-section" id="how-to"><h2>接入步骤</h2><ol class="doc-steps"><li><strong>查看指南</strong>进入「管理后台 → MCP」，先阅读页面上的「接入指南」，确认支持的连接方式与鉴权要求。</li><li><strong>添加服务器</strong>在「管理服务器」中新增服务器，填写服务器地址、传输方式与必要的请求头或鉴权信息。</li><li><strong>测试连接</strong>保存后测试连接，确认服务器可访问且工具清单能被发现。</li><li><strong>对话验证</strong>回到对话，用自然语言描述一个需要外部工具的任务，观察模型是否检索并调用正确工具。</li><li><strong>按需启停</strong>不再使用时停用或删除服务器，避免无关工具干扰检索。</li></ol></section><section class="doc-section" id="reference"><h2>配置关注点</h2><dl class="doc-kv"><div><dt>服务器地址</dt><dd>外部 MCP 服务的访问地址；远程服务需保证本机网络可达。</dd></div><div><dt>传输方式</dt><dd>按接入指南选择对应方式；不同方式对地址与启动参数的要求不同。</dd></div><div><dt>鉴权信息</dt><dd>按服务器要求填写请求头、Token 或 OAuth 等凭据。</dd></div><div><dt>工具清单</dt><dd>连接成功后平台会获取可用工具；工具过多时可只保留常用服务器。</dd></div><div><dt>连接状态</dt><dd>关注连接是否正常；外部服务变更后可能需要重新连接或刷新。</dd></div></dl></section><section class="doc-section" id="notes"><h2>注意事项</h2><div class="doc-callout"><p><strong>外部工具不在本机。</strong>可用性、数据与权限由对应 MCP 服务器负责，接入前确认其可信。</p><p><strong>凭据不要外泄。</strong>鉴权信息只保存在本地配置中，不要贴进对话或公开仓库。</p><p><strong>工具不是越多越好。</strong>接入过多服务器会稀释检索结果，按任务保留必要工具即可。</p></div><ul class="doc-list"><li>对外提供 MCP Server 与接入外部 MCP 服务器是两件事，后者不自动开放任何对外服务。</li><li>外部工具涉及写操作时，确认卡片仍应生效。</li><li>连接异常时先检查地址、网络、鉴权与外部服务状态。</li></ul></section>
+          </div>
+          <nav class="feature-pager" aria-label="上一篇与下一篇">
+            <a class="pager-link prev" href="api-reuse.html">
+              <span>← 上一篇 · API</span>
+              <strong>一个 apiCode，对话和外部系统共用</strong>
+            </a>
+            <a class="pager-link next" href="a2a-client.html">
+              <span>下一篇 · A2A →</span>
+              <strong>把任务委派给远程 A2A 智能体</strong>
+            </a>
+          </nav>
+        </article>
+
+        <aside class="feature-side">
+          <div class="side-card toc-card">
+            <h3>本页目录</h3>
+            <ol><li><a href="#use-case">适用场景</a></li><li><a href="#how-it-works">工作原理</a></li><li><a href="#how-to">接入步骤</a></li><li><a href="#reference">配置关注点</a></li><li><a href="#notes">注意事项</a></li></ol>
+          </div>
+          <div class="side-card">
+            <h3>相关特性</h3>
+            <div class="related-list"><a href="a2a-client.html">把任务委派给远程 A2A 智能体</a><a href="tool-annotation.html">用 @Tool 把一个动作注册成工具</a><a href="api-reuse.html">一个 apiCode，对话和外部系统共用</a></div>
+          </div>
+          <div class="side-card side-cta">
+            <h3>想亲手试试？</h3>
+            <p>下载 v1.0.0，本地几分钟内跑起来。</p>
+            <a class="btn btn-primary btn-block" href="../index.html#download">下载易趋灵犀</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="feature-cta">
+      <div class="container">
+        <div class="feature-cta-inner">
+          <div>
+            <h2>每天认识一个具体特性</h2>
+            <p>回到「每日灵犀」看看今天的内容，或继续浏览全部特性文档。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="../index.html#daily">回到每日灵犀</a>
+            <a class="btn btn-ghost" href="../index.html#features">全部特性</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>
