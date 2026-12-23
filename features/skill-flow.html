@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>把多步流程沉淀成一个 Skill — 易趋灵犀 EasyTrack Mind</title>
-  <meta name="description" content="用目录、说明和脚本把固定做法沉淀下来，注册后在对话里被检索和复用。">
+  <meta name="description" content="在对话里让 AI 把固定做法写成 Skill，补充参考文档和脚本，发布后立即生效、按需复用。">
   <meta property="og:title" content="把多步流程沉淀成一个 Skill — 易趋灵犀 EasyTrack Mind">
-  <meta property="og:description" content="用目录、说明和脚本把固定做法沉淀下来，注册后在对话里被检索和复用。">
+  <meta property="og:description" content="在对话里让 AI 把固定做法写成 Skill，补充参考文档和脚本，发布后立即生效、按需复用。">
   <meta property="og:type" content="article">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
@@ -63,7 +63,7 @@
               <span class="f-issue">每日灵犀 · 第 02 期</span>
             </div>
             <h1>把多步流程沉淀成一个 Skill</h1>
-            <p class="feature-lead">用目录、说明和脚本把固定做法沉淀下来，注册后在对话里被检索和复用。</p>
+            <p class="feature-lead">在对话里让 AI 把固定做法写成 Skill，补充参考文档和脚本，发布后立即生效、按需复用。</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#doc">阅读完整文档</a>
               <a class="btn btn-ghost" href="../index.html#download">下载体验</a>
@@ -90,13 +90,13 @@
             <span class="shot-url">127.0.0.1:8000/pm/</span>
             <span class="shot-tag">真实界面</span>
           </div>
-          <img src="../assets/screens/tools.webp" width="1440" height="900" alt="工具管理页中可见与技能资源相关的工具" loading="eager">
+          <img src="../assets/screens/tools.webp" width="1440" height="900" alt="工具管理页中可见与技能资源读取相关的工具" loading="eager">
         </div>
-        <figcaption><strong>工具与技能协同</strong><span>技能说明与脚本由平台统一扫描和调度；在工具矩阵中可以看到与技能资源读取相关的工具。</span></figcaption>
+        <figcaption><strong>工具与技能协同</strong><span>Skill 与工具、API、脚本统一进入能力体系；在工具管理页可以看到技能工作区读写与产物交付相关工具。</span></figcaption>
       </figure>
     
           <div class="doc" id="doc">
-            <section class="doc-section" id="use-case"><h2>适用场景</h2><ul class="doc-list"><li>固定套路的多步骤任务：PPT 生成、PDF 处理、Mermaid 图表、固定格式报告。</li><li>需要反复向模型解释同一套步骤、口径或模板，希望一次沉淀、长期复用。</li><li>流程里既有说明性知识（怎么判断、怎么排版），又有可执行脚本或模板文件。</li><li>希望不同对话、不同用户得到一致的处理方式，减少遗漏与随意发挥。</li></ul></section><section class="doc-section" id="how-it-works"><h2>工作原理</h2><p>Skill 不是单一函数，而是把「说明 + 脚本/资源 + 固定步骤」打成一个可复用的包。平台启动时扫描技能目录并注册；对话中先按用户意图检索，命中后模型读取技能说明，按说明中的步骤调用脚本或已有工具，最终产出结果。</p><p>与提示词相比，Skill 把做法放在可维护的目录里，并通过统一检索按需进入上下文；与单个 Tool 相比，Skill 描述的是完整流程，而不是一个原子动作。</p></section><section class="doc-section" id="how-to"><h2>如何沉淀一个 Skill</h2><ol class="doc-steps"><li><strong>拆解流程</strong>先手动跑通一遍，写清输入、关键判断、步骤顺序、产出格式和失败处理。</li><li><strong>准备目录</strong>为技能建立独立目录，放一份说明文档，以及需要的脚本、模板或参考资源。</li><li><strong>写清说明</strong>说明里写适用场景、输入输出、步骤与约束，语言面向执行，避免空泛描述。</li><li><strong>注册验证</strong>重启或刷新后，在对话中用真实任务描述触发，确认技能能被检索到并按步骤执行。</li><li><strong>迭代收敛</strong>根据失败案例补充约束与示例，删除重复或无效步骤，让流程稳定复现。</li></ol></section><section class="doc-section" id="compare"><h2>与 Tool、Agent 的区别</h2><dl class="doc-kv"><div><dt>Tool</dt><dd>单一、原子的动作，例如读文件、查数据、发请求。模型直接选一个工具调用。</dd></div><div><dt>Skill</dt><dd>多步流程与做法沉淀，包含说明、脚本和资源，解决「这类事通常怎么做」。</dd></div><div><dt>Agent</dt><dd>带有角色与任务边界的主体，可接收目标、自主规划并分派子任务。</dd></div><div><dt>组合方式</dt><dd>Skill 的步骤里可以调用 Tool 与脚本；复杂任务也可以由 Agent 选择并执行 Skill。</dd></div></dl><p>选型时先问：这是一次动作，还是一套做法？一次动作做成 Tool；一套可复用做法做成 Skill；需要角色和目标自主推进时交给 Agent。</p></section><section class="doc-section" id="notes"><h2>注意事项</h2><div class="doc-callout"><p><strong>说明要能独立读懂。</strong>模型拿到技能说明时不应依赖对话之外的隐含前提，输入、步骤和输出格式都要写全。</p><p><strong>脚本要有明确边界。</strong>脚本只接收明确参数、返回可解析结果；涉及外部请求或写操作时说明影响与限制。</p></div><ul class="doc-list"><li>技能说明同样进入模型上下文，只写行为指令，不写实现理由与排查旁白。</li><li>先跑通再沉淀，避免把还不稳定的步骤固化成技能。</li><li>技能需要调用有副作用的工具时，确认卡片依然生效。</li></ul></section>
+            <section class="doc-section" id="use-case"><h2>适用场景</h2><ul class="doc-list"><li>固定套路的多步骤任务：PPT 生成、PDF 处理、Mermaid 图表、固定格式报告。</li><li>需要反复向模型解释同一套步骤、口径或模板，希望一次沉淀、长期复用。</li><li>流程里既有说明性知识（怎么判断、怎么排版），又有可执行脚本或模板文件。</li><li>希望不同对话、不同用户得到一致的处理方式，减少遗漏与随意发挥。</li></ul></section><section class="doc-section" id="how-it-works"><h2>工作原理</h2><p>Skill 不是单一函数，而是把「说明 + 参考文档 + 脚本/资源 + 固定步骤」打成一个可复用的包。创建并发布后，它作为一种能力进入统一检索：对话中按用户意图命中，模型读取说明，按步骤调用脚本或已有工具，最终交付结果；发布后的 Skill 立即生效，不需要重启服务或手动刷新。</p><p>与提示词相比，Skill 把做法放在独立、可维护的源目录里，并通过统一检索按需进入上下文；与单个 Tool 相比，Skill 描述的是完整流程，而不是一个原子动作。</p></section><section class="doc-section" id="how-to"><h2>如何沉淀一个 Skill</h2><ol class="doc-steps"><li><strong>拆解流程</strong>先手动跑通一遍，写清输入、关键判断、步骤顺序、产出格式和失败处理。</li><li><strong>让 AI 创建</strong>管理员在智能体页选择 AI 创建，或在对话里直接说明要把哪套流程做成 Skill；AI 会建好基本信息并初始化 SKILL.md、references/ 与 scripts/。已有现成技能时，也可以从技能市场搜索导入，或导入 ZIP 压缩包。</li><li><strong>补充资料与脚本</strong>继续用对话让 AI 写清适用场景、输入输出、步骤与约束，并补上需要的参考文档或辅助脚本；此时 Skill 还是草稿，可以反复调整。</li><li><strong>发布即生效</strong>在智能体列表点击「发布」，Skill 立即进入可用能力，无需重启或手动刷新。</li><li><strong>真实任务验证</strong>在对话里用真实任务描述触发，确认能被检索到并按步骤执行；效果不理想时直接让 AI 修改 Skill 内容，保存后自动生效。</li><li><strong>迭代收敛</strong>根据失败案例补充约束与示例，删除重复或无效步骤，让流程稳定复现。</li></ol></section><section class="doc-section" id="compare"><h2>与 Tool、Agent 的区别</h2><dl class="doc-kv"><div><dt>Tool</dt><dd>单一、原子的动作，例如读文件、查数据、发请求。模型直接选一个工具调用。</dd></div><div><dt>Skill</dt><dd>多步流程与做法沉淀，包含说明、脚本和资源，解决「这类事通常怎么做」。</dd></div><div><dt>Agent</dt><dd>带有角色与任务边界的主体，可接收目标、自主规划并分派子任务。</dd></div><div><dt>组合方式</dt><dd>Skill 的步骤里可以调用 Tool 与脚本；复杂任务也可以由 Agent 选择并执行 Skill。</dd></div></dl><p>选型时先问：这是一次动作，还是一套做法？一次动作做成 Tool；一套可复用做法做成 Skill；需要角色和目标自主推进时交给 Agent。</p></section><section class="doc-section" id="notes"><h2>注意事项</h2><div class="doc-callout"><p><strong>说明要能独立读懂。</strong>模型拿到技能说明时不应依赖对话之外的隐含前提，输入、步骤和输出格式都要写全。</p><p><strong>脚本要有明确边界。</strong>脚本只接收明确参数、返回可解析结果；涉及外部请求或写操作时说明影响与限制。</p><p><strong>草稿不会生效。</strong>新建和导入的 Skill 默认是草稿，需要发布后才能在对话里使用；创建与发布需要管理员权限。</p></div><ul class="doc-list"><li>技能说明同样进入模型上下文，只写行为指令，不写实现理由与排查旁白。</li><li>先跑通再沉淀，避免把还不稳定的步骤固化成技能。</li><li>技能需要调用有副作用的工具时，确认卡片依然生效。</li></ul></section>
           </div>
           <nav class="feature-pager" aria-label="上一篇与下一篇">
             <a class="pager-link prev" href="tool-annotation.html">
