@@ -39,7 +39,7 @@ EasyTrack 内置一套 **AI 智能引擎**（AI Agent 平台），对外统一�
 |---|---|
 | **多协议模型网关** | 一套入口兼容三种接口形态，按 `provider.apiFormat` 自动适配请求构造与流解析：`chat_completions`（OpenAI Chat Completions）、`responses`（OpenAI Responses）、`anthropic`（Anthropic Messages），一个网关对接多家模型供应商 |
 | **统一 SSE 事件协议** | 底层模型差异抹平为 **12 种事件帧**（`think` / `answer_delta` / `tool_calls` / `tool_result` / `finish` / …），内置自定义事件总线（ChatEventBus）+ 心跳保活 + 断线级联清理子上下文，前端只需实现一套协议 |
-| **多轮工具调用闭环** | 思考（reasoning）→ 并行工具调用 → 结果回填 → 再生成，最多 **80 轮**，工具级并行执行 + 自动重试 |
+| **多轮工具调用闭环** | 思考（reasoning）→ 并行工具调用 → 结果回填 → 再生成，默认最多 **80 轮**（`ai.chat.max-tool-rounds` 可配，范围 1~500），工具级并行执行 + 自动重试 |
 
 ### 2.2 能力与工具体系
 
