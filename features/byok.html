@@ -10,7 +10,7 @@
   <meta property="og:type" content="article">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../feature.css?v=20261223">
+  <link rel="stylesheet" href="../feature.css?v=20261223b">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -85,11 +85,12 @@
           
       <figure class="shot-card shot-carousel" data-shot-carousel tabindex="0" aria-label="特性截图轮播">
         <div class="shot-window">
-          <div class="shot-bar" aria-hidden="true">
+          <div class="shot-bar">
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
             <span class="shot-url" data-shot-url>灵犀 · 管理后台 / 大模型接入</span>
             <span class="shot-tag" data-shot-tag>真实界面</span>
             <span class="shot-count" data-shot-count aria-hidden="true">1 / 3</span>
+            <button class="shot-zoom" type="button" data-shot-zoom aria-label="查看大图">查看大图</button>
           </div>
           <div class="shot-viewport">
             <div class="shot-slide is-active" data-shot-slide data-url="灵犀 · 管理后台 / 大模型接入" data-tag="真实界面" data-title="大模型接入列表" data-caption="所有已注册的模型集中展示，支持注册新模型、删除与查看接入参考。"><img src="../assets/screens/byok-list.webp" width="1440" height="900" alt="灵犀管理后台大模型接入列表：DeepSeek-Response、DeepSeek-ChatCompletion、免-Qwen、免-GLM 等 16 条模型，带注册、删除与接入参考按钮" loading="eager" decoding="async"></div>
@@ -106,6 +107,16 @@
             <button class="shot-thumb" type="button" data-shot-index="2" aria-label="查看第 3 张：大模型接入参考"><img src="../assets/screens/byok-reference.webp" alt="" loading="lazy" decoding="async"></button>
         </div>
       </figure>
+    
+    <div class="shot-lightbox" data-shot-lightbox hidden role="dialog" aria-modal="true" aria-label="查看大图">
+      <button class="shot-lb-btn shot-lb-close" type="button" data-lb-close aria-label="关闭大图"><span aria-hidden="true">×</span></button>
+      <button class="shot-lb-btn shot-lb-arrow prev" type="button" data-lb-prev aria-label="上一张"><span aria-hidden="true">‹</span></button>
+      <button class="shot-lb-btn shot-lb-arrow next" type="button" data-lb-next aria-label="下一张"><span aria-hidden="true">›</span></button>
+      <figure class="shot-lb-figure">
+        <img class="shot-lb-img" data-lb-img src="../assets/screens/byok-list.webp" alt="" decoding="async">
+        <figcaption class="shot-lb-cap"><strong data-lb-title></strong><span data-lb-caption></span><em data-lb-count></em></figcaption>
+      </figure>
+    </div>
     
           <div class="doc" id="doc">
             <section class="doc-section" id="use-case"><h2>适用场景</h2><ul class="doc-list"><li>已有自己的模型服务或 API Key，不希望被单一供应商锁定。</li><li>想在内网或私有化环境里接入自建模型接口。</li><li>需要在不同模型之间切换，用于不同任务。</li><li>希望随包不带任何密钥，由使用者自行决定模型来源。</li></ul></section><section class="doc-section" id="fields"><h2>模型配置字段</h2><dl class="doc-kv"><div><dt>名称</dt><dd>便于识别的展示名称。</dd></div><div><dt>模型能力</dt><dd>决定该模型被哪个功能使用：文本（通用）、图片/视觉、图片生成、图片编辑、音频、视频、文档。</dd></div><div><dt>用途</dt><dd>决定后台任务使用哪个模型：子任务、摘要、低成本、对话；不选不影响主对话。</dd></div><div><dt>接口形式（API 标准）</dt><dd>对话与视觉模型的接口协议，可选 chat_completions、responses、anthropic，默认 chat_completions；图片生成、图片编辑、语音合成的端点由接口地址推导，保持默认即可。</dd></div><div><dt>接口地址</dt><dd>优先填厂商的 baseUrl（如 https://dashscope.aliyuncs.com/compatible-mode/v1），系统自动补全接口路径；填完整接口地址时原样使用。Anthropic 官方地址不要带 /v1。</dd></div><div><dt>模型代码</dt><dd>请求里携带的模型名，例如 qwen-image-3.0，需与服务端一致。</dd></div><div><dt>API Key</dt><dd>访问模型服务的密钥，由使用者自行提供。</dd></div><div><dt>上下文窗口</dt><dd>模型实际上下文窗口，单位 K；本地部署模型（llama.cpp / vLLM / Ollama）必须填，留空按默认 256K。</dd></div><div><dt>全局角色设定提示词</dt><dd>可选，追加在引擎指令之后的稳定要求。</dd></div><div><dt>描述</dt><dd>可选，便于管理员识别的说明。</dd></div><div><dt>自定义请求头</dt><dd>可选，按需补充模型服务要求的额外 HTTP 请求头。</dd></div></dl><p>随包不携带任何供应商密钥。没有配置模型时，仍可启动、登录和浏览管理后台，但对话页会提示先到「管理后台 → 模型接入」添加模型。</p></section><section class="doc-section" id="how-to"><h2>接入步骤</h2><ol class="doc-steps"><li><strong>准备凭据</strong>从模型服务商处获取接口形式（API 标准）、接口地址、模型代码与 API Key；不确定时可打开页面上的「接入参考」查看厂商地址、接口格式与模型。</li><li><strong>进入页面</strong>登录后打开「管理后台 → 模型接入」。</li><li><strong>注册模型</strong>点击注册，填写名称、模型能力、用途、接口形式（API 标准）、接口地址、模型代码与 API Key 并保存。</li><li><strong>测试模型</strong>保存后在模型配置页点击「测试一下」，系统按模型声明的能力逐项实际调用验证（如文本对话、看图、生成图片等），并在「模型能力测试结果」抽屉中显示每项是否通过；图片、语音等能力会产生少量调用费用，未通过时按结果检查接口形式、接口地址、模型代码与 API Key。</li><li><strong>验证对话</strong>测试通过后，返回前端对话页发送一条简单消息，确认模型可正常返回。</li><li><strong>按需管理</strong>需要更换或清理模型时，在模型接入页新增或删除对应配置。</li></ol></section><section class="doc-section" id="notes"><h2>注意事项</h2><div class="doc-callout"><p><strong>密钥只留在本地。</strong>API Key 保存在本机配置中，不会随安装包分发，也不要在对话、截图或仓库里公开。</p><p><strong>模型能力要如实选择。</strong>如果模型本身不支持工具调用，依赖工具与 Skill 的任务可能无法正常完成。</p></div><ul class="doc-list"><li>使用兼容模型服务时，确认接口地址、模型代码与鉴权方式匹配。</li><li>不同模型的价格不同，可在监控大盘观察 Token 与成本变化。</li><li>删除正在使用的模型前，先确认没有定时任务或对话依赖它。</li></ul></section>
@@ -206,7 +217,8 @@
   <script>
   (function () {
     var root = document.querySelector("[data-shot-carousel]");
-    if (!root || !root.classList.contains("shot-carousel")) return;
+    if (!root) return;
+    var multi = root.classList.contains("shot-carousel");
     var slides = Array.prototype.slice.call(root.querySelectorAll("[data-shot-slide]"));
     var thumbs = Array.prototype.slice.call(root.querySelectorAll(".shot-thumb"));
     var urlEl = root.querySelector("[data-shot-url]");
@@ -218,6 +230,7 @@
     var viewport = root.querySelector(".shot-viewport");
     var cur = 0;
     function show(n) {
+      if (!multi || !slides.length) return;
       cur = (n + slides.length) % slides.length;
       slides.forEach(function (s, i) { s.classList.toggle("is-active", i === cur); });
       thumbs.forEach(function (t, i) {
@@ -239,28 +252,105 @@
         capEl.appendChild(sp);
       }
     }
-    if (prev) prev.addEventListener("click", function () { show(cur - 1); });
-    if (next) next.addEventListener("click", function () { show(cur + 1); });
-    thumbs.forEach(function (t) {
-      t.addEventListener("click", function () { show(Number(t.getAttribute("data-shot-index"))); });
+    if (multi) {
+      if (prev) prev.addEventListener("click", function () { show(cur - 1); });
+      if (next) next.addEventListener("click", function () { show(cur + 1); });
+      thumbs.forEach(function (t) {
+        t.addEventListener("click", function () { show(Number(t.getAttribute("data-shot-index"))); });
+      });
+      root.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+      });
+      var sx = null, sy = null;
+      if (viewport) {
+        viewport.addEventListener("touchstart", function (e) {
+          if (e.touches.length !== 1) return;
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+        }, { passive: true });
+        viewport.addEventListener("touchend", function (e) {
+          if (sx === null) return;
+          var dx = e.changedTouches[0].clientX - sx;
+          var dy = e.changedTouches[0].clientY - sy;
+          sx = null; sy = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+      }
+    }
+    var lb = document.querySelector("[data-shot-lightbox]");
+    if (!lb) return;
+    var lbImg = lb.querySelector("[data-lb-img]");
+    var lbTitle = lb.querySelector("[data-lb-title]");
+    var lbCaption = lb.querySelector("[data-lb-caption]");
+    var lbCount = lb.querySelector("[data-lb-count]");
+    var lbIndex = 0, lastFocus = null;
+    function renderLb() {
+      var s = slides[lbIndex];
+      if (!s) return;
+      var im = s.querySelector("img");
+      if (im) {
+        lbImg.src = im.getAttribute("src");
+        lbImg.alt = im.getAttribute("alt") || "";
+      }
+      if (lbTitle) lbTitle.textContent = s.getAttribute("data-title") || "";
+      if (lbCaption) lbCaption.textContent = s.getAttribute("data-caption") || "";
+      if (lbCount) lbCount.textContent = slides.length > 1 ? (lbIndex + 1) + " / " + slides.length : "";
+    }
+    function openLb() {
+      lbIndex = cur;
+      renderLb();
+      lastFocus = document.activeElement;
+      lb.hidden = false;
+      document.body.classList.add("shot-lb-open");
+      var cb = lb.querySelector("[data-lb-close]");
+      if (cb) cb.focus();
+    }
+    function closeLb() {
+      if (lb.hidden) return;
+      lb.hidden = true;
+      document.body.classList.remove("shot-lb-open");
+      if (multi) show(lbIndex);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function stepLb(d) {
+      if (slides.length < 2) return;
+      lbIndex = (lbIndex + d + slides.length) % slides.length;
+      renderLb();
+    }
+    var zoomBtn = root.querySelector("[data-shot-zoom]");
+    if (zoomBtn) zoomBtn.addEventListener("click", openLb);
+    slides.forEach(function (s) {
+      var im = s.querySelector("img");
+      if (im) im.addEventListener("click", function () { if (s.classList.contains("is-active")) openLb(); });
     });
-    root.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
-      else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+    var lbPrev = lb.querySelector("[data-lb-prev]");
+    var lbNext = lb.querySelector("[data-lb-next]");
+    if (lbPrev) lbPrev.addEventListener("click", function () { stepLb(-1); });
+    if (lbNext) lbNext.addEventListener("click", function () { stepLb(1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+    var closeBtn = lb.querySelector("[data-lb-close]");
+    if (closeBtn) closeBtn.addEventListener("click", closeLb);
+    document.addEventListener("keydown", function (e) {
+      if (lb.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); closeLb(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); stepLb(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); stepLb(1); }
     });
-    var sx = null, sy = null;
-    if (viewport) {
-      viewport.addEventListener("touchstart", function (e) {
+    var lx = null, ly = null;
+    var fig = lb.querySelector(".shot-lb-figure");
+    if (fig) {
+      fig.addEventListener("touchstart", function (e) {
         if (e.touches.length !== 1) return;
-        sx = e.touches[0].clientX;
-        sy = e.touches[0].clientY;
+        lx = e.touches[0].clientX;
+        ly = e.touches[0].clientY;
       }, { passive: true });
-      viewport.addEventListener("touchend", function (e) {
-        if (sx === null) return;
-        var dx = e.changedTouches[0].clientX - sx;
-        var dy = e.changedTouches[0].clientY - sy;
-        sx = null; sy = null;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+      fig.addEventListener("touchend", function (e) {
+        if (lx === null) return;
+        var dx = e.changedTouches[0].clientX - lx;
+        var dy = e.changedTouches[0].clientY - ly;
+        lx = null; ly = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) stepLb(dx < 0 ? 1 : -1);
       }, { passive: true });
     }
   })();
