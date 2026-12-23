@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ollama 本地模型实施手册 — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="在本地或内网安装并运行 Ollama，为易趋灵犀提供开源模型服务。">
+  <meta property="og:title" content="Ollama 本地模型实施手册 — 文档中心 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="在本地或内网安装并运行 Ollama，为易趋灵犀提供开源模型服务。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+  <link rel="stylesheet" href="pygments.css?v=20261223c">
+  <link rel="stylesheet" href="docs.css?v=20261223c">
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="index.html" class="active" aria-current="page">文档</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container docs-container">
+      <nav class="breadcrumb docs-crumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+        <a href="index.html">文档中心</a><span aria-hidden="true">/</span>
+        <a href="index.html#cat-deploy">部署实施</a><span aria-hidden="true">/</span>
+        <span>Ollama 本地模型实施手册</span>
+      </nav>
+
+      <div class="docs-layout">
+        <aside class="docs-sidebar" id="docsSidebar" aria-label="文档导航">
+          <div class="docs-sidebar-head">
+            <span>文档目录</span>
+            <button class="docs-sidebar-close" type="button" id="docsSidebarClose" aria-label="关闭文档目录">×</button>
+          </div>
+      <nav class="docs-nav" aria-label="文档目录">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">快速上手</div>
+          <ul>
+            <li><a href="quick-start.html">快速开始</a></li>
+            <li><a href="model-config.html">模型接入</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">扩展开发</div>
+          <ul>
+            <li><a href="plugin-guide.html">插件开发指南</a></li>
+            <li><a href="plugin-python.html">Python 插件示例</a></li>
+            <li><a href="plugin-node.html">Node 插件示例</a></li>
+            <li><a href="plugin-java.html">Java 插件示例</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">集成与 API</div>
+          <ul>
+            <li><a href="mcp.html">MCP 接入指南（独立版）</a></li>
+            <li><a href="mcp-full.html">MCP 接入指南（完整版）</a></li>
+            <li><a href="oauth.html">MCP OAuth 2.1 接入说明</a></li>
+            <li><a href="cli.html">CLI 接入指南</a></li>
+            <li><a href="chat-event.html">ChatEvent 事件契约</a></li>
+            <li><a href="custom-api.html">自定义 API 工作流程</a></li>
+            <li><a href="ai-engine.html">AI 引擎接入文档</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">部署实施</div>
+          <ul>
+            <li><a class="is-active" aria-current="page" href="ollama.html">Ollama 本地模型实施手册</a></li>
+            <li><a href="docker.html">Docker 服务实施手册</a></li>
+            <li><a href="deploy-config.html">部署推荐配置</a></li>
+            <li><a href="s3.html">对象存储（S3 兼容）实施手册</a></li>
+            <li><a href="im.html">IM 接入手册（钉钉 / 飞书）</a></li>
+            <li><a href="capability-import.html">AI 能力包导入实施手册</a></li>
+            <li><a href="config-templates.html">部署配置模板</a></li>
+          </ul>
+        </div>
+      </nav>
+        </aside>
+        <div class="docs-backdrop" id="docsBackdrop"></div>
+
+        <article class="docs-article">
+          <header class="docs-article-head">
+            <div class="docs-article-meta">
+              <span class="doc-badge ed-both">独立版 / 企业版</span>
+              <span class="docs-cat-pill">部署实施</span>
+            </div>
+            <h1>Ollama 本地模型实施手册</h1>
+            <p class="docs-article-desc">在本地或内网安装并运行 Ollama，为易趋灵犀提供开源模型服务。</p>
+            <div class="docs-article-actions">
+              <button class="docs-menu-btn" type="button" id="docsMenuToggle" aria-controls="docsSidebar" aria-expanded="false">☰ 文档目录</button>
+              <a class="docs-dl" href="src/ollama.md" download>下载 Markdown</a>
+            </div>
+          </header>
+
+          <div class="docs-content">
+<h2 id="_1">一、环境要求</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>最低要求</th>
+<th>推荐配置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>支持 AVX 指令集</td>
+<td>Intel i7 / AMD Ryzen 7 以上</td>
+</tr>
+<tr>
+<td>内存</td>
+<td>8GB</td>
+<td>16GB+</td>
+</tr>
+<tr>
+<td>磁盘</td>
+<td>10GB 可用空间</td>
+<td>50GB+ SSD</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>可选（CPU 运行）</td>
+<td>NVIDIA GPU 8GB+ 显存</td>
+</tr>
+<tr>
+<td>网络</td>
+<td>能访问 ollama.com</td>
+<td>稳定的外网连接</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="_2">二、安装步骤</h2>
+<h3 id="21-linux">2.1 Linux 安装（推荐用于生产环境）</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 一键安装</span>
+curl<span class="w"> </span>-fsSL<span class="w"> </span>https://ollama.com/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
+
+<span class="c1"># 启动服务</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>ollama
+sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>ollama<span class="w">  </span><span class="c1"># 开机自启</span>
+
+<span class="c1"># 验证安装</span>
+ollama<span class="w"> </span>--version
+</code></pre></div>
+
+<h3 id="22-macos">2.2 macOS 安装</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 使用 Homebrew</span>
+brew<span class="w"> </span>install<span class="w"> </span>ollama
+
+<span class="c1"># 启动服务</span>
+brew<span class="w"> </span>services<span class="w"> </span>start<span class="w"> </span>ollama
+</code></pre></div>
+
+<h3 id="23-windows">2.3 Windows 安装</h3>
+<ol>
+<li>下载安装包：https://ollama.com/download</li>
+<li>双击安装，按向导完成</li>
+<li>安装程序会自动添加环境变量</li>
+</ol>
+<hr />
+<h2 id="ppm-ai">三、模型下载（针对 PPM AI 摘要系统）</h2>
+<p>根据项目配置，推荐下载以下模型：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Llama 3.1 (8B) - 128K 上下文，适合摘要需求</span>
+ollama<span class="w"> </span>pull<span class="w"> </span>llama3.1:8b
+
+<span class="c1"># Qwen 2.5 (可选，中文效果更好)</span>
+ollama<span class="w"> </span>pull<span class="w"> </span>qwen2.5:7b
+
+<span class="c1"># 查看已下载模型</span>
+ollama<span class="w"> </span>list
+</code></pre></div>
+
+<hr />
+<h2 id="_3">四、配置优化</h2>
+<h3 id="41">4.1 修改监听地址（允许远程访问）</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Linux/macOS</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>edit<span class="w"> </span>ollama
+
+<span class="c1"># 添加以下内容：</span>
+<span class="o">[</span>Service<span class="o">]</span>
+<span class="nv">Environment</span><span class="o">=</span><span class="s2">"OLLAMA_HOST=0.0.0.0:11434"</span>
+</code></pre></div>
+
+<h3 id="42">4.2 配置模型存储路径（磁盘空间不足时）</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 修改存储路径</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">OLLAMA_MODELS</span><span class="o">=</span>/data/ollama/models
+
+<span class="c1"># 持久化配置（Linux）</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s1">'export OLLAMA_MODELS=/data/ollama/models'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+</code></pre></div>
+
+<h3 id="43-gpu-nvidia">4.3 GPU 加速（如果有 NVIDIA 显卡）</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 安装 NVIDIA Docker 运行时</span>
+<span class="nv">distribution</span><span class="o">=</span><span class="k">$(</span>.<span class="w"> </span>/etc/os-release<span class="p">;</span><span class="nb">echo</span><span class="w"> </span><span class="nv">$ID$VERSION_ID</span><span class="k">)</span>
+curl<span class="w"> </span>-s<span class="w"> </span>-L<span class="w"> </span>https://nvidia.github.io/nvidia-docker/gpgkey<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>apt-key<span class="w"> </span>add<span class="w"> </span>-
+curl<span class="w"> </span>-s<span class="w"> </span>-L<span class="w"> </span>https://nvidia.github.io/nvidia-docker/<span class="nv">$distribution</span>/nvidia-docker.list<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/apt/sources.list.d/nvidia-docker.list
+
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>nvidia-container-toolkit
+
+<span class="c1"># 验证 GPU 可用</span>
+ollama<span class="w"> </span>run<span class="w"> </span>llama3.1:8b<span class="w"> </span><span class="s2">"你好"</span>
+<span class="c1"># 查看是否使用了 GPU：nvidia-smi</span>
+</code></pre></div>
+
+<hr />
+<h2 id="ppm">五、与 PPM 项目集成</h2>
+<h3 id="51-applicationyml">5.1 配置文件（application.yml）</h3>
+<div class="codehilite"><pre><span></span><code><span class="nt">ai</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ollama</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://localhost:11434</span>
+<span class="w">    </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">llama3.1:8b</span>
+<span class="w">    </span><span class="nt">timeout</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">connect</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30</span>
+<span class="w">      </span><span class="nt">read</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">120</span>
+<span class="w">    </span><span class="nt">max-input-length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">25000</span><span class="w">  </span><span class="c1"># 128K 模型支持到 25KB 输入</span>
+<span class="w">  </span><span class="nt">summary</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</code></pre></div>
+
+<h3 id="52-ollama">5.2 验证 Ollama 可用性</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 测试接口</span>
+curl<span class="w"> </span>http://localhost:11434/api/tags
+
+<span class="c1"># 测试生成</span>
+curl<span class="w"> </span>http://localhost:11434/api/generate<span class="w"> </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">  "model": "llama3.1:8b",</span>
+<span class="s1">  "prompt": "请摘要以下文本：这是一段测试文本",</span>
+<span class="s1">  "stream": false</span>
+<span class="s1">}'</span>
+</code></pre></div>
+
+<h3 id="53">5.3 对话记忆压缩配置</h3>
+<p>当对话轮数过多时，系统会自动压缩历史消息，减少 Token 消耗：</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">ai</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">memory</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">              </span><span class="c1"># 记忆压缩开关</span>
+<span class="w">    </span><span class="nt">trigger-length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16000</span><span class="w">      </span><span class="c1"># 触发压缩的字符数（约 8K tokens）</span>
+<span class="w">    </span><span class="nt">preserve-rounds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span><span class="w">         </span><span class="c1"># 保留最近几轮完整对话</span>
+<span class="w">    </span><span class="nt">summary-max-length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2000</span><span class="w">   </span><span class="c1"># 摘要最大长度</span>
+<span class="w">    </span><span class="nt">summary-timeout-sec</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30</span><span class="w">    </span><span class="c1"># 摘要超时时间</span>
+</code></pre></div>
+
+<p><strong>压缩策略说明</strong>：
+1. 始终保留系统消息（第一条）
+2. 保留最近 3 轮完整对话（user + assistant）
+3. 对更早的对话进行 AI 摘要
+4. 将摘要作为 <code>[历史对话摘要]</code> 系统消息插入</p>
+<p><strong>监控日志</strong>：</p>
+<div class="codehilite"><pre><span></span><code>消息长度 18500 超过阈值 16000，触发记忆压缩
+记忆压缩完成: 原始 12 条消息 -&gt; 压缩后 8 条消息, 摘要长度 450
+</code></pre></div>
+
+<h3 id="54">5.4 健康检查脚本</h3>
+<p>创建 <code>ollama-health-check.sh</code>：</p>
+<div class="codehilite"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+
+<span class="k">if</span><span class="w"> </span>!<span class="w"> </span>curl<span class="w"> </span>-s<span class="w"> </span>http://localhost:11434/api/tags<span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>date<span class="k">)</span><span class="s2">: Ollama 服务不可用，尝试重启..."</span>
+<span class="w">    </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>ollama
+<span class="w">    </span>sleep<span class="w"> </span><span class="m">5</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span>curl<span class="w"> </span>-s<span class="w"> </span>http://localhost:11434/api/tags<span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>date<span class="k">)</span><span class="s2">: Ollama 重启成功"</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>date<span class="k">)</span><span class="s2">: Ollama 重启失败，请人工检查"</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="k">fi</span>
+</code></pre></div>
+
+<p>添加到定时任务：</p>
+<div class="codehilite"><pre><span></span><code>chmod<span class="w"> </span>+x<span class="w"> </span>ollama-health-check.sh
+crontab<span class="w"> </span>-e
+
+<span class="c1"># 每5分钟检查一次</span>
+*/5<span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>*<span class="w"> </span>/path/to/ollama-health-check.sh<span class="w"> </span>&gt;&gt;<span class="w"> </span>/var/log/ollama-health.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</code></pre></div>
+
+<hr />
+<h2 id="_4">六、常见问题</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>解决方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>下载模型慢</td>
+<td>配置代理或使用镜像站</td>
+</tr>
+<tr>
+<td>内存不足</td>
+<td>使用更小的模型（如 llama3.1:4b）</td>
+</tr>
+<tr>
+<td>中文输出乱码</td>
+<td>设置环境变量 <code>LANG=zh_CN.UTF-8</code></td>
+</tr>
+<tr>
+<td>服务启动失败</td>
+<td>检查端口占用：<code>lsof -i :11434</code></td>
+</tr>
+<tr>
+<td>GPU 不生效</td>
+<td>安装 NVIDIA 驱动和 CUDA Toolkit</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="_5">七、模型管理命令</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 查看已安装模型</span>
+ollama<span class="w"> </span>list
+
+<span class="c1"># 删除模型</span>
+ollama<span class="w"> </span>rm<span class="w"> </span>llama3.1:8b
+
+<span class="c1"># 复制模型（自定义配置）</span>
+ollama<span class="w"> </span>cp<span class="w"> </span>llama3.1:8b<span class="w"> </span>my-custom-model
+
+<span class="c1"># 查看模型信息</span>
+ollama<span class="w"> </span>show<span class="w"> </span>llama3.1:8b
+</code></pre></div>
+
+<hr />
+<h2 id="_6">八、项目相关配置说明</h2>
+<h3 id="81">8.1 阈值配置（与代码对应）</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 阈值统一在 SummaryExecutor 中配置</span>
+<span class="nt">SUMMARY_THRESHOLD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30000</span><span class="w">      </span><span class="c1"># 触发摘要的阈值（30KB）</span>
+<span class="nt">RULE_TRUNCATE_LIMIT</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30000</span><span class="w">    </span><span class="c1"># 规则压缩目标上限（30KB）</span>
+<span class="nt">AI_OUTPUT_LIMIT</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span><span class="w">        </span><span class="c1"># AI 输出限制（10KB）</span>
+</code></pre></div>
+
+<h3 id="82">8.2 摘要策略匹配</h3>
+<p>系统通过 <code>SummaryStrategyMatcher</code> 匹配以下路径模式，直接使用 AI 摘要：</p>
+<ul>
+<li><code>/tool/get_file_content_by_tika</code> - Tika 文档解析</li>
+<li><code>/tool/ai_parse_*</code> - AI 文档解析服务</li>
+<li><code>/tool/**/document/**</code> - 包含 document 路径的</li>
+<li><code>/tool/extract_*_content</code> - 内容提取类工具</li>
+</ul>
+<hr />
+<h2 id="_7">九、部署检查清单</h2>
+<ul>
+<li>[ ] Ollama 服务已安装并运行</li>
+<li>[ ] 所需模型已下载（llama3.1:8b 或 qwen2.5:7b）</li>
+<li>[ ] 服务监听地址配置正确（默认 0.0.0.0:11434）</li>
+<li>[ ] PPM 项目配置文件中 URL 指向正确</li>
+<li>[ ] 防火墙开放 11434 端口（如有需要）</li>
+<li>[ ] 健康检查脚本已配置</li>
+<li>[ ] 日志监控已配置</li>
+</ul>
+<hr />
+<p><strong>文档版本</strong>：1.0<br />
+<strong>更新日期</strong>：2026-04-17<br />
+<strong>适用项目</strong>：PPM 2025 AI 摘要系统</p>
+          </div>
+
+          <nav class="docs-pager-nav" aria-label="上下篇">
+            <a class="docs-pager prev" href="ai-engine.html"><span>上一篇</span><strong>AI 引擎接入文档</strong></a>
+            <a class="docs-pager next" href="docker.html"><span>下一篇</span><strong>Docker 服务实施手册</strong></a>
+          </nav>
+        </article>
+
+      <aside class="docs-toc" aria-label="本页目录">
+        <div class="docs-toc-title">本页目录</div>
+        <ul class="docs-toc-list"><li><a href="#_1">一、环境要求</a></li><li><a href="#_2">二、安装步骤</a><ul class="docs-toc-list"><li><a href="#21-linux">2.1 Linux 安装（推荐用于生产环境）</a></li><li><a href="#22-macos">2.2 macOS 安装</a></li><li><a href="#23-windows">2.3 Windows 安装</a></li></ul></li><li><a href="#ppm-ai">三、模型下载（针对 PPM AI 摘要系统）</a></li><li><a href="#_3">四、配置优化</a><ul class="docs-toc-list"><li><a href="#41">4.1 修改监听地址（允许远程访问）</a></li><li><a href="#42">4.2 配置模型存储路径（磁盘空间不足时）</a></li><li><a href="#43-gpu-nvidia">4.3 GPU 加速（如果有 NVIDIA 显卡）</a></li></ul></li><li><a href="#ppm">五、与 PPM 项目集成</a><ul class="docs-toc-list"><li><a href="#51-applicationyml">5.1 配置文件（application.yml）</a></li><li><a href="#52-ollama">5.2 验证 Ollama 可用性</a></li><li><a href="#53">5.3 对话记忆压缩配置</a></li><li><a href="#54">5.4 健康检查脚本</a></li></ul></li><li><a href="#_4">六、常见问题</a></li><li><a href="#_5">七、模型管理命令</a></li><li><a href="#_6">八、项目相关配置说明</a><ul class="docs-toc-list"><li><a href="#81">8.1 阈值配置（与代码对应）</a></li><li><a href="#82">8.2 摘要策略匹配</a></li></ul></li><li><a href="#_7">九、部署检查清单</a></li></ul>
+      </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="index.html">文档中心</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="docs.js?v=20261223c" defer></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>
