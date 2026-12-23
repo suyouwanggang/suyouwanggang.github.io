@@ -164,7 +164,17 @@
 </tr>
 </tbody>
 </table></div>
-<p>引擎请求核心链路：<code>AiChatController</code> → <code>ETOpenAiChatClient.chatCompletions(AiChatConfig)</code> → 异步执行 → <code>AiChatContext</code> 通过 <code>SseEmitter</code> 向客户端推送事件。</p>
+<p>引擎请求核心链路：</p>
+<ol>
+<li><strong>入口与校验</strong>：<code>AiChatController</code> 接收请求并校验登录态与请求签名；对话页、IM、MCP / A2A 客户端、定时任务、子智能体与 CLI 等内部链路最终也进入同一引擎。</li>
+<li><strong>上下文装配</strong>：<code>ETOpenAiChatClient.chatCompletions(AiChatConfig)</code> 初始化 <code>AiChatContext</code>（模型、历史、页面上下文、会话与用户），按需复用结果缓存或挂接同 key 在跑请求，随后异步执行并返回 <code>SseEmitter</code>。</li>
+<li><strong>拦截与编排</strong>：<code>AiChatInterceptor</code> 生命周期链（<code>onChatStart</code> / <code>onRoundStart</code> / <code>onBeforeRequestSend</code> / <code>onDelta</code> / <code>onToolCall</code> / <code>onToolCallResult</code> / <code>onChatEnd</code> 等）贯穿全程，负责上下文注入、会话裁剪、快照恢复、记忆与结构化输出；能力按 <code>search → get_api_detail → execute</code> 逐层召回注入本轮工具。</li>
+<li><strong>模型调用与工具闭环</strong>：模型网关按 <code>apiFormat</code> 适配 <code>chat_completions</code> / <code>responses</code> / <code>anthropic</code>，流式解析思考、正文与工具调用；工具并行执行、结果回填后进入下一轮，直到产出最终答案或达到轮次上限（80 轮）。</li>
+<li><strong>事件推送</strong>：执行过程中的帧进入 <code>ChatEventBus</code>，由 <code>AiChatSseWriter</code> 统一格式化为 SSE 事件（含心跳与错误帧）推送给客户端；订阅方也可通过 ChatEvent 实时外送。</li>
+</ol>
+<blockquote>
+<p><code>AiChatController</code> 只是对外 HTTP 入口之一：同一套引擎同时服务对话页、IM、MCP / A2A 与后台任务，接入方可从任一链路进入。</p>
+</blockquote>
 <hr />
 <h2 id="2">2. 引擎特征与亮点</h2>
 <blockquote>
