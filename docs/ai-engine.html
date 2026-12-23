@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 引擎接入文档 — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="在企业平台中接入 AI 能力的接口清单、鉴权约定与 SSE 流式协议。">
+  <meta property="og:title" content="AI 引擎接入文档 — 文档中心 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="在企业平台中接入 AI 能力的接口清单、鉴权约定与 SSE 流式协议。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+  <link rel="stylesheet" href="pygments.css?v=20261223c">
+  <link rel="stylesheet" href="docs.css?v=20261223c">
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="index.html" class="active" aria-current="page">文档</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container docs-container">
+      <nav class="breadcrumb docs-crumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+        <a href="index.html">文档中心</a><span aria-hidden="true">/</span>
+        <a href="index.html#cat-integration">集成与 API</a><span aria-hidden="true">/</span>
+        <span>AI 引擎接入文档</span>
+      </nav>
+
+      <div class="docs-layout">
+        <aside class="docs-sidebar" id="docsSidebar" aria-label="文档导航">
+          <div class="docs-sidebar-head">
+            <span>文档目录</span>
+            <button class="docs-sidebar-close" type="button" id="docsSidebarClose" aria-label="关闭文档目录">×</button>
+          </div>
+      <nav class="docs-nav" aria-label="文档目录">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">快速上手</div>
+          <ul>
+            <li><a href="quick-start.html">快速开始</a></li>
+            <li><a href="model-config.html">模型接入</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">扩展开发</div>
+          <ul>
+            <li><a href="plugin-guide.html">插件开发指南</a></li>
+            <li><a href="plugin-python.html">Python 插件示例</a></li>
+            <li><a href="plugin-node.html">Node 插件示例</a></li>
+            <li><a href="plugin-java.html">Java 插件示例</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">集成与 API</div>
+          <ul>
+            <li><a href="mcp.html">MCP 接入指南（独立版）</a></li>
+            <li><a href="mcp-full.html">MCP 接入指南（完整版）</a></li>
+            <li><a href="oauth.html">MCP OAuth 2.1 接入说明</a></li>
+            <li><a href="cli.html">CLI 接入指南</a></li>
+            <li><a href="chat-event.html">ChatEvent 事件契约</a></li>
+            <li><a href="custom-api.html">自定义 API 工作流程</a></li>
+            <li><a class="is-active" aria-current="page" href="ai-engine.html">AI 引擎接入文档</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">部署实施</div>
+          <ul>
+            <li><a href="ollama.html">Ollama 本地模型实施手册</a></li>
+            <li><a href="docker.html">Docker 服务实施手册</a></li>
+            <li><a href="deploy-config.html">部署推荐配置</a></li>
+            <li><a href="s3.html">对象存储（S3 兼容）实施手册</a></li>
+            <li><a href="im.html">IM 接入手册（钉钉 / 飞书）</a></li>
+            <li><a href="capability-import.html">AI 能力包导入实施手册</a></li>
+            <li><a href="config-templates.html">部署配置模板</a></li>
+          </ul>
+        </div>
+      </nav>
+        </aside>
+        <div class="docs-backdrop" id="docsBackdrop"></div>
+
+        <article class="docs-article">
+          <header class="docs-article-head">
+            <div class="docs-article-meta">
+              <span class="doc-badge ed-enterprise">企业版</span>
+              <span class="docs-cat-pill">集成与 API</span>
+            </div>
+            <h1>AI 引擎接入文档</h1>
+            <p class="docs-article-desc">在企业平台中接入 AI 能力的接口清单、鉴权约定与 SSE 流式协议。</p>
+            <div class="docs-article-actions">
+              <button class="docs-menu-btn" type="button" id="docsMenuToggle" aria-controls="docsSidebar" aria-expanded="false">☰ 文档目录</button>
+              <a class="docs-dl" href="src/ai-engine.md" download>下载 Markdown</a>
+            </div>
+          </header>
+
+          <div class="docs-content">
+<blockquote>
+<p>本文档面向需要在 EasyTrack 中接入 AI 能力的开发者，覆盖接口清单、鉴权约定、SSE 流式协议、请求/响应示例与最佳实践。</p>
+</blockquote>
+<hr />
+<h2 id="1">1. 概述</h2>
+<p>EasyTrack 内置一套 <strong>AI 智能引擎</strong>（AI Agent 平台），对外统一暴露在 <code>AiChatController</code> 中，路由前缀为 <code>/api/ai/chatController</code>。</p>
+<p>引擎核心能力：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>流式对话</strong></td>
+<td>兼容 <code>chat/completions</code>、<code>responses</code>、<code>anthropic</code> 三种接口形态的 SSE 流式对话，支持工具调用、思考过程、进度事件</td>
+</tr>
+<tr>
+<td><strong>能力（Tool/API）体系</strong></td>
+<td>系统内数百个业务能力以"工具"形式注册，AI 可自动搜索并执行，支持在线发现与刷新</td>
+</tr>
+<tr>
+<td><strong>结构化输出</strong></td>
+<td>支持 <code>json_schema</code> / <code>json_object</code> 结构化返回</td>
+</tr>
+<tr>
+<td><strong>智能体执行</strong></td>
+<td>通过 <code>agentDefineId</code> 执行预定义的 AI 智能体</td>
+</tr>
+<tr>
+<td><strong>文档能力</strong></td>
+<td>附件上传/下载等辅助能力</td>
+</tr>
+<tr>
+<td><strong>上下文快照</strong></td>
+<td>跨会话上下文持久化，支持 <code>sessionId</code> 续接</td>
+</tr>
+</tbody>
+</table></div>
+<p>引擎请求核心链路：<code>AiChatController</code> → <code>ETOpenAiChatClient.chatCompletions(AiChatConfig)</code> → 异步执行 → <code>AiChatContext</code> 通过 <code>SseEmitter</code> 向客户端推送事件。</p>
+<hr />
+<h2 id="2">2. 引擎特征与亮点</h2>
+<blockquote>
+<p>一句话定位：ET-AI 不是"AI 框架"，而是<strong>与业务深度绑定的有状态 AI 执行引擎</strong>——把 API 当作「能力」而非「函数」，AI 可 <strong>搜索 → 评价 → 选择 → 记忆 → 自动执行</strong>。</p>
+</blockquote>
+<h3 id="21">2.1 对话与流式</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>特征</th>
+<th>亮点说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>多协议模型网关</strong></td>
+<td>一套入口兼容三种接口形态，按 <code>provider.apiFormat</code> 自动适配请求构造与流解析：<code>chat_completions</code>（OpenAI Chat Completions）、<code>responses</code>（OpenAI Responses）、<code>anthropic</code>（Anthropic Messages），一个网关对接多家模型供应商</td>
+</tr>
+<tr>
+<td><strong>统一 SSE 事件协议</strong></td>
+<td>底层模型差异抹平为 <strong>12 种事件帧</strong>（<code>think</code> / <code>answer_delta</code> / <code>tool_calls</code> / <code>tool_result</code> / <code>finish</code> / …），内置自定义事件总线（ChatEventBus）+ 心跳保活 + 断线级联清理子上下文，前端只需实现一套协议</td>
+</tr>
+<tr>
+<td><strong>多轮工具调用闭环</strong></td>
+<td>思考（reasoning）→ 并行工具调用 → 结果回填 → 再生成，最多 <strong>80 轮</strong>，工具级并行执行 + 自动重试</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22">2.2 能力与工具体系</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>特征</th>
+<th>亮点说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>统一能力注册体系</strong></td>
+<td><code>ICapabilityRegistry</code> 统一建模 <strong>5 类能力</strong>（本地 Tool / 声明式 Agent / 外部 MCP / 自定义 HTTP API / 系统 HTTP API），跨类型一次搜索，按 INTERNAL / MCP / CLI 三模式过滤，支持热刷新与向量语义描述</td>
+</tr>
+<tr>
+<td><strong>三层 API 注入架构</strong>（业界独有）</td>
+<td><code>search → get_api_detail → execute_api_request</code>，数千个 API 由 AI 运行时逐层筛选、评分、分级注入；<strong>未被选中的 API 根本不进 Context</strong>，从源头避免 Token 浪费（架构级优化，优于协议级 Prompt Caching）</td>
+</tr>
+<tr>
+<td><strong>API 语义搜索系统</strong></td>
+<td>语义 / 领域+意图 / 批量多意图 / 宽松兜底 <strong>4 维搜索</strong>，可插拔搜索策略 + 上下文感知推荐（最近使用 + 同领域奖励分）+ 隐式学习（未选中 API 自动衰减权重）</td>
+</tr>
+<tr>
+<td><strong>参数解析容错</strong></td>
+<td>单引号 JSON、字段无引号、Java 注释、尾随逗号、Windows 路径 <code>\X</code>、裸 <code>@ref</code> 等 <strong>11 种 LLM 输出格式问题自动修复</strong>，AI 无需产出完美 JSON</td>
+</tr>
+<tr>
+<td><strong>大参数捕获与引用</strong>（业界独有）</td>
+<td><code>&lt;et_var_ref id="ID"&gt;</code> 标签定义大参数 → <code>@ref:ID</code> 轻量引用，超长 / 特殊字符参数不直塞 tool_call，避免截断与转义错误，失败自动检测并引导重试</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="23">2.3 执行引擎</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>特征</th>
+<th>亮点说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AiChatInterceptor 生命周期拦截器</strong></td>
+<td>洋葱栈模型（进入正序、退出逆序，嵌套资源自动收尾）：请求级 <code>onChatStart</code> / <code>onChatEnd</code>、轮次级 <code>onRoundStart</code> / <code>onRoundEnd</code>、发送前 <code>onBeforeRequestSend</code>、响应后 <code>onResponseReceived</code>、流式逐帧 <code>onDelta</code>、工具级 <code>onToolCall</code> / <code>onToolCallResult</code>、结果级 <code>beforeResultReturn</code>、取消级 <code>onCancel</code>。全链路<strong>可修改</strong>（改请求体 / 工具参数 / 工具结果 / 最终 answer·think），<code>@Component</code> 实现类自动注入所有 AI 请求，并支持运行时 <code>context.addInterceptor()</code> / <code>removeInterceptor()</code> 动态增删；内置 12 个实现（会话裁剪 / 上下文快照 / 长期记忆 / 结构化输出 / 自评价 / 文档捕获 / Excel·文件推送 / 智能体审计等）</td>
+</tr>
+<tr>
+<td><strong>结构化输出</strong></td>
+<td><code>json_schema</code> / <code>json_object</code> 结构化返回，输出校验 + 自动重试（最多 3 次）</td>
+</tr>
+<tr>
+<td><strong>AI 自评价 + 自动重答</strong></td>
+<td>AI 运行时注册评价标准 → LLM-as-Judge 评判 → 不通过<strong>自动重答</strong>（标准保留再评价），全程在线闭环</td>
+</tr>
+<tr>
+<td><strong>智能会话裁剪</strong></td>
+<td>AI 摘要替换长历史为 system 消息 + 独立线程池<strong>后台预摘要</strong>（随机 provider 防限速争抢）+ <code>dataMd5</code> 原始内容可追溯</td>
+</tr>
+<tr>
+<td><strong>计划执行 plan_execute</strong></td>
+<td>DAG 依赖调度 + 无依赖自动并行 + 循环依赖 DFS 预检 + 每步独立模型（providerId）+ SSE 实时进度 + 断点恢复</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="24">2.4 记忆与上下文</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>特征</th>
+<th>亮点说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>上下文快照持久化</strong></td>
+<td>跨对话恢复 API 权重 / 智能体栈 / 使用历史（<code>ContextSnapshotInterceptor</code>）</td>
+</tr>
+<tr>
+<td><strong>记忆系统</strong></td>
+<td>JDBC 持久化，个人 / 公司<strong>双域</strong>，自动注入 system prompt，支持 <code>@记忆:【key】</code> 引用语法 + LRU 访问追踪</td>
+</tr>
+<tr>
+<td><strong>页面上下文注入</strong></td>
+<td><code>pageContext</code> 将前端页面顶级对象注入，AI 感知当前页面状态，<code>sessionId</code> 跨请求续接</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="25">2.5 平台集成与生态</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>特征</th>
+<th>亮点说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>智能体（Agent）平台</strong></td>
+<td>声明式 <code>AgentDefine</code> + 自动参数收集（ask_user 交互）+ 嵌套子智能体<strong>隔离执行</strong> + 执行审计 + 反馈系统</td>
+</tr>
+<tr>
+<td><strong>双向 MCP 集成</strong></td>
+<td>Server + Client 双向，网关智能识别（网关型 / 静态型差异化注入），支持 HTTP+SSE / Stdio 传输，两阶段 DIALOG 用户交互</td>
+</tr>
+<tr>
+<td><strong>Skill 系统</strong></td>
+<td>声明式 YAML+Markdown 技能，工作区文件读写 / Python·Bash·Node 脚本执行 / Docker 沙箱，WatchService 热加载 + 依赖自动安装 + URL 远程导入</td>
+</tr>
+<tr>
+<td><strong>CLI 集成</strong></td>
+<td><code>ppm</code> 命令 365+ 能力：前缀匹配、能力分组发现、语义搜索、批量执行、管道 JSON 输出、JWT+HMAC 认证</td>
+</tr>
+<tr>
+<td><strong>用户交互 ConfirmTool</strong></td>
+<td>confirm / select / multiselect / input 四类交互，同一 API 支持 INTERNAL（SSE 阻塞）与 MCP（两阶段 DIALOG）双模式，超时自动取消</td>
+</tr>
+<tr>
+<td><strong>Token 追踪与成本估算</strong></td>
+<td>按轮次明细追踪 + 缓存命中 / 未命中区分（promptCacheHitTokens）+ 内置四档价格成本估算</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>另含：文档与产出（Word / PDF / HTML / EPUB、Excel 报表、文件上传下载）、可靠性保障（请求重试 + 抖动退避 + 并发信号量、SSE 心跳、签名防重放、异步流式执行）、运维可观测（能力注册表在线热刷新 <code>refreshRegistry</code>、能力清单实时发现 <code>getApis</code>）。</p>
+</blockquote>
+<hr />
+<h2 id="3">3. 接入前提</h2>
+<ol>
+<li><strong>用户登录</strong>：所有接口均需在<strong>已登录</strong>状态下调用，服务端会校验当前用户是否已登录，未登录返回 401。</li>
+<li><strong>请求头签名</strong>（必选）：AI 对话接口必须携带 <code>content-digest</code>（及 <code>content-date</code>）请求头，服务端<strong>强制校验</strong>，缺失或校验失败将拒绝请求，详见 <a href="#52-请求签名校验sha">5.2 请求签名校验</a>。</li>
+<li><strong>模型配置</strong>：需在系统后台「智能体」模块中已配置可用的 AI Provider（模型网关），接入方通过 <code>provider</code> + <code>model</code> 字段指定。</li>
+</ol>
+<hr />
+<h2 id="4">4. 接口总览</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>方法</th>
+<th>路径</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>POST</td>
+<td><code>/api/ai/chatController/chat/completions</code></td>
+<td><strong>核心流式对话</strong>（SSE，功能最全）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>POST</td>
+<td><code>/api/ai/chatController/chatClean</code></td>
+<td>精简流式对话（跳过系统提示词、简化适配器）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>POST</td>
+<td><code>/api/ai/chatController/chat/startTip</code></td>
+<td>获取 AI 启动欢迎语（同步返回文本）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>POST</td>
+<td><code>/api/ai/chatController/getApis</code></td>
+<td>获取已注册的全部 AI 能力（API/Tool）定义</td>
+</tr>
+<tr>
+<td>5</td>
+<td>POST</td>
+<td><code>/api/ai/chatController/refreshRegistry</code></td>
+<td>手动刷新能力注册表（需企业管理员）</td>
+</tr>
+<tr>
+<td>6</td>
+<td>POST</td>
+<td><code>/api/ai/chatController/addFiles</code></td>
+<td>上传 AI 附件文件</td>
+</tr>
+<tr>
+<td>7</td>
+<td>GET</td>
+<td><code>/api/ai/chatController/download?fileId=xxx</code></td>
+<td>下载 AI 工具生成的文件</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>注：接口 6（addFiles）依赖系统 Wiki/知识库组件。</p>
+</blockquote>
+<hr />
+<h2 id="5">5. 通用约定</h2>
+<h3 id="51">5.1 登录鉴权</h3>
+<p>接口通过会话上下文获取当前用户，无需在 body 中传用户信息。若未登录，接口返回 <strong>401</strong>（前端收到 401 后通常弹出登录框）。</p>
+<h3 id="52-sha">5.2 请求签名校验（sha）</h3>
+<p><code>AiChatController</code> 在 <code>chat/completions</code>、<code>chatClean</code>、<code>chat/startTip</code> 中调用 <code>AiRequestShaCheckUtil.checkShaInput(param)</code> 进行签名校验，用于<strong>防篡改与防重放</strong>。</p>
+<p><strong>签名计算方式</strong>：</p>
+<div class="codehilite"><pre><span></span><code>dateString  = 当前时间 UTC 字符串（GMT 格式）
+value       = AES_encrypt(sharedShaKey)   // sharedShaKey 为前后端共享密钥
+raw         = dateString + ":" + value + ":" + JSON.stringify(body)
+content-digest = SHA1_hex(raw)            // SHA-1 十六进制字符串
+</code></pre></div>
+
+<p><strong>请求头</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Header</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>content-digest</code></td>
+<td>上述 SHA-1 签名值（<strong>必传</strong>，缺失或校验失败即拒绝请求）</td>
+</tr>
+<tr>
+<td><code>content-date</code></td>
+<td>AES 加密的 GMT 时间，用于防重放；与服务器时间差超过 30 分钟视为无效</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>⚠️ <strong>必选校验（对接规范）</strong>：新接入方<strong>必须</strong>携带 <code>content-digest</code> 与 <code>content-date</code> 签名头；签名不匹配、或 <code>content-date</code> 时间与服务器差超过 30 分钟，请求将被拒绝。接入方必须保证请求体与签名 raw 串完全一致（字段顺序影响 SHA-1 结果）。</p>
+<p>💡 <strong>向后兼容</strong>：后端对<strong>完全未携带签名头</strong>（<code>content-digest</code>）的旧调用方做兼容放行；但<strong>一旦携带签名头即强制完整校验</strong>，任何不一致直接拒绝。安全起见，新接入一律按「必选」实现，不要依赖放行逻辑。</p>
+</blockquote>
+<h3 id="53-sse-sse-client-id">5.3 SSE 会话标识 <code>sse-client-id</code></h3>
+<p><code>chat/completions</code> 支持请求头 <code>sse-client-id</code> 标识客户端会话：</p>
+<ul>
+<li>前端首次发起时生成一个 UUID 并复用于后续所有请求（用于定位/续接同一会话）；</li>
+<li>若未传，服务端自动生成一个 UUID；</li>
+<li>服务端在响应中会通过该标识关联上下文（见 <code>AiChatContext.bindRequestResponse</code>）。</li>
+</ul>
+<h3 id="54">5.4 响应内容类型</h3>
+<p>流式接口响应头：</p>
+<div class="codehilite"><pre><span></span><code>Content-Type: text/event-stream;charset=UTF-8
+Cache-Control: no-cache
+Connection: keep-alive
+X-Accel-Buffering: no
+</code></pre></div>
+
+<p><code>X-Accel-Buffering: no</code> 用于避免 Nginx 等反向代理缓冲导致流式不实时。</p>
+<hr />
+<h2 id="6-ai">6. 核心接口：AI 流式对话</h2>
+<h3 id="61">6.1 接口定义</h3>
+<div class="codehilite"><pre><span></span><code>POST /api/ai/chatController/chat/completions
+Content-Type: application/json
+</code></pre></div>
+
+<h3 id="62-airequestparam">6.2 请求体：<code>AiRequestParam</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>messages</code></td>
+<td>Array</td>
+<td><strong>是</strong></td>
+<td>对话消息列表，OpenAI 格式（<code>role</code> / <code>content</code> / <code>tool_calls</code> / <code>tool_call_id</code>）</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>String</td>
+<td>否</td>
+<td>模型名称，如 <code>gpt-3.5-turbo</code></td>
+</tr>
+<tr>
+<td><code>provider</code></td>
+<td>Object</td>
+<td>否</td>
+<td>模型网关；结构 <code>{id, apiurl, apiFormat?}</code>，<code>apiFormat</code> 默认 <code>chat_completions</code></td>
+</tr>
+<tr>
+<td><code>stream</code></td>
+<td>Boolean</td>
+<td>否</td>
+<td>是否流式（引擎固定 SSE 返回）</td>
+</tr>
+<tr>
+<td><code>tools</code> / <code>tools_names</code></td>
+<td>Array</td>
+<td>否</td>
+<td>指定本次可用的工具集合 / 工具名列表</td>
+</tr>
+<tr>
+<td><code>sessionId</code></td>
+<td>String</td>
+<td>否</td>
+<td>会话 ID，用于上下文续接</td>
+</tr>
+<tr>
+<td><code>pageContext</code></td>
+<td>String</td>
+<td>否</td>
+<td>页面上下文，注入页面顶级对象，供引擎理解当前页面状态</td>
+</tr>
+<tr>
+<td><code>agentDefineId</code></td>
+<td>Integer</td>
+<td>否</td>
+<td>预定义 AI 智能体 ID，执行时引擎按智能体定义运行</td>
+</tr>
+<tr>
+<td><code>responseFormat</code></td>
+<td>Object</td>
+<td>否</td>
+<td>结构化输出：<code>{type: "text"|"json_schema"|"json_object", jsonSchema?: {...}}</code></td>
+</tr>
+<tr>
+<td><code>options</code></td>
+<td>Object</td>
+<td>否</td>
+<td>透传的额外参数（如采样温度等）</td>
+</tr>
+<tr>
+<td><code>tool_choice</code></td>
+<td>Object</td>
+<td>否</td>
+<td>工具选择策略</td>
+</tr>
+<tr>
+<td><code>noContextSnapshotStore</code></td>
+<td>Boolean</td>
+<td>否</td>
+<td><code>true</code> 时不保存上下文快照（跨会话记忆）</td>
+</tr>
+<tr>
+<td><code>sha</code></td>
+<td>String</td>
+<td>否</td>
+<td>签名（亦可通过请求头传入）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>messages 完整示例</strong>（含多轮工具调用，基于真实对话精简并脱敏）：</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"provider"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;你的模型网关ID&gt;"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"apiurl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://&lt;你的AI网关地址&gt;/chat/completions"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;模型名称&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"stream"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"messages"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"查询我的待办情况"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"reasoning_content"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"assistant"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"正在搜索待办相关能力…"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"reasoning_content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"用户想查看自己的待办情况，先搜索系统中与待办查询相关的能力，找到合适 API 后再执行。"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"tool_calls"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"call_xxx1"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"function"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"function"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"et_search_apis_by_intent"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{\"intent\": \"查询我的待办列表\", \"keywords\": \"todo,list\"}"</span>
+<span class="w">          </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tool"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"tool_call_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"call_xxx1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[ApiMatchResult(score=1.0, apiDetail=AiApiDetail(definition=AiApiDefinition(apiCode=et.todo.list, apiName=【待办】查询指定类型待办详情列表, apiPath=/api/portal/home/todo/list, method=POST, desc=…), bodyFields=[ApiField(name=tabKey, …), ApiField(name=pageNo, …)]))]"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"assistant"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"正在查询我的待办列表…"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"reasoning_content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"已找到待办查询接口 et.todo.list，参数为 tabKey、pageNo、pageSize，执行查询。"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"tool_calls"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"call_xxx2"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"function"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"function"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"et_execute_api_request"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{\"request\": {\"apiCode\": \"et.todo.list\", \"url\": \"/api/portal/home/todo/list\", \"method\": \"POST\", \"requestBody\": \"{\\\"tabKey\\\":\\\"task\\\",\\\"pageNo\\\":1,\\\"pageSize\\\":10}\"}}"</span>
+<span class="w">          </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tool"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"tool_call_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"call_xxx2"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{\"code\":\"success\",\"data\":[{\"id\":123,\"title\":\"&lt;待办标题&gt;\",\"status\":\"待处理\",\"deadline\":\"2026-08-15\"}, …], \"page\":{\"totalRows\":5}}"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<blockquote>
+<p>说明：示例保留引擎真实请求形态（<code>provider</code> 网关 + <code>reasoning_content</code> 思考过程 + 多轮 <code>tool_calls</code>/<code>tool</code> 闭环），已对网关地址、内部接口与业务数据做占位脱敏。</p>
+</blockquote>
+<h3 id="63-sse">6.3 SSE 流式响应协议</h3>
+<p>每个 SSE 消息的 <code>data</code> 为一段 JSON，结构为统一帧 <code>ChatSseFrame</code>：</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;事件类型&gt;"</span><span class="p">,</span><span class="w"> </span><span class="nt">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;事件数据&gt;"</span><span class="p">,</span><span class="w"> </span><span class="nt">"flag"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AiResponse"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>事件类型，见下节 <code>SseFrameType</code></td>
+</tr>
+<tr>
+<td><code>content</code></td>
+<td>事件数据（按类型不同为字符串 / 对象）</td>
+</tr>
+<tr>
+<td><code>flag</code></td>
+<td>固定标识 <code>"AiResponse"</code>，用于过滤非引擎消息</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>前端务必校验 <code>flag === "AiResponse"</code> 后再处理，避免误消费其他来源的推送。</p>
+</blockquote>
+<h3 id="64-sseframetype">6.4 事件帧说明（<code>SseFrameType</code>）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>事件类型</th>
+<th>说明</th>
+<th>content 形态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>think</code></td>
+<td>模型思考过程</td>
+<td>增量文本</td>
+</tr>
+<tr>
+<td><code>answer_delta</code></td>
+<td>回答增量（流式）</td>
+<td><code>{round, data, delta, ...}</code></td>
+</tr>
+<tr>
+<td><code>answer</code></td>
+<td>完整回答</td>
+<td>文本</td>
+</tr>
+<tr>
+<td><code>tool_calls</code></td>
+<td>触发工具调用</td>
+<td>工具调用对象数组</td>
+</tr>
+<tr>
+<td><code>tool_result</code></td>
+<td>工具执行结果</td>
+<td>工具结果</td>
+</tr>
+<tr>
+<td><code>bound_records</code></td>
+<td>关联的业务记录</td>
+<td>记录列表</td>
+</tr>
+<tr>
+<td><code>token_usage</code></td>
+<td>token 用量统计</td>
+<td>对象</td>
+</tr>
+<tr>
+<td><code>plan_progress_data</code></td>
+<td>多步骤计划进度（JSON，<code>type</code> 字段区分 page/batch/request）</td>
+<td>对象</td>
+</tr>
+<tr>
+<td><code>restart</code></td>
+<td>触发重答/重启</td>
+<td>对象</td>
+</tr>
+<tr>
+<td><code>finish</code></td>
+<td>流结束</td>
+<td>对象</td>
+</tr>
+<tr>
+<td><code>server_error</code></td>
+<td>服务端错误</td>
+<td>错误对象（SSE event name 映射为 <code>error</code>）</td>
+</tr>
+<tr>
+<td><code>error_over_times</code></td>
+<td>重试超限错误</td>
+<td>错误对象（SSE event name 映射为 <code>error</code>）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>协议细节：<code>server_error</code>、<code>error_over_times</code> 通过 <code>SseEmitter.event().name("error").data(frame)</code> 推送，即收到 <code>event: error</code>；其余事件以普通 <code>data</code> 推送。引擎内部每 30 秒发送心跳注释行（<code>: keep-alive</code>）保持长连接。</p>
+</blockquote>
+<h3 id="65-curl">6.5 完整接入示例（curl）</h3>
+<div class="codehilite"><pre><span></span><code>curl<span class="w"> </span>-N<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s1">'http://&lt;host&gt;:8081/api/ai/chatController/chat/completions'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Cookie: &lt;登录态 Cookie&gt;'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'sse-client-id: 550e8400-e29b-41d4-a716-446655440000'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'content-digest: &lt;SHA1(dateString:value:body)&gt;'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">    "provider": {"id": "openai", "apiurl": "https://api.xxx.com/v1"},</span>
+<span class="s1">    "model": "gpt-4o-mini",</span>
+<span class="s1">    "stream": true,</span>
+<span class="s1">    "messages": [</span>
+<span class="s1">      {"role": "system", "content": "你是企业级智能业务助理。"},</span>
+<span class="s1">      {"role": "user", "content": "查询我名下的项目列表"}</span>
+<span class="s1">    ]</span>
+<span class="s1">  }'</span>
+</code></pre></div>
+
+<h3 id="66-post-sse">6.6 完整接入示例（前端：POST + SSE）</h3>
+<blockquote>
+<p>⚠️ 浏览器原生 <code>EventSource</code> 仅支持 GET，引擎接口为 POST，因此前端需使用 <strong>fetch + ReadableStream</strong> 或现成的 <code>fetchEventSource</code>（<code>@microsoft/fetch-event-source</code>）库。以下为系统前端 <code>src/service/openai/chat.ai.service.ts</code> 的真实接入方式。</p>
+</blockquote>
+<div class="codehilite"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">fetchEventSource</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@microsoft/fetch-event-source'</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">body</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">pageContext</span><span class="o">:</span><span class="w"> </span><span class="kt">undefined</span><span class="p">,</span><span class="w">                       </span><span class="c1">// 可选：页面上下文</span>
+<span class="w">  </span><span class="nx">provider</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">provider.id</span><span class="p">,</span><span class="w"> </span><span class="nx">apiurl</span><span class="o">:</span><span class="w"> </span><span class="kt">provider.apiurl</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">model</span><span class="o">:</span><span class="w"> </span><span class="kt">provider.model</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">stream</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">messages</span><span class="p">,</span><span class="w">                                     </span><span class="c1">// OpenAI 格式消息</span>
+<span class="w">  </span><span class="nx">tools</span><span class="p">,</span><span class="w">                                        </span><span class="c1">// 可选工具</span>
+<span class="p">};</span>
+
+<span class="c1">// 1) 生成签名</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">dateString</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">().</span><span class="nx">toUTCString</span><span class="p">();</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">AES_encrypt</span><span class="p">(</span><span class="nx">SHARED_SHA_KEY</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">dateString</span><span class="si">}</span><span class="sb">:</span><span class="si">${</span><span class="nx">value</span><span class="si">}</span><span class="sb">:</span><span class="si">${</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">body</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">sha1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">sha1Hex</span><span class="p">(</span><span class="nx">raw</span><span class="p">);</span><span class="w">                       </span><span class="c1">// 即 content-digest</span>
+
+<span class="c1">// 2) 发起 POST SSE 流式请求</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">fetchEventSource</span><span class="p">(</span><span class="s1">'/api/ai/chatController/chat/completions'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s1">'POST'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">openWhenHidden</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s1">'sse-client-id'</span><span class="o">:</span><span class="w"> </span><span class="nx">sseClientID</span><span class="p">,</span><span class="w">                </span><span class="c1">// 客户端会话 UUID</span>
+<span class="w">    </span><span class="s1">'content-digest'</span><span class="o">:</span><span class="w"> </span><span class="nx">sha1</span><span class="p">,</span>
+<span class="w">    </span><span class="s1">'Content-Type'</span><span class="o">:</span><span class="w"> </span><span class="s1">'application/json'</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="kt">JSON.stringify</span><span class="p">(</span><span class="nx">body</span><span class="p">),</span>
+<span class="w">  </span><span class="nx">signal</span><span class="o">:</span><span class="w"> </span><span class="kt">abort.signal</span><span class="p">,</span>
+<span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="nx">onopen</span><span class="p">(</span><span class="nx">response</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">ok</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">headers</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s1">'content-type'</span><span class="p">)</span><span class="o">?</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="s1">'text/event-stream'</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">401</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">FatalError</span><span class="p">();</span><span class="w">   </span><span class="c1">// 密钥错误</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">499</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* 登录失效，弹窗重登后重试 */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">FatalError</span><span class="p">();</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">onmessage</span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">data</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">data</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">[</span><span class="s1">'[DONE]'</span><span class="p">,</span><span class="w"> </span><span class="s1">'NONE'</span><span class="p">,</span><span class="w"> </span><span class="s1">'none'</span><span class="p">].</span><span class="nx">includes</span><span class="p">(</span><span class="nx">data</span><span class="p">.</span><span class="nx">trim</span><span class="p">()))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">  </span><span class="c1">// 结束标识</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">chunk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">chunk</span><span class="p">.</span><span class="nx">flag</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">'AiResponse'</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">     </span><span class="c1">// 过滤非引擎帧</span>
+
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="nx">chunk</span><span class="p">.</span><span class="kr">type</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">case</span><span class="w"> </span><span class="s1">'answer_delta'</span><span class="o">:</span>
+<span class="w">        </span><span class="nx">answerText</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nx">chunk</span><span class="p">.</span><span class="nx">content</span><span class="p">.</span><span class="nx">data</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span><span class="w">  </span><span class="c1">// 累加增量</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">      </span><span class="k">case</span><span class="w"> </span><span class="s1">'tool_calls'</span><span class="o">:</span>
+<span class="w">        </span><span class="nx">renderToolCall</span><span class="p">(</span><span class="nx">chunk</span><span class="p">.</span><span class="nx">content</span><span class="p">);</span><span class="w">           </span><span class="c1">// 展示工具调用过程</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">      </span><span class="k">case</span><span class="w"> </span><span class="s1">'tool_result'</span><span class="o">:</span>
+<span class="w">        </span><span class="nx">renderToolResult</span><span class="p">(</span><span class="nx">chunk</span><span class="p">.</span><span class="nx">content</span><span class="p">);</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">      </span><span class="k">case</span><span class="w"> </span><span class="s1">'finish'</span><span class="o">:</span>
+<span class="w">        </span><span class="nx">onFinish</span><span class="p">();</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">      </span><span class="k">case</span><span class="w"> </span><span class="s1">'server_error'</span><span class="o">:</span>
+<span class="w">      </span><span class="k">case</span><span class="w"> </span><span class="s1">'error_over_times'</span><span class="o">:</span>
+<span class="w">        </span><span class="nx">showError</span><span class="p">(</span><span class="nx">chunk</span><span class="p">.</span><span class="nx">content</span><span class="p">);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<h3 id="67-java">6.7 服务端 Java 接入（复用引擎）</h3>
+<p>引擎内部也可被其他服务端模块直接调用：</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">com.easytrack.ai.agent.chatClient.chat.ETOpenAiChatClient</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">com.easytrack.ai.agent.chatClient.model.vo.AiChatConfig</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">com.easytrack.ai.agent.chatClient.model.vo.AiRequestParam</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">com.easytrack.ai.agent.chatClient.model.vo.StructuredOutputSchema</span><span class="p">;</span>
+
+<span class="c1">// 1) 同步取回答（阻塞等待完整结果）</span>
+<span class="n">String</span><span class="w"> </span><span class="n">answer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ETOpenAiChatClient</span><span class="p">.</span><span class="na">getInstance</span><span class="p">().</span><span class="na">chatGetAnswer</span><span class="p">(</span>
+<span class="w">    </span><span class="n">AiChatConfig</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">user</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">param</span><span class="p">(</span><span class="n">param</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">());</span>
+
+<span class="c1">// 2) 流式（异步返回上下文，可拿到 SseEmitter 推向客户端）</span>
+<span class="n">AiChatContext</span><span class="w"> </span><span class="n">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ETOpenAiChatClient</span><span class="p">.</span><span class="na">getInstance</span><span class="p">().</span><span class="na">chatCompletions</span><span class="p">(</span>
+<span class="w">    </span><span class="n">AiChatConfig</span><span class="p">.</span><span class="na">builder</span><span class="p">().</span><span class="na">user</span><span class="p">(</span><span class="n">user</span><span class="p">).</span><span class="na">param</span><span class="p">(</span><span class="n">param</span><span class="p">).</span><span class="na">build</span><span class="p">());</span>
+<span class="n">AiChatContext</span><span class="p">.</span><span class="na">bindRequestResponse</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">response</span><span class="p">,</span><span class="w"> </span><span class="n">request</span><span class="p">);</span><span class="w">  </span><span class="c1">// 绑定 HTTP 响应</span>
+<span class="k">return</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">getEmitter</span><span class="p">();</span><span class="w">                                    </span><span class="c1">// 返回 SseEmitter</span>
+
+<span class="c1">// 3) 服务端结构化输出（优先级高于 param.responseFormat）</span>
+<span class="n">AiChatConfig</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">user</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">param</span><span class="p">(</span><span class="n">param</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">responseFormat</span><span class="p">(</span><span class="n">StructuredOutputSchema</span><span class="p">.</span><span class="na">jsonSchema</span><span class="p">(</span><span class="s">"{...}"</span><span class="p">))</span><span class="w"> </span><span class="c1">// 要求输出符合 JSON Schema</span>
+<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+</code></pre></div>
+
+<p><code>AiChatConfig</code> 关键配置项：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user</code> / <code>param</code></td>
+<td>当前用户 与 请求参数</td>
+</tr>
+<tr>
+<td><code>useSimpleAdapter</code></td>
+<td><code>true</code> 使用简化适配器（chatClean 模式）</td>
+</tr>
+<tr>
+<td><code>skipSystemPrompt</code></td>
+<td><code>true</code> 跳过引擎系统提示词注入，仅用自身 messages（适合 replan/摘要等纯技术调用）</td>
+</tr>
+<tr>
+<td><code>internalSilent</code></td>
+<td>内部静默模式：不推 SSE 到前端（摘要等后台任务使用）</td>
+</tr>
+<tr>
+<td><code>responseFormat</code></td>
+<td>结构化输出 Schema（服务端入口）</td>
+</tr>
+<tr>
+<td><code>dynamicSystemEnabled</code></td>
+<td>是否启用动态系统上下文组装（默认开启）</td>
+</tr>
+<tr>
+<td><code>customizer</code></td>
+<td>追加自定义回调（如 <code>c.getLoginAuth().extractFromRequest(request)</code>）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="7-chatclean">7. 精简对话接口 chatClean</h2>
+<p>与 <code>chat/completions</code> 同构，但引擎以 <strong>clean 模式</strong> 执行：</p>
+<div class="codehilite"><pre><span></span><code>POST /api/ai/chatController/chatClean
+</code></pre></div>
+
+<p>差异点：请求内部以 <code>skipSystemPrompt=true</code> + <code>useSimpleAdapter=true</code> 构建 <code>AiChatConfig</code>，即 <strong>不注入引擎系统提示词、采用简化适配器</strong>。适合纯文本对话、无需系统能力的场景，响应仍为 SSE 流。</p>
+<hr />
+<h2 id="8-chatstarttip">8. 启动欢迎语 chat/startTip</h2>
+<p>同步接口，返回一段 AI 自我介绍欢迎语（≤150 字），用于前端对话框初始化展示：</p>
+<div class="codehilite"><pre><span></span><code>POST /api/ai/chatController/chat/startTip
+Content-Type: application/json
+</code></pre></div>
+
+<p>请求体示例：</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"provider"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"openai"</span><span class="p">,</span><span class="w"> </span><span class="nt">"apiurl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.xxx.com/v1"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gpt-4o-mini"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"stream"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>服务端会强制注入"作为企业级智能业务助理介绍自己"的系统指令，并设置 <code>noContextSnapshotStore=true</code>（不保存快照）。响应为 <code>BaseMvcResult&lt;String&gt;</code>，<code>data</code> 为欢迎语文本。</p>
+<hr />
+<h2 id="9">9. 能力发现与刷新</h2>
+<h3 id="91-getapis-ai">9.1 getApis：获取全部 AI 能力定义</h3>
+<div class="codehilite"><pre><span></span><code>POST /api/ai/chatController/getApis
+</code></pre></div>
+
+<p>返回 <code>BaseMvcResult&lt;List&lt;AiApiDefinition&gt;&gt;</code>，列出引擎当前注册的全部 AI 能力（业务 API + 工具 + 智能体），每个 <code>AiApiDefinition</code> 含能力编码、名称、描述、入参 Schema 等元数据。用于：</p>
+<ul>
+<li>前端渲染能力清单 / 搜索；</li>
+<li>接入方了解系统"能做什么"，从而编写准确的提示词。</li>
+</ul>
+<blockquote>
+<p>引擎内部采用<strong>三层能力架构</strong>：<code>search</code>（海选匹配）→ <code>get_api_detail</code>（精选取参）→ <code>execute_api_request</code>（执行）。AI 在对话中通过这组工具自主完成"理解需求 → 找 API → 取参数 → 执行"。</p>
+</blockquote>
+<h3 id="92-refreshregistry">9.2 refreshRegistry：手动刷新注册表</h3>
+<div class="codehilite"><pre><span></span><code>POST /api/ai/chatController/refreshRegistry
+</code></pre></div>
+
+<ul>
+<li>仅 <strong>企业管理员</strong> 可调用（非管理员抛 <code>ApiLogicException</code>）；</li>
+<li>触发 <code>CapabilityRegistryRefreshEvent</code>（类型 <code>MANUAL_TRIGGER</code>），异步执行注册表刷新、缓存更新与向量库重建；</li>
+<li>返回 <code>BaseMvcResult.success("注册表刷新已触发")</code>。</li>
+</ul>
+<blockquote>
+<p>开发/运维场景使用：新增 <code>@Tool</code> 或 <code>@AiApiFunction</code> 能力后，服务端可通过该接口在线感知，无需重启。</p>
+</blockquote>
+<hr />
+<h2 id="10">10. 文件接口</h2>
+<h3 id="101-addfiles-ai">10.1 addFiles：上传 AI 附件</h3>
+<div class="codehilite"><pre><span></span><code>POST /api/ai/chatController/addFiles
+Content-Type: multipart/form-data
+</code></pre></div>
+
+<ul>
+<li>参数：<code>files</code>（可多个 <code>MultipartFile</code>）；</li>
+<li>流程：校验后缀（<code>AttachUtils.checkFileSuffix</code>）→ 写入 Wiki 知识库（空间类型 <code>ai_file</code>）→ 返回文件 ID 列表；</li>
+<li>返回：<code>BaseMvcResult&lt;List&lt;Integer&gt;&gt;</code>，<code>data</code> 为新建文档 ID 数组（作为附件引用）。</li>
+</ul>
+<h3 id="102-download-ai">10.2 download：下载 AI 工具生成的文件</h3>
+<div class="codehilite"><pre><span></span><code>GET /api/ai/chatController/download?fileId=xxx
+</code></pre></div>
+
+<ul>
+<li>通过 <code>FileCacheManager</code> 查找缓存文件（文件不存在/已过期返回 404）；</li>
+<li>支持 Range 断点下载（<code>RangeDownFileUtil.normalDownFile</code>），按文件后缀设置 <code>Content-Type</code>。</li>
+</ul>
+<hr />
+<h2 id="11">11. 接入注意事项</h2>
+<ol>
+<li><strong>流式连接保活</strong>：接口每 30 秒发送 <code>: keep-alive</code> 心跳注释，代理层（Cloudflare/Nginx）需避免在 100 秒内掐断空闲连接；反向代理需透传 <code>X-Accel-Buffering: no</code> 或等价关闭缓冲。</li>
+<li><strong>结束标识</strong>：SSE 中 <code>[DONE]</code> / <code>NONE</code> 表示对话结束，客户端需据此结束累积。</li>
+<li><strong><code>flag</code> 过滤</strong>：解析帧时先校验 <code>flag === "AiResponse"</code>，避免误处理非引擎推送。</li>
+<li><strong>错误事件</strong>：<code>server_error</code> / <code>error_over_times</code> 以 <code>event: error</code> 形式推送，前端应监听 error 事件。</li>
+<li><strong>签名一致性</strong>：<code>content-digest</code> 的 raw 串由 <code>dateString:value:bodyStr</code> 拼接，<code>bodyStr</code> 必须与请求体序列化结果<strong>完全一致</strong>（字段顺序影响 SHA-1 结果），签名已为必选，服务端与前端必须共用同一序列化方案。</li>
+<li><strong>会话续接</strong>：复用 <code>sessionId</code>（或 <code>sse-client-id</code>）可在多轮请求间保持上下文；需要关闭跨会话记忆时传 <code>noContextSnapshotStore=true</code>。</li>
+<li><strong>结构化输出</strong>：<code>responseFormat.json_schema</code> 要求输出严格符合 Schema，引擎不满足时自动重答修正，适合需要固定 JSON 结构的场景。</li>
+<li><strong>能力注册</strong>：系统新增能力后，生产环境一般随重启自动注册；调试期可用 <code>refreshRegistry</code>（管理员）热刷新。</li>
+</ol>
+<hr />
+<p><em>文档生成依据：<code>AiChatController.java</code>、<code>AiRequestParam.java</code>、<code>AiChatConfig.java</code>、<code>AiChatContext.java</code>、<code>AiChatSseWriter.java</code>、<code>SseFrameType.java</code>、<code>ChatSseFrame.java</code>、<code>AiRequestShaCheckUtil.java</code>、<code>HeartbeatWriterUtil.java</code>、<code>AiHttpChatAdapter.java</code> 及前端 <code>chat.ai.service.ts</code>。</em></p>
+          </div>
+
+          <nav class="docs-pager-nav" aria-label="上下篇">
+            <a class="docs-pager prev" href="custom-api.html"><span>上一篇</span><strong>自定义 API 工作流程</strong></a>
+            <a class="docs-pager next" href="ollama.html"><span>下一篇</span><strong>Ollama 本地模型实施手册</strong></a>
+          </nav>
+        </article>
+
+      <aside class="docs-toc" aria-label="本页目录">
+        <div class="docs-toc-title">本页目录</div>
+        <ul class="docs-toc-list"><li><a href="#1">1. 概述</a></li><li><a href="#2">2. 引擎特征与亮点</a><ul class="docs-toc-list"><li><a href="#21">2.1 对话与流式</a></li><li><a href="#22">2.2 能力与工具体系</a></li><li><a href="#23">2.3 执行引擎</a></li><li><a href="#24">2.4 记忆与上下文</a></li><li><a href="#25">2.5 平台集成与生态</a></li></ul></li><li><a href="#3">3. 接入前提</a></li><li><a href="#4">4. 接口总览</a></li><li><a href="#5">5. 通用约定</a><ul class="docs-toc-list"><li><a href="#51">5.1 登录鉴权</a></li><li><a href="#52-sha">5.2 请求签名校验（sha）</a></li><li><a href="#53-sse-sse-client-id">5.3 SSE 会话标识 sse-client-id</a></li><li><a href="#54">5.4 响应内容类型</a></li></ul></li><li><a href="#6-ai">6. 核心接口：AI 流式对话</a><ul class="docs-toc-list"><li><a href="#61">6.1 接口定义</a></li><li><a href="#62-airequestparam">6.2 请求体：AiRequestParam</a></li><li><a href="#63-sse">6.3 SSE 流式响应协议</a></li><li><a href="#64-sseframetype">6.4 事件帧说明（SseFrameType）</a></li><li><a href="#65-curl">6.5 完整接入示例（curl）</a></li><li><a href="#66-post-sse">6.6 完整接入示例（前端：POST + SSE）</a></li><li><a href="#67-java">6.7 服务端 Java 接入（复用引擎）</a></li></ul></li><li><a href="#7-chatclean">7. 精简对话接口 chatClean</a></li><li><a href="#8-chatstarttip">8. 启动欢迎语 chat/startTip</a></li><li><a href="#9">9. 能力发现与刷新</a><ul class="docs-toc-list"><li><a href="#91-getapis-ai">9.1 getApis：获取全部 AI 能力定义</a></li><li><a href="#92-refreshregistry">9.2 refreshRegistry：手动刷新注册表</a></li></ul></li><li><a href="#10">10. 文件接口</a><ul class="docs-toc-list"><li><a href="#101-addfiles-ai">10.1 addFiles：上传 AI 附件</a></li><li><a href="#102-download-ai">10.2 download：下载 AI 工具生成的文件</a></li></ul></li><li><a href="#11">11. 接入注意事项</a></li></ul>
+      </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="index.html">文档中心</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="docs.js?v=20261223c" defer></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>
