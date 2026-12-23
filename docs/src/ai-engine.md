@@ -55,7 +55,7 @@ EasyTrack 内置一套 **AI 智能引擎**（AI Agent 平台），对外统一�
 
 | 特征 | 亮点说明 |
 |---|---|
-| **AiChatInterceptor 生命周期拦截器** | 洋葱栈模型（进入正序、退出逆序，嵌套资源自动收尾）：请求级 `onChatStart` / `onChatEnd`、轮次级 `onRoundStart` / `onRoundEnd`、发送前 `onBeforeRequestSend`、响应后 `onResponseReceived`、流式逐帧 `onDelta`、工具级 `onToolCall` / `onToolCallResult`、结果级 `beforeResultReturn`、取消级 `onCancel`。全链路**可修改**（改请求体 / 工具参数 / 工具结果 / 最终 answer·think），`@Component` 实现类自动注入所有 AI 请求，并支持运行时 `context.addInterceptor()` / `removeInterceptor()` 动态增删；内置 12 个实现（会话裁剪 / 上下文快照 / 长期记忆 / 结构化输出 / 自评价 / 文档捕获 / Excel·文件推送 / 智能体审计等） |
+| **AiChatInterceptor 生命周期拦截器** | 洋葱栈模型（进入正序、退出逆序，嵌套资源自动收尾）：请求级 `onChatStart` / `onChatEnd`、轮次级 `onRoundStart` / `onRoundEnd`、发送前 `onBeforeRequestSend`、响应与错误 `onResponseReceived` / `onResponseError` / `onRequestError`、模型切换 `onModelSwitch`、流式逐帧 `onDelta`、工具级 `onToolCall` / `onToolCallResult`、结果级 `beforeResultReturn`、取消级 `onCancel`。全链路**可修改**（改请求体 / 工具参数 / 工具结果 / 最终 answer·think），支持 Spring Bean 与 Java 插件两种注册方式，并可用 `context.addInterceptor()` / `removeInterceptor()` 在运行时动态增删；内置 40 余个实现（上下文注入 / 会话裁剪 / 上下文快照 / 长期记忆 / 结构化输出 / 自评价 / 防呆 / 指标与请求快照审计等），完整机制见下文「3. 引擎执行机制：拦截器链」 |
 | **结构化输出** | `json_schema` / `json_object` 结构化返回，输出校验 + 自动重试（最多 3 次） |
 | **AI 自评价 + 自动重答** | AI 运行时注册评价标准 → LLM-as-Judge 评判 → 不通过**自动重答**（标准保留再评价），全程在线闭环 |
 | **智能会话裁剪** | AI 摘要替换长历史为 system 消息 + 独立线程池**后台预摘要**（随机 provider 防限速争抢）+ `dataMd5` 原始内容可追溯 |
@@ -84,15 +84,113 @@ EasyTrack 内置一套 **AI 智能引擎**（AI Agent 平台），对外统一�
 
 ---
 
-## 3. 接入前提
+## 3. 引擎执行机制：拦截器链（AiChatInterceptor）
+
+引擎把一次 AI 对话的完整生命周期抽象为一条**拦截器链**。对话页、IM、MCP / A2A、定时任务、消息触发、子智能体、CLI 等入口最终都经过这条链；上下文注入、会话裁剪、上下文快照、长期记忆、结构化输出、防呆、指标与审计等内置能力本身也是以拦截器形式挂在链上的。接入方需要往引擎里加入自定义逻辑时，优先实现 `AiChatInterceptor`。
+
+### 3.1 生命周期与执行顺序
+
+接口所有方法均为 `default` 空实现，按需覆盖：
+
+| 阶段 | 方法 | 触发时机 | 典型用途 |
+|---|---|---|---|
+| 请求开始 | `onChatStart(ctx)` | 整个请求开始，尚未调用模型 | 初始化资源、注入全局上下文、前置校验 |
+| 轮次开始 | `onRoundStart(ctx, round)` | 每轮模型调用开始 | 修改本轮 `AiRequestInput`（messages / tools / 模型参数）、注入动态上下文 |
+| 发送前 | `onBeforeRequestSend(ctx, url, body, headers)` | 请求体构建完成、HTTP 发送前 | 原地修改请求体 `body` 或请求头 `headers`（如非标准鉴权头） |
+| 响应到达 | `onResponseReceived(ctx, statusCode, costMs)` | 收到 HTTP 响应头后、解析流之前 | 状态码与耗时监控 |
+| 响应错误 | `onResponseError(ctx, statusCode, errorBody)` | 收到非 2xx 响应 | 采集错误码与错误体、告警 |
+| 请求错误 | `onRequestError(ctx, error)` | 网络异常、超时、重试耗尽、流中断 | 记录异常、告警 |
+| 模型切换 | `onModelSwitch(ctx, phase)` | 故障转移或轮末切换模型前 | 结算原模型段落的用量与结局 |
+| 流式帧 | `onDelta(ctx, content, reasoningContent, toolMap)` | 每条 SSE delta 推送前（高频） | 改写正文 / 思考内容、干预工具调用累积 |
+| 工具调用前 | `onToolCall(ctx, round, toolCalls)` | 工具执行前 | 修改工具参数、拦截敏感调用 |
+| 工具执行后 | `onToolCallResult(ctx, round, toolCalls)` | 工具执行后 | 修改工具结果、失败重试、审计 |
+| 轮次结束 | `onRoundEnd(ctx, round, hasToolCalls)` | 每轮结束 | 累计 token、提前终止 |
+| 结果返回前 | `beforeResultReturn(ctx, answer, think)` | 最终答案返回前 | 改写最终答案 / 思考文本、触发重答 |
+| 取消 | `onCancel(ctx)` | 客户端断开连接 | 清理中间状态 |
+| 请求结束 | `onChatEnd(ctx, success)` | 整个请求结束（正常与异常均触发一次） | 清理、上报 |
+
+**执行顺序（洋葱栈）**：
+
+- 进入类阶段（`onChatStart` → `onRoundStart` → 发送 / 流式 / 工具各阶段）按 `@Order` 升序执行（值越小越先进入）；
+- 收尾类阶段（`onToolCallResult`、`onRoundEnd`、`beforeResultReturn`、`onCancel`、`onChatEnd`）按逆序执行，保证嵌套资源按打开的相反顺序收尾；
+- 一次请求可包含多轮（模型返回工具调用后进入下一轮），轮次级方法每轮都会触发；
+- 单个拦截器抛出的异常会被捕获并记录日志，不会中断主流程。
+
+### 3.2 注册方式与生效范围
+
+| 方式 | 说明 |
+|---|---|
+| Spring Bean | 实现 `AiChatInterceptor` 并标注 `@Component`，启动时自动收集，作用于所有公司；`@Order` 控制顺序 |
+| Java 插件 | 实现同一接口，插件加载时自动注册，无需 `@Component`；`plugin.json` 指定 `companyID` 时只对该公司生效 |
+
+控制注解：
+
+- **`@Order(n)`**：控制拦截器在链中的顺序；
+- **`@MatchesToolInvocationSource`**：限定适用的调用来源（`INTERNAL` / `MCP` / `CLI` / `A2A` / `SCHEDULE` / `MESSAGE_ACTION` 等）。不标注时只在主流程 `INTERNAL` 生效，特殊来源需要显式声明；
+- **`@ObservabilityOnly`**：标记纯观测型拦截器（只读上下文、不修改发给模型的内容，如指标、请求快照、生命周期事件）。`useSimpleAdapter=true` 的简单链路（内部解析 / 摘要等）默认不装配常规拦截器，但会装配标注此注解的观测型拦截器，避免观测盲区。会改动 prompt / messages / 工具集的拦截器不可标注。
+
+其它约定：
+
+- 结果缓存回放（命中同 key 缓存答案）不走模型，也不跑拦截器链；
+- 运行时可通过 `ctx.addInterceptor(interceptor)` / `ctx.removeInterceptor(interceptor)` 动态增删，只对当前请求生效；动态加入的拦截器从后续轮次开始触发，已经结束的阶段不会补调；
+- 拦截器内注入系统提示统一使用 `SystemPromptUtil.inject(...)`，不要手工往 `messages` 里塞。
+
+最小示例：
+
+```java
+@Component
+@Order(100)
+public class AuditInterceptor implements AiChatInterceptor {
+
+    @Override
+    public void onToolCall(AiChatContext ctx, int round, List<ToolCallRequest> calls) {
+        // 工具执行前：记录或修改参数
+    }
+
+    @Override
+    public void onChatEnd(AiChatContext ctx, boolean success) {
+        // 请求结束：清理、上报
+    }
+}
+```
+
+更完整的自定义拦截器示例、`SystemPromptUtil` 用法与插件打包方式见 [插件开发指南](./plugin-guide.html) 的「对话拦截器：AiChatInterceptor」。
+
+### 3.3 与其它扩展点的区别
+
+| 扩展点 | 作用范围 | 触发时机 | 典型场景 |
+|---|---|---|---|
+| `AiChatInterceptor` | 一次 AI 对话请求的完整生命周期 | 请求 / 轮次 / 模型调用 / 流式帧 / 工具 / 结果各阶段 | 上下文注入、审计、防呆、改写模型输入输出 |
+| `ApiHook` / `StaticApiHook` | 每次 AI 执行 API / 工具 | 执行前 `preHandle`、执行后 `postHandle`、异常 `onError`、能力描述增强 `enhanceDetail` | 参数校验、结果脱敏、短路、补充参数说明 |
+| `HttpRequestInterceptor` | 所有出站 HTTP API 请求（平台 API 与外部 API） | HTTP 请求发出前 | 统一追加签名头、身份透传、修改 URL / 参数 |
+| 请求钩子（脚本 API 的 `hook` 节点） | `/api` 业务接口的 HTTP 请求 | 业务请求前 / 响应写出前 | 业务接口级前置校验与响应改写，与 AI 对话生命周期无关 |
+| ChatEvent / Webhook | 引擎事件对外投递 | 对话各阶段事件产生时 | 外部系统订阅 `answer_delta` / `tool_call` / `request_start` 等事件 |
+
+### 3.4 内置拦截器
+
+引擎内置 40 余个拦截器实现（含 1 个惰性上下文基类 `LazyContextInterceptor`）。按职责可分为：
+
+| 类别 | 主要内置实现 | 职责 |
+|---|---|---|
+| 上下文注入 | `MemoryContextInterceptor`、`ReferenceContextInterceptor`、`ConstraintLedgerInterceptor`、`ModelSystemPromptInterceptor`、`HookPromptContextInterceptor`、`SkillContextInterceptor`、`AppContextInterceptor`、`BootstrapContextInterceptor`、`McpContextInterceptor`、`McpClientContextInterceptor`、`A2aClientContextInterceptor`、`DevFileContextInterceptor`、`CapabilityPackInterceptor`、`SubAgentInterceptor`、`UnattendedModeInterceptor`、`SessionTitlePromptInterceptor` | 按需把记忆、用户 @ 引用、会话约束、模型系统提示词、技能 / 自举 API / App / MCP / A2A / 开发文件 / 能力包等上下文注入本轮请求 |
+| 会话治理 | `ConversationPruneInterceptor`、`ContextSnapshotInterceptor`、`SessionRoleGuardInterceptor`、`SupplementDeliveryInterceptor`、`PendingSubAgentWaitInterceptor`、`PersonalLicenseGuardInterceptor` | 长会话裁剪与后台摘要、上下文快照恢复与保存、会话角色护栏、执行中补充输入与后台子 Agent 消息交付、个人版授权闸门 |
+| 质量与防呆 | `EvaluationInterceptor`、`LoopGuardInterceptor`、`ExecuteGuardInterceptor`、`ToolFailureGuidanceInterceptor`、`LargeArgumentReminderInterceptor`、`ExecutionBudgetInterceptor`、`ThinkingBudgetInterceptor`、`VarRefInterceptor`、`StructuredOutputInterceptor`、`CapabilityBlacklistInterceptor` | 自评价与自动重答、死循环熔断、执行防呆、工具失败纠偏、大参数提醒与引用注册、执行 / 思考预算收敛、结构化输出、能力黑名单 |
+| 输出与交付 | `ExcelDownloadInterceptor`、`FileDownloadInterceptor`、`LinkBaseUrlInterceptor`、`SubAgentTraceInterceptor`、`AiResultCacheInterceptor`、`AsyncTaskNoticeInterceptor`、`AsyncTaskResultNotifyInterceptor` | 文件 / Excel 自动下载、相对链接补全、子 Agent 过程回流、结果缓存写入、异步任务完成通知 |
+| 模型与可观测 | `ModelCustomHeaderInterceptor`、`AiMetricInterceptor`、`RequestSnapshotInterceptor`、`ChatLifecycleEventInterceptor`、`CacheHitLogInterceptor`、`AgentExecLogInterceptor` | 模型请求自定义头、运行指标埋点、请求快照、生命周期事件发射、缓存命中日志、智能体执行日志 |
+
+> 内置实现随版本演进，以上为当前版本的主要实现；具体以运行版本的 `AiChatInterceptor` 实现类为准。
+
+---
+
+## 4. 接入前提
 
 1. **用户登录**：所有接口均需在**已登录**状态下调用，服务端会校验当前用户是否已登录，未登录返回 401。
-2. **请求头签名**（必选）：AI 对话接口必须携带 `content-digest`（及 `content-date`）请求头，服务端**强制校验**，缺失或校验失败将拒绝请求，详见 [5.2 请求签名校验](#52-请求签名校验sha)。
+2. **请求头签名**（必选）：AI 对话接口必须携带 `content-digest`（及 `content-date`）请求头，服务端**强制校验**，缺失或校验失败将拒绝请求，详见 [6.2 请求签名校验](#62-请求签名校验sha)。
 3. **模型配置**：需在系统后台「智能体」模块中已配置可用的 AI Provider（模型网关），接入方通过 `provider` + `model` 字段指定。
 
 ---
 
-## 4. 接口总览
+## 5. 接口总览
 
 | # | 方法 | 路径 | 说明 |
 |---|---|---|---|
@@ -108,13 +206,13 @@ EasyTrack 内置一套 **AI 智能引擎**（AI Agent 平台），对外统一�
 
 ---
 
-## 5. 通用约定
+## 6. 通用约定
 
-### 5.1 登录鉴权
+### 6.1 登录鉴权
 
 接口通过会话上下文获取当前用户，无需在 body 中传用户信息。若未登录，接口返回 **401**（前端收到 401 后通常弹出登录框）。
 
-### 5.2 请求签名校验（sha）
+### 6.2 请求签名校验（sha）
 
 `AiChatController` 在 `chat/completions`、`chatClean`、`chat/startTip` 中调用 `AiRequestShaCheckUtil.checkShaInput(param)` 进行签名校验，用于**防篡改与防重放**。
 
@@ -138,7 +236,7 @@ content-digest = SHA1_hex(raw)            // SHA-1 十六进制字符串
 >
 > 💡 **无兼容放行**：对话接口强制校验签名，缺少 `content-date` 或 `content-digest`、签名不匹配、时间超限一律拒绝（返回「非法请求！」或「页面参数被非法篡改！」）。
 
-### 5.3 SSE 会话标识 `sse-client-id`
+### 6.3 SSE 会话标识 `sse-client-id`
 
 `chat/completions` 支持请求头 `sse-client-id` 标识客户端会话：
 
@@ -146,7 +244,7 @@ content-digest = SHA1_hex(raw)            // SHA-1 十六进制字符串
 - 若未传，服务端自动生成一个 UUID；
 - 服务端在响应中会通过该标识关联上下文（见 `AiChatContext.bindRequestResponse`）。
 
-### 5.4 响应内容类型
+### 6.4 响应内容类型
 
 流式接口响应头：
 
@@ -161,16 +259,16 @@ X-Accel-Buffering: no
 
 ---
 
-## 6. 核心接口：AI 流式对话
+## 7. 核心接口：AI 流式对话
 
-### 6.1 接口定义
+### 7.1 接口定义
 
 ```
 POST /api/ai/chatController/chat/completions
 Content-Type: application/json
 ```
 
-### 6.2 请求体：`AiRequestParam`
+### 7.2 请求体：`AiRequestParam`
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
@@ -249,7 +347,7 @@ Content-Type: application/json
 
 > 说明：示例保留引擎真实请求形态（`provider` 网关 + `reasoning_content` 思考过程 + 多轮 `tool_calls`/`tool` 闭环），已对网关地址、内部接口与业务数据做占位脱敏。
 
-### 6.3 SSE 流式响应协议
+### 7.3 SSE 流式响应协议
 
 每个 SSE 消息的 `data` 为一段 JSON，结构为统一帧 `ChatSseFrame`：
 
@@ -265,7 +363,7 @@ Content-Type: application/json
 
 > 前端务必校验 `flag === "AiResponse"` 后再处理，避免误消费其他来源的推送。
 
-### 6.4 事件帧说明（`SseFrameType`）
+### 7.4 事件帧说明（`SseFrameType`）
 
 | 事件类型 | 说明 | content 形态 |
 |---|---|---|
@@ -284,7 +382,7 @@ Content-Type: application/json
 
 > 协议细节：`server_error`、`error_over_times` 通过 `SseEmitter.event().name("error").data(frame)` 推送，即收到 `event: error`；其余事件以普通 `data` 推送。引擎内部每 30 秒发送心跳注释行（`: keep-alive`）保持长连接。
 
-### 6.5 完整接入示例（curl）
+### 7.5 完整接入示例（curl）
 
 ```bash
 curl -N -X POST 'http://<host>:8081/api/ai/chatController/chat/completions' \
@@ -303,7 +401,7 @@ curl -N -X POST 'http://<host>:8081/api/ai/chatController/chat/completions' \
   }'
 ```
 
-### 6.6 完整接入示例（前端：POST + SSE）
+### 7.6 完整接入示例（前端：POST + SSE）
 
 > ⚠️ 浏览器原生 `EventSource` 仅支持 GET，引擎接口为 POST，因此前端需使用 **fetch + ReadableStream** 或现成的 `fetchEventSource`（`@microsoft/fetch-event-source`）库。以下为系统前端 `src/service/openai/chat.ai.service.ts` 的真实接入方式。
 
@@ -368,7 +466,7 @@ await fetchEventSource('/api/ai/chatController/chat/completions', {
 });
 ```
 
-### 6.7 服务端 Java 接入（复用引擎）
+### 7.7 服务端 Java 接入（复用引擎）
 
 引擎内部也可被其他服务端模块直接调用：
 
@@ -413,7 +511,7 @@ AiChatConfig.builder()
 
 ---
 
-## 7. 精简对话接口 chatClean
+## 8. 精简对话接口 chatClean
 
 与 `chat/completions` 同构，但引擎以 **clean 模式** 执行：
 
@@ -425,7 +523,7 @@ POST /api/ai/chatController/chatClean
 
 ---
 
-## 8. 启动欢迎语 chat/startTip
+## 9. 启动欢迎语 chat/startTip
 
 同步接口，返回一段 AI 自我介绍欢迎语（≤150 字），用于前端对话框初始化展示：
 
@@ -448,9 +546,9 @@ Content-Type: application/json
 
 ---
 
-## 9. 能力发现与刷新
+## 10. 能力发现与刷新
 
-### 9.1 getApis：获取全部 AI 能力定义
+### 10.1 getApis：获取全部 AI 能力定义
 
 ```
 POST /api/ai/chatController/getApis
@@ -463,7 +561,7 @@ POST /api/ai/chatController/getApis
 
 > 引擎内部采用**三层能力架构**：`search`（海选匹配）→ `get_api_detail`（精选取参）→ `execute_api_request`（执行）。AI 在对话中通过这组工具自主完成"理解需求 → 找 API → 取参数 → 执行"。
 
-### 9.2 refreshRegistry：手动刷新注册表
+### 10.2 refreshRegistry：手动刷新注册表
 
 ```
 POST /api/ai/chatController/refreshRegistry
@@ -477,9 +575,9 @@ POST /api/ai/chatController/refreshRegistry
 
 ---
 
-## 10. 文件接口
+## 11. 文件接口
 
-### 10.1 addFiles：上传 AI 附件
+### 11.1 addFiles：上传 AI 附件
 
 ```
 POST /api/ai/chatController/addFiles
@@ -490,7 +588,7 @@ Content-Type: multipart/form-data
 - 流程：校验后缀（`AttachUtils.checkFileSuffix`）→ 写入 Wiki 知识库（空间类型 `ai_file`）→ 返回文件 ID 列表；
 - 返回：`BaseMvcResult<List<Integer>>`，`data` 为新建文档 ID 数组（作为附件引用）。
 
-### 10.2 download：下载 AI 工具生成的文件
+### 11.2 download：下载 AI 工具生成的文件
 
 ```
 GET /api/ai/chatController/download?fileId=xxx
@@ -501,7 +599,7 @@ GET /api/ai/chatController/download?fileId=xxx
 
 ---
 
-## 11. 接入注意事项
+## 12. 接入注意事项
 
 1. **流式连接保活**：接口每 30 秒发送 `: keep-alive` 心跳注释，代理层（Cloudflare/Nginx）需避免在 100 秒内掐断空闲连接；反向代理需透传 `X-Accel-Buffering: no` 或等价关闭缓冲。
 2. **结束标识**：SSE 中 `[DONE]` / `NONE` 表示对话结束，客户端需据此结束累积。
