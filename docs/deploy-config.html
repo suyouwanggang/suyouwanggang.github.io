@@ -9,9 +9,9 @@
   <meta property="og:description" content="单机、多节点共享盘、Redis 与 S3 等部署形态的配置建议。">
   <meta property="og:type" content="article">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=20261223e">
-  <link rel="stylesheet" href="pygments.css?v=20261223e">
-  <link rel="stylesheet" href="docs.css?v=20261223e">
+  <link rel="stylesheet" href="../styles.css?v=20261223f">
+  <link rel="stylesheet" href="pygments.css?v=20261223f">
+  <link rel="stylesheet" href="docs.css?v=20261223f">
 </head>
 <body class="docs-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -101,7 +101,7 @@
             <li><a href="s3.html">对象存储（S3 兼容）实施手册</a></li>
             <li><a href="im.html">IM 接入手册（钉钉 / 飞书）</a></li>
             <li><a href="capability-import.html">AI 能力包导入实施手册</a></li>
-            <li><a href="config-templates.html">部署配置模板</a></li>
+            <li><a href="config-templates.html">部署配置模板与配置清单</a></li>
           </ul>
         </div>
       </nav>
@@ -573,7 +573,10 @@
 <ul>
 <li><code>--restart always</code>：机器/Docker 重启后自动拉起；不要用 <code>unless-stopped</code>。</li>
 <li><code>--memory</code> / <code>--cpus</code> 在创建容器时设置，代码通过 <code>docker exec</code> 执行时不传限制，直接继承。建议每容器 ≥ 2g/2cpus，生产 4g/4c；宿主机按「并发会话数 × 容器上限 + 应用本身」规划。</li>
-<li>多宿主池：<code>ai.skill.security.docker-hosts</code> 列出各宿主（<code>host</code> 必填，<code>container-name</code> / <code>workspace-path</code> 缺省继承全局），<strong>所有 ET 节点配置必须完全一致</strong>；默认 <code>docker-host-route-key: user</code>（按 <code>(companyId,userId)</code> 哈希路由，不需要网关粘性）；远程宿主使用 <code>ssh://user@ip</code>，禁止明文 <code>tcp://ip:2375</code>。</li>
+<li>多宿主池（企业集群特性）：<code>ai.skill.security.docker-hosts</code> 列出各目标（多台宿主或同宿主多容器；每项 <code>host</code> 必填，空串=本地，<code>container-name</code> / <code>workspace-path</code> 缺省继承全局 <code>docker-container-name</code> / <code>docker-workspace-path</code>），<strong>所有 ET 节点配置必须完全一致</strong>；每个目标都要预先建好同镜像常驻容器（<code>--restart always</code>），应用只通过 <code>docker exec</code> 使用已有容器，不会创建容器。</li>
+<li>路由：<code>docker-host-route-key: user</code>（默认，按 <code>(companyId,userId)</code> 一致性哈希，不需要网关粘性；增删目标只影响原本落在该目标的约 1/n 用户）或 <code>company</code>（按公司，仅多公司模式生效，否则告警并按用户）；远程宿主必须 <code>ssh://用户@IP:端口</code>（host 段填 IP，配好 SSH 密钥与 <code>known_hosts</code>），禁止明文 <code>tcp://IP:2375</code>（启动日志出现「【安全告警】」）。</li>
+<li>健康探测与故障策略：每个 ET 副本独立探测各目标（<code>docker exec &lt;容器&gt; echo ok</code>，默认每 60s、首探延迟 5s、超时 3s）；启动首探失败一次即不可达，运行期连续失败达到 <code>docker-health-fail-threshold</code>（默认 2）判不可达，恢复一次成功即重新纳入。<code>docker-failover-mode: ai</code>（默认）执行前拦截并返回不可用原因与可用节点列表，AI 可直接向用户说明结束，或在 headers 加 <code>X-Sandbox-Node: &lt;节点短标识&gt;</code> 重试（切换后工作区文件一致，容器内临时环境与已装依赖不保留）；<code>auto</code> 按路由分数自动避让到下一个可达目标，原目标恢复后自动回归；全部不可达时提示直接向用户说明、不重试。</li>
+<li>监控：管理后台「监控」→「🐳 Docker 沙箱节点」卡片展示「ET 节点 × 沙箱目标」健康矩阵（正常/不可达/未探测/未配置、配置不一致告警）；接口 <code>GET /api/ai/metric/docker-hosts</code>。完整配置项、YAML 示例与排障见 <a href="./docker.html">Docker 服务实施手册</a>。</li>
 <li>多实例共用同一容器时，<code>docker-workspace-path</code> 按实例配置不同子路径（如 <code>/instance-a</code>）；发版前先清理容器工作区（容器写层会被 commit 进镜像）。</li>
 <li>容器访问域名不通时配置 <code>ai.skill.security.host-map</code>（容器可达 IPv4 → 域名列表），注入 Chrome <code>--host-resolver-rules</code>。</li>
 </ul>
@@ -739,6 +742,9 @@
 </tr>
 </tbody>
 </table></div>
+<blockquote>
+<p>四个模板均为<strong>企业版</strong>部署配置。独立版（个人版）为单机部署，配置在发布包根目录 <code>application-release.yml</code>（键名相同）；完整配置项清单及每项的适用版本（独立版 / 企业版 / 通用）见<a href="./config-templates.html">部署配置模板</a>。</p>
+</blockquote>
 <hr />
 <h2 id="11">11. 上线验证清单</h2>
 <ol>
@@ -747,10 +753,175 @@
 <li><strong>Redis（形态 ③④，④ 必须启用）</strong>：<code>/api/ai/metric/cluster-nodes</code> 可见全部节点且 <code>redisAvailable=true</code>；断开 Redis 后 30s 内降级正常、业务不中断。</li>
 <li><strong>S3（若启用）</strong>：日志出现「S3 对象存储已启用」；生成产出物后 <code>ai_file_cache.object_key=artifact/{fileId}</code> 且 bucket 存在对象；删除本地文件后下载可回源（含 Range/206 视频拖动）。</li>
 <li><strong>粘性（仅无 Redis 部署）</strong>：同一登录用户连续请求落到同一节点；启用 Redis 时无需网关粘性。</li>
-<li><strong>Docker</strong>：<code>/api/ai/metric/docker-hosts</code> 各副本 <code>configMatched=true</code>；镜像版本满足 Node ≥ 24.22.1、Bun ≥ 1.4.4；容器 <code>--restart always</code>。</li>
+<li><strong>Docker</strong>：管理后台「Docker 沙箱节点」矩阵各单元格「正常」，<code>/api/ai/metric/docker-hosts</code> 各副本 <code>configMatched=true</code>；镜像版本满足 Node ≥ 24.22.1、Bun ≥ 1.4.4；容器 <code>--restart always</code>。</li>
 <li><strong>定时任务</strong>：集群同一时刻仅一个节点执行（无 Redis 时确保仅一个节点开启定时，或接受多节点执行风险）。</li>
 <li><strong>磁盘水位</strong>：<code>ai-data-root</code>、Docker 数据目录、共享盘 / bucket 使用率监控与告警。</li>
+<li><strong>集群监控</strong>：管理后台「集群在线节点」卡片显示全部副本，<code>/api/ai/metric/cluster-nodes</code> 仅当前节点 <code>self=true</code>；无节点长期「落后」，启用 Redis 的节点 <code>redisAvailable=true</code>。</li>
+<li><strong>故障演练（多宿主池）</strong>：停掉一个目标容器，<code>ai</code> 模式应返回不可用指引并可用 <code>X-Sandbox-Node</code> 切换，<code>auto</code> 模式自动避让；容器恢复后约一个探测周期（默认 60 秒）内矩阵回到「正常」。</li>
 </ol>
+<hr />
+<h2 id="12">12. 集群监控（部署后运维）</h2>
+<p>监控入口：管理后台「监控」（监控大盘）。与集群、Docker 宿主池相关的两张卡片如下，数据同时通过接口提供给外部监控轮询。</p>
+<h3 id="121">12.1 集群在线节点</h3>
+<p>卡片列出当前在线的全部 ET-AI 进程（单节点部署也会显示本节点一行）。每个进程一行，行键 <code>node:{nodeTag}:{pid}</code>；<code>nodeTag</code> 取主机名（容器内为容器 ID），取不到时退回 <code>pid{pid}</code>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>节点</td>
+<td><code>nodeTag</code>；悬停显示 <code>nodeKey · PID</code></td>
+</tr>
+<tr>
+<td>实例</td>
+<td><code>ai.config.name</code> · 向量存储后端（<code>file</code> / <code>db</code>）；AI 总开关关闭时追加「AI关闭」</td>
+</tr>
+<tr>
+<td>内存</td>
+<td>已用堆 / 最大堆；悬停显示系统负载与核数（Windows 无 load 时只显示核数）</td>
+</tr>
+<tr>
+<td>能力 / 向量</td>
+<td>已注册能力数 / 向量数；悬停显示 <code>registry v… · capability v…</code></td>
+</tr>
+<tr>
+<td>Redis</td>
+<td>未启用（未配置集群总线）/ 可用 / 降级（已启用但当前不可用）</td>
+</tr>
+<tr>
+<td>启动</td>
+<td>进程启动时间</td>
+</tr>
+<tr>
+<td>最近心跳</td>
+<td>最近一次心跳时间；超过 55 秒标橙、超过 80 秒标红（卡片每 20 秒独立刷新，健康节点心跳年龄最大约 50 秒）</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>「本节点」或「在线」；能力版本低于集群内最大值的节点追加「落后」标</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>在线判定与清理</strong></p>
+<ul>
+<li>启动完成后立即注册，此后每 30 秒续期心跳，过期时间 90 秒；心跳包含 nodeTag、pid、instance、startedAt、heapUsedMb、heapMaxMb、processors、loadAvg、registryVersion、capabilityVersion、capabilityCount、embeddingCount、redisEnabled、redisAvailable、embeddingStore、aiDisabled。</li>
+<li>心跳过期（90 秒未续期）即从列表过滤：进程被强杀或节点断网的异常下线最迟约 90 秒后从卡片消失；正常停机主动删除行，立即消失。</li>
+<li>过期行每小时清理一次（日志「[集群] 清理过期运行时状态 N 行」），避免运行时状态表膨胀。</li>
+<li>节点信息写运行时状态表 <code>ai_runtime_state</code>（<code>state_type=CLUSTER_NODE</code>，<code>company_id=0</code>），多节点共用同一数据库，任意节点的监控页看到同一份列表。</li>
+</ul>
+<p><strong>接口</strong>：<code>GET /api/ai/metric/cluster-nodes</code>（需管理员权限，返回列表）：<code>nodeKey</code>、<code>nodeTag</code>、<code>pid</code>、<code>instance</code>、<code>startedAt</code>、<code>lastHeartbeat</code>、<code>expireTime</code>、<code>self</code>、<code>heapUsedMb</code>、<code>heapMaxMb</code>、<code>loadAvg</code>、<code>processors</code>、<code>registryVersion</code>、<code>capabilityVersion</code>、<code>capabilityCount</code>、<code>embeddingCount</code>、<code>redisEnabled</code>、<code>redisAvailable</code>、<code>embeddingStore</code>、<code>aiDisabled</code>（时间为毫秒时间戳，<code>loadAvg=-1</code> 表示当前平台不提供负载）。</p>
+<p><strong>异常判定与处理</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在线节点数少于部署副本数，或某节点约 90 秒后消失</td>
+<td>进程退出 / 被强杀 / 节点断网 / 数据库不可达导致心跳写失败</td>
+<td>登录该节点查进程与日志（「AI[集群] 节点心跳失败」「AI[集群] 读取节点列表失败」）；确认数据库连接与网络</td>
+</tr>
+<tr>
+<td>同一主机/容器出现多行</td>
+<td>旧进程未退出，新进程已启动（行键含 PID）</td>
+<td>确认实例是否重复启动；正常停机后旧行自动删除</td>
+</tr>
+<tr>
+<td>心跳标橙/标红但节点未消失</td>
+<td>JVM 卡顿、GC 停顿或写库变慢</td>
+<td>看内存列与 GC 日志；排查数据库负载</td>
+</tr>
+<tr>
+<td>Redis 显示「降级」</td>
+<td>已启用集群总线但 Redis 当前不可用</td>
+<td>按第 8 节检查 Redis 连通性与认证；降级期间跨节点事件延迟增大（能力刷新/取消退化为轮询），业务不中断</td>
+</tr>
+<tr>
+<td>某节点「落后」</td>
+<td>该节点能力版本低于集群最大值：无 Redis 时等待轮询（默认 30 秒），有 Redis 时通知未到达</td>
+<td>等待一个轮询周期；持续落后查该节点与 Redis/数据库的连通性</td>
+</tr>
+<tr>
+<td>内存接近最大值</td>
+<td>会话并发高或堆上限偏小</td>
+<td>排查长会话与大工具返回；按需调整 JVM 堆参数</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>外部告警建议</strong>（轮询 <code>/api/ai/metric/cluster-nodes</code>）</p>
+<ul>
+<li>在线节点数持续 2 分钟少于预期副本数；</li>
+<li>任意节点 <code>lastHeartbeat</code> 超过 80 秒（或 <code>expireTime</code> 已过）；</li>
+<li><code>redisEnabled=true</code> 且 <code>redisAvailable=false</code> 持续超过 1 分钟；</li>
+<li>任意节点 <code>capabilityVersion</code> 低于集群最大值持续超过 2 分钟；</li>
+<li><code>heapUsedMb / heapMaxMb &gt; 85%</code>；Linux 上 <code>loadAvg &gt; processors</code>；</li>
+<li>生产节点 <code>aiDisabled=true</code>（AI 总开关被关闭）。</li>
+</ul>
+<h3 id="122-docker">12.2 Docker 沙箱节点</h3>
+<p>卡片展示「ET 节点 × 沙箱目标」健康矩阵，仅 <code>sandbox-mode: docker</code> 时显示：</p>
+<ul>
+<li>行 = 心跳未过期的 ET 节点（节点标签 + 实例名，本节点带「本节点」标记）；列 = 所有节点出现过的沙箱目标并集，标题 <code>host/containerName</code>（同宿主多容器各占一列）；</li>
+<li>单元格 = 该节点对目标容器的探测结果：正常 / 不可达 / 未探测 / 未配置；悬停显示容器名、工作区、最近检查时间与错误；</li>
+<li>节点列显示「配置不一致」标记并在卡片顶部警告：该节点的 <code>docker-hosts</code> / <code>docker-host-route-key</code> / <code>docker-failover-mode</code> 与当前节点不同，同一用户可能因请求落点不同而执行在不同宿主容器，需统一所有节点配置并重启；</li>
+<li>卡片标题旁显示不可达单元格数量；提示行显示当前故障模式与路由键。</li>
+</ul>
+<p><strong>接口</strong>：<code>GET /api/ai/metric/docker-hosts</code>（需管理员权限）：<code>routeKey</code>、<code>failoverMode</code>、<code>selfConfigHash</code>、<code>hosts[]</code>、<code>replicas[]</code>（<code>nodeKey</code>、<code>nodeTag</code>、<code>pid</code>、<code>instance</code>、<code>lastHeartbeat</code>、<code>expireTime</code>、<code>self</code>、<code>routeKey</code>、<code>configHash</code>、<code>configMatched</code>、<code>targets[]</code>）；<code>targets[]</code> 含 <code>nodeId</code>、<code>host</code>、<code>containerName</code>、<code>workspacePath</code>、<code>healthy</code>、<code>checked</code>、<code>lastCheckAt</code>、<code>lastError</code>。</p>
+<p><strong>告警建议</strong>：<code>targets[]</code> 中存在 <code>checked=true 且 healthy=false</code>；存在 <code>configMatched=false</code>；全部节点没有可用目标视为最高优先级。探测规则、故障切换与排查见 <a href="./docker.html">Docker 服务实施手册</a>。</p>
+<h3 id="123">12.3 日志关键字</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>关键字</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AI[集群] 节点已注册: node:{nodeTag}:{pid}</code></td>
+<td>进程启动后首次心跳注册成功</td>
+</tr>
+<tr>
+<td><code>AI[集群] 节点心跳失败</code></td>
+<td>心跳写库失败（数据库不可达等）</td>
+</tr>
+<tr>
+<td><code>AI[集群] 读取节点列表失败</code></td>
+<td>查询在线节点失败</td>
+</tr>
+<tr>
+<td><code>[集群] 清理过期运行时状态 N 行</code></td>
+<td>每小时清理过期节点行</td>
+</tr>
+<tr>
+<td><code>Docker 沙箱目标不可达（执行前探测）</code></td>
+<td>执行前/执行失败后即时探测发现目标不可达</td>
+</tr>
+<tr>
+<td><code>Docker 沙箱目标不可达，路由暂避开该目标（恢复后自动回归）</code></td>
+<td>定时探测连续失败达到阈值</td>
+</tr>
+<tr>
+<td><code>Docker 沙箱目标恢复，重新纳入路由</code></td>
+<td>目标恢复</td>
+</tr>
+<tr>
+<td><code>沙箱节点配置重复</code></td>
+<td><code>docker-hosts</code> 中存在相同 <code>host + container-name</code></td>
+</tr>
+<tr>
+<td><code>【安全告警】</code> + <code>明文、无鉴权的 Docker API</code></td>
+<td>配置了 <code>tcp://</code> 等明文 Docker 地址</td>
+</tr>
+</tbody>
+</table></div>
           </div>
 
           <nav class="docs-pager-nav" aria-label="上下篇">
@@ -761,7 +932,7 @@
 
       <aside class="docs-toc" aria-label="本页目录">
         <div class="docs-toc-title">本页目录</div>
-        <ul class="docs-toc-list"><li><a href="#1">1. 部署形态一览</a></li><li><a href="#2-1">2. 形态 ①：单机部署</a><ul class="docs-toc-list"><li><a href="#21">2.1 推荐规格</a></li><li><a href="#22-300gb">2.2 磁盘划分（300GB 数据盘示例）</a></li><li><a href="#23-standaloneyml">2.3 关键配置（对应 standalone.yml）</a></li><li><a href="#24-redis-s3-docker">2.4 Redis / S3 / Docker</a></li></ul></li><li><a href="#3-2-redis">3. 形态 ②：多节点 + 共享盘（无 Redis）</a><ul class="docs-toc-list"><li><a href="#31">3.1 推荐规格</a></li><li><a href="#32">3.2 共享盘要求</a></li><li><a href="#33-shared-diskyml">3.3 关键配置（对应 shared-disk.yml）</a></li></ul></li><li><a href="#4-3-redis">4. 形态 ③：多节点 + 共享盘 + Redis</a><ul class="docs-toc-list"><li><a href="#41-shared-disk-redisyml">4.1 关键配置（对应 shared-disk-redis.yml）</a></li><li><a href="#42-redis">4.2 Redis 要求</a></li></ul></li><li><a href="#5-4s3-redis">5. 形态 ④：多节点无共享盘（S3 + Redis）</a><ul class="docs-toc-list"><li><a href="#51">5.1 推荐规格</a></li><li><a href="#52-s3-redisyml">5.2 关键配置（对应 s3-redis.yml）</a></li><li><a href="#53">5.3 边界与注意事项</a></li></ul></li><li><a href="#6">6. 磁盘容量规划</a><ul class="docs-toc-list"><li><a href="#61">6.1 各形态磁盘汇总</a></li><li><a href="#62">6.2 容量估算公式</a></li><li><a href="#63">6.3 各类目录的保留期（规划容量用）</a></li></ul></li><li><a href="#7-docker">7. Docker 沙箱配置</a></li><li><a href="#8-redis">8. Redis 配置</a><ul class="docs-toc-list"><li><a href="#81">8.1 用途与数据量</a></li><li><a href="#82">8.2 推荐配置</a></li><li><a href="#83">8.3 降级行为</a></li></ul></li><li><a href="#9-s3">9. S3 对象存储配置</a><ul class="docs-toc-list"><li><a href="#91">9.1 何时需要</a></li><li><a href="#92">9.2 部署步骤</a></li><li><a href="#93-bucket">9.3 bucket 容量与生命周期</a></li></ul></li><li><a href="#10">10. 配置模板对照</a></li><li><a href="#11">11. 上线验证清单</a></li></ul>
+        <ul class="docs-toc-list"><li><a href="#1">1. 部署形态一览</a></li><li><a href="#2-1">2. 形态 ①：单机部署</a><ul class="docs-toc-list"><li><a href="#21">2.1 推荐规格</a></li><li><a href="#22-300gb">2.2 磁盘划分（300GB 数据盘示例）</a></li><li><a href="#23-standaloneyml">2.3 关键配置（对应 standalone.yml）</a></li><li><a href="#24-redis-s3-docker">2.4 Redis / S3 / Docker</a></li></ul></li><li><a href="#3-2-redis">3. 形态 ②：多节点 + 共享盘（无 Redis）</a><ul class="docs-toc-list"><li><a href="#31">3.1 推荐规格</a></li><li><a href="#32">3.2 共享盘要求</a></li><li><a href="#33-shared-diskyml">3.3 关键配置（对应 shared-disk.yml）</a></li></ul></li><li><a href="#4-3-redis">4. 形态 ③：多节点 + 共享盘 + Redis</a><ul class="docs-toc-list"><li><a href="#41-shared-disk-redisyml">4.1 关键配置（对应 shared-disk-redis.yml）</a></li><li><a href="#42-redis">4.2 Redis 要求</a></li></ul></li><li><a href="#5-4s3-redis">5. 形态 ④：多节点无共享盘（S3 + Redis）</a><ul class="docs-toc-list"><li><a href="#51">5.1 推荐规格</a></li><li><a href="#52-s3-redisyml">5.2 关键配置（对应 s3-redis.yml）</a></li><li><a href="#53">5.3 边界与注意事项</a></li></ul></li><li><a href="#6">6. 磁盘容量规划</a><ul class="docs-toc-list"><li><a href="#61">6.1 各形态磁盘汇总</a></li><li><a href="#62">6.2 容量估算公式</a></li><li><a href="#63">6.3 各类目录的保留期（规划容量用）</a></li></ul></li><li><a href="#7-docker">7. Docker 沙箱配置</a></li><li><a href="#8-redis">8. Redis 配置</a><ul class="docs-toc-list"><li><a href="#81">8.1 用途与数据量</a></li><li><a href="#82">8.2 推荐配置</a></li><li><a href="#83">8.3 降级行为</a></li></ul></li><li><a href="#9-s3">9. S3 对象存储配置</a><ul class="docs-toc-list"><li><a href="#91">9.1 何时需要</a></li><li><a href="#92">9.2 部署步骤</a></li><li><a href="#93-bucket">9.3 bucket 容量与生命周期</a></li></ul></li><li><a href="#10">10. 配置模板对照</a></li><li><a href="#11">11. 上线验证清单</a></li><li><a href="#12">12. 集群监控（部署后运维）</a><ul class="docs-toc-list"><li><a href="#121">12.1 集群在线节点</a></li><li><a href="#122-docker">12.2 Docker 沙箱节点</a></li><li><a href="#123">12.3 日志关键字</a></li></ul></li></ul>
       </aside>
       </div>
     </div>
@@ -814,7 +985,7 @@
     </div>
   </footer>
 
-  <script src="docs.js?v=20261223e" defer></script>
+  <script src="docs.js?v=20261223f" defer></script>
   <script src="../app.js" defer></script>
 </body>
 </html>
