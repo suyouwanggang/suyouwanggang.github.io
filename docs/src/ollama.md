@@ -1,259 +1,145 @@
+> 适用：使用 Ollama 在本地运行小模型的场景
+> 定位：**可选组件，大多数部署不需要**
+
+易趋灵犀本身不依赖 Ollama。在系统里，Ollama 提供的本地模型只建议承担**后台辅助用途**——「摘要」「低成本」等用途下的工具执行结果摘要、长会话压缩等；它不承担主对话与工具调用闭环。绝大多数情况下，直接接入云端大模型即可，无需部署 Ollama。
+
+如果确实有「数据不出内网 / 省去摘要调用费用」的需求，再按本文在本地运行一个小模型，并按第五节把它登记为「摘要 / 低成本」用途的模型即可。
+
 ## 一、环境要求
 
 | 配置项 | 最低要求 | 推荐配置 |
-|--------|---------|---------|
+|---|---|---|
 | CPU | 支持 AVX 指令集 | Intel i7 / AMD Ryzen 7 以上 |
 | 内存 | 8GB | 16GB+ |
 | 磁盘 | 10GB 可用空间 | 50GB+ SSD |
-| GPU | 可选（CPU 运行） | NVIDIA GPU 8GB+ 显存 |
-| 网络 | 能访问 ollama.com | 稳定的外网连接 |
+| GPU | 可选（CPU 运行，速度较慢） | NVIDIA GPU 8GB+ 显存 |
+| 网络 | 能访问 ollama.com（仅下载安装包与模型时需要） | 安装完成后可离线运行 |
 
----
+## 二、安装
 
-## 二、安装步骤
-
-### 2.1 Linux 安装（推荐用于生产环境）
+### 2.1 Linux
 
 ```bash
-# 一键安装
 curl -fsSL https://ollama.com/install.sh | sh
-
-# 启动服务
 sudo systemctl start ollama
-sudo systemctl enable ollama  # 开机自启
-
-# 验证安装
+sudo systemctl enable ollama
 ollama --version
 ```
 
-### 2.2 macOS 安装
+### 2.2 macOS
 
 ```bash
-# 使用 Homebrew
 brew install ollama
-
-# 启动服务
 brew services start ollama
 ```
 
-### 2.3 Windows 安装
+### 2.3 Windows
 
-1. 下载安装包：https://ollama.com/download
-2. 双击安装，按向导完成
-3. 安装程序会自动添加环境变量
+1. 下载安装包：<https://ollama.com/download>
+2. 双击安装，按向导完成；
+3. 安装完成后打开终端执行 `ollama --version` 验证。
 
----
+## 三、下载模型
 
-## 三、模型下载（针对 PPM AI 摘要系统）
-
-根据项目配置，推荐下载以下模型：
+摘要与压缩是短输入、短输出任务，选小参数模型即可：
 
 ```bash
-# Llama 3.1 (8B) - 128K 上下文，适合摘要需求
-ollama pull llama3.1:8b
-
-# Qwen 2.5 (可选，中文效果更好)
+# 中文场景推荐
 ollama pull qwen2.5:7b
+
+# 或英文为主的场景
+ollama pull llama3.1:8b
 
 # 查看已下载模型
 ollama list
 ```
 
----
+## 四、运行参数
 
-## 四、配置优化
+### 4.1 允许本机其他进程访问（默认已监听 127.0.0.1:11434，通常无需修改）
 
-### 4.1 修改监听地址（允许远程访问）
+系统与 Ollama 在同一台机器时，保持默认监听即可。若 Ollama 装在另一台内网机器上，才需要放开监听：
 
 ```bash
-# Linux/macOS
 sudo systemctl edit ollama
-
-# 添加以下内容：
+# 添加：
 [Service]
 Environment="OLLAMA_HOST=0.0.0.0:11434"
 ```
 
-### 4.2 配置模型存储路径（磁盘空间不足时）
+> 放开监听后请用防火墙限制来源 IP，不要暴露到公网。
+
+### 4.2 模型存储路径（磁盘空间不足时）
 
 ```bash
-# 修改存储路径
 export OLLAMA_MODELS=/data/ollama/models
-
-# 持久化配置（Linux）
+# 持久化（Linux）
 echo 'export OLLAMA_MODELS=/data/ollama/models' >> ~/.bashrc
 ```
 
-### 4.3 GPU 加速（如果有 NVIDIA 显卡）
+### 4.3 GPU 加速（有 NVIDIA 显卡时）
 
-```bash
-# 安装 NVIDIA Docker 运行时
-distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
-curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | sudo apt-key add -
-curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.list | sudo tee /etc/apt/sources.list.d/nvidia-docker.list
+按 Ollama 官方文档安装对应驱动与运行时；执行 `ollama run qwen2.5:7b "你好"` 后，用 `nvidia-smi` 确认是否使用 GPU。
 
-sudo apt-get update && sudo apt-get install -y nvidia-container-toolkit
+## 五、在易趋灵犀中登记模型
 
-# 验证 GPU 可用
-ollama run llama3.1:8b "你好"
-# 查看是否使用了 GPU：nvidia-smi
-```
+模型不在配置文件里登记，而在管理页面配置：
 
----
+1. 确认 Ollama 已运行、模型可响应：`curl http://localhost:11434/api/tags`；
+2. 登录后打开「管理后台 → 模型接入」，点击「注册」；
+3. 按 Ollama 提供的 OpenAI 兼容接口填写：
 
-## 五、与 PPM 项目集成
+| 字段 | 填法 |
+|---|---|
+| 名称 | 如「本地摘要模型」 |
+| 模型能力 | 文本(通用) |
+| 用途 | 勾选「摘要」「低成本」（不要勾「对话」） |
+| 接口形式（API 标准） | `chat_completions` |
+| 接口地址 | `http://localhost:11434/v1`（Ollama 装在另一台机器时改为对应机器地址） |
+| 模型代码 | `qwen2.5:7b`（与 `ollama list` 一致） |
+| 上下文窗口 | 填服务端实际窗口（K），如 `32`；与启动参数 `n_ctx` 保持一致 |
+| API Key | 随意填一个非空占位值（Ollama 不校验） |
 
-### 5.1 配置文件（application.yml）
+4. 保存后点击「测试一下」，确认文本能力通过；
+5. 在对话页用较长的对话或工具输出验证摘要行为符合预期。
 
-```yaml
-ai:
-  ollama:
-    url: http://localhost:11434
-    model: llama3.1:8b
-    timeout:
-      connect: 30
-      read: 120
-    max-input-length: 25000  # 128K 模型支持到 25KB 输入
-  summary:
-    enabled: true
-```
+> 系统按模型的「用途」把后台任务分派给它：「摘要」用于会话压缩、工具结果摘要；「低成本」用于子任务 / 摘要都没打标签时的兜底。未勾选「对话」不会影响主对话所用模型。
 
-### 5.2 验证 Ollama 可用性
+## 六、健康检查（可选）
 
-```bash
-# 测试接口
-curl http://localhost:11434/api/tags
-
-# 测试生成
-curl http://localhost:11434/api/generate -d '{
-  "model": "llama3.1:8b",
-  "prompt": "请摘要以下文本：这是一段测试文本",
-  "stream": false
-}'
-```
-
-### 5.3 对话记忆压缩配置
-
-当对话轮数过多时，系统会自动压缩历史消息，减少 Token 消耗：
-
-```yaml
-ai:
-  memory:
-    enabled: true              # 记忆压缩开关
-    trigger-length: 16000      # 触发压缩的字符数（约 8K tokens）
-    preserve-rounds: 3         # 保留最近几轮完整对话
-    summary-max-length: 2000   # 摘要最大长度
-    summary-timeout-sec: 30    # 摘要超时时间
-```
-
-**压缩策略说明**：
-1. 始终保留系统消息（第一条）
-2. 保留最近 3 轮完整对话（user + assistant）
-3. 对更早的对话进行 AI 摘要
-4. 将摘要作为 `[历史对话摘要]` 系统消息插入
-
-**监控日志**：
-```
-消息长度 18500 超过阈值 16000，触发记忆压缩
-记忆压缩完成: 原始 12 条消息 -> 压缩后 8 条消息, 摘要长度 450
-```
-
-### 5.4 健康检查脚本
-
-创建 `ollama-health-check.sh`：
+Ollama 不可用时系统会自动回退到已配置的其他模型，不会导致对话中断；如需监控，可写一个简单的定时检查：
 
 ```bash
 #!/bin/bash
-
 if ! curl -s http://localhost:11434/api/tags > /dev/null; then
     echo "$(date): Ollama 服务不可用，尝试重启..."
     sudo systemctl restart ollama
-    sleep 5
-    
-    if curl -s http://localhost:11434/api/tags > /dev/null; then
-        echo "$(date): Ollama 重启成功"
-    else
-        echo "$(date): Ollama 重启失败，请人工检查"
-    fi
 fi
 ```
-
-添加到定时任务：
 
 ```bash
 chmod +x ollama-health-check.sh
 crontab -e
-
-# 每5分钟检查一次
+# 每 5 分钟检查一次
 */5 * * * * /path/to/ollama-health-check.sh >> /var/log/ollama-health.log 2>&1
 ```
 
----
+## 七、常见问题
 
-## 六、常见问题
-
-| 问题 | 解决方案 |
-|------|---------|
-| 下载模型慢 | 配置代理或使用镜像站 |
-| 内存不足 | 使用更小的模型（如 llama3.1:4b） |
-| 中文输出乱码 | 设置环境变量 `LANG=zh_CN.UTF-8` |
+| 问题 | 处理 |
+|---|---|
+| 下载模型慢 | 配置代理或使用镜像源 |
+| 内存不足 | 换更小的模型（如 `qwen2.5:3b`） |
+| 对话返回乱码 | 设置环境变量 `LANG=zh_CN.UTF-8` 后重启 |
 | 服务启动失败 | 检查端口占用：`lsof -i :11434` |
-| GPU 不生效 | 安装 NVIDIA 驱动和 CUDA Toolkit |
+| GPU 不生效 | 检查 NVIDIA 驱动与运行时是否安装 |
+| 「测试一下」失败 | 先在本机 `curl http://localhost:11434/v1/models` 确认接口可达；地址是否少写 `/v1`；模型代码是否与 `ollama list` 一致 |
 
----
-
-## 七、模型管理命令
+## 八、模型管理命令
 
 ```bash
-# 查看已安装模型
-ollama list
-
-# 删除模型
-ollama rm llama3.1:8b
-
-# 复制模型（自定义配置）
-ollama cp llama3.1:8b my-custom-model
-
-# 查看模型信息
-ollama show llama3.1:8b
+ollama list                    # 查看已安装模型
+ollama show qwen2.5:7b         # 查看模型信息
+ollama rm qwen2.5:7b           # 删除模型
+ollama cp qwen2.5:7b my-model  # 复制模型
 ```
-
----
-
-## 八、项目相关配置说明
-
-### 8.1 阈值配置（与代码对应）
-
-```yaml
-# 阈值统一在 SummaryExecutor 中配置
-SUMMARY_THRESHOLD: 30000      # 触发摘要的阈值（30KB）
-RULE_TRUNCATE_LIMIT: 30000    # 规则压缩目标上限（30KB）
-AI_OUTPUT_LIMIT: 10000        # AI 输出限制（10KB）
-```
-
-### 8.2 摘要策略匹配
-
-系统通过 `SummaryStrategyMatcher` 匹配以下路径模式，直接使用 AI 摘要：
-
-- `/tool/get_file_content_by_tika` - Tika 文档解析
-- `/tool/ai_parse_*` - AI 文档解析服务
-- `/tool/**/document/**` - 包含 document 路径的
-- `/tool/extract_*_content` - 内容提取类工具
-
----
-
-## 九、部署检查清单
-
-- [ ] Ollama 服务已安装并运行
-- [ ] 所需模型已下载（llama3.1:8b 或 qwen2.5:7b）
-- [ ] 服务监听地址配置正确（默认 0.0.0.0:11434）
-- [ ] PPM 项目配置文件中 URL 指向正确
-- [ ] 防火墙开放 11434 端口（如有需要）
-- [ ] 健康检查脚本已配置
-- [ ] 日志监控已配置
-
----
-
-**文档版本**：1.0  
-**更新日期**：2026-04-17  
-**适用项目**：PPM 2025 AI 摘要系统
