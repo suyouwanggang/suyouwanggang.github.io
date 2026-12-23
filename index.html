@@ -462,7 +462,7 @@
           <div class="dg-scroll">
             <svg class="dg-svg" viewBox="0 0 1160 440" role="img" aria-labelledby="loopSvgTitle loopSvgDesc">
               <title id="loopSvgTitle">一次请求的执行闭环流程图</title>
-              <desc id="loopSvgDesc">用户消息经上下文装配交给模型理解与规划；需要能力时依次经过能力检索、确认与执行、观测与回流，结果回流给模型循环推理直到收敛，最后交付并留痕。</desc>
+              <desc id="loopSvgDesc">用户消息经上下文装配交给模型理解与规划；需要工具或资料时依次经过检索与召回（能力、知识、记忆、文档）、确认与执行、观测与回流，结果回流给模型循环推理直到收敛，最后交付并留痕。</desc>
               <defs>
                 <pattern id="loopDots" width="24" height="24" patternUnits="userSpaceOnUse">
                   <circle cx="2" cy="2" r="1.2" fill="#94a3b8" fill-opacity="0.14"/>
@@ -483,11 +483,12 @@
 
               <rect class="dg-step dg-step-anim" x="418" y="52" width="196" height="84" rx="14" style="--d:.7s"/>
               <text class="dg-box-title" x="434" y="84">02 理解与规划</text>
-              <text class="dg-box-sub" x="434" y="106">识别意图 · 判断是否调用</text>
-              <text class="dg-mini" x="434" y="124">规划后续步骤</text>
+              <text class="dg-box-sub" x="434" y="106">识别意图 · 判断回答路径</text>
+              <text class="dg-mini" x="434" y="124">直接回答，或先检索再执行</text>
 
               <path class="dg-diamond dg-diamond-pulse" d="M770 52 L838 94 L770 136 L702 94 Z"/>
-              <text class="dg-box-title" x="770" y="99" text-anchor="middle">需要能力？</text>
+              <text class="dg-box-title" x="770" y="88" text-anchor="middle">需要工具</text>
+              <text class="dg-box-title" x="770" y="106" text-anchor="middle">或资料？</text>
 
               <rect class="dg-step dg-step-anim" x="920" y="52" width="196" height="84" rx="14" style="--d:3.5s"/>
               <text class="dg-box-title" x="936" y="84">06 交付与留痕</text>
@@ -495,9 +496,9 @@
               <text class="dg-mini" x="936" y="124">执行记录与指标可回查</text>
 
               <rect class="dg-step dg-step-anim" x="190" y="258" width="180" height="92" rx="14" style="--d:1.4s"/>
-              <text class="dg-box-title" x="206" y="290">03 能力检索</text>
-              <text class="dg-box-sub" x="206" y="312">注册中心匹配候选</text>
-              <text class="dg-mini" x="206" y="330">返回参数定义与说明</text>
+              <text class="dg-box-title" x="206" y="290">03 检索与召回</text>
+              <text class="dg-box-sub" x="206" y="312">能力 · 知识 · 记忆 · 文档</text>
+              <text class="dg-mini" x="206" y="330">取回参数与相关资料</text>
 
               <rect class="dg-step dg-step-warn dg-step-anim" x="418" y="258" width="210" height="92" rx="14" style="--d:2.1s"/>
               <text class="dg-box-title" x="434" y="290">04 确认与执行</text>
@@ -517,7 +518,7 @@
 
               <path class="dg-arrow" d="M770 136 V180 Q770 196 754 196 H296 Q280 196 280 212 V254" marker-end="url(#loopArrow)"/>
               <rect class="dg-loop-tag" x="566" y="184" width="146" height="24" rx="12"/>
-              <text class="dg-label" x="639" y="200" text-anchor="middle">是 · 需要能力</text>
+              <text class="dg-label" x="639" y="200" text-anchor="middle">是 · 检索或执行</text>
 
               <path class="dg-arrow" d="M370 304 H414" marker-end="url(#loopArrow)"/>
               <path class="dg-arrow" d="M628 304 H676" marker-end="url(#loopArrow)"/>
