@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 能力包导入实施手册 — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="把开发环境配置好的智能体、Skill、自定义 API 与 MCP 迁移到正式环境。">
+  <meta property="og:title" content="AI 能力包导入实施手册 — 文档中心 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="把开发环境配置好的智能体、Skill、自定义 API 与 MCP 迁移到正式环境。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+  <link rel="stylesheet" href="pygments.css?v=20261223c">
+  <link rel="stylesheet" href="docs.css?v=20261223c">
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="index.html" class="active" aria-current="page">文档</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container docs-container">
+      <nav class="breadcrumb docs-crumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+        <a href="index.html">文档中心</a><span aria-hidden="true">/</span>
+        <a href="index.html#cat-deploy">部署实施</a><span aria-hidden="true">/</span>
+        <span>AI 能力包导入实施手册</span>
+      </nav>
+
+      <div class="docs-layout">
+        <aside class="docs-sidebar" id="docsSidebar" aria-label="文档导航">
+          <div class="docs-sidebar-head">
+            <span>文档目录</span>
+            <button class="docs-sidebar-close" type="button" id="docsSidebarClose" aria-label="关闭文档目录">×</button>
+          </div>
+      <nav class="docs-nav" aria-label="文档目录">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">快速上手</div>
+          <ul>
+            <li><a href="quick-start.html">快速开始</a></li>
+            <li><a href="model-config.html">模型接入</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">扩展开发</div>
+          <ul>
+            <li><a href="plugin-guide.html">插件开发指南</a></li>
+            <li><a href="plugin-python.html">Python 插件示例</a></li>
+            <li><a href="plugin-node.html">Node 插件示例</a></li>
+            <li><a href="plugin-java.html">Java 插件示例</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">集成与 API</div>
+          <ul>
+            <li><a href="mcp.html">MCP 接入指南（独立版）</a></li>
+            <li><a href="mcp-full.html">MCP 接入指南（完整版）</a></li>
+            <li><a href="oauth.html">MCP OAuth 2.1 接入说明</a></li>
+            <li><a href="cli.html">CLI 接入指南</a></li>
+            <li><a href="chat-event.html">ChatEvent 事件契约</a></li>
+            <li><a href="custom-api.html">自定义 API 工作流程</a></li>
+            <li><a href="ai-engine.html">AI 引擎接入文档</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">部署实施</div>
+          <ul>
+            <li><a href="ollama.html">Ollama 本地模型实施手册</a></li>
+            <li><a href="docker.html">Docker 服务实施手册</a></li>
+            <li><a href="deploy-config.html">部署推荐配置</a></li>
+            <li><a href="s3.html">对象存储（S3 兼容）实施手册</a></li>
+            <li><a href="im.html">IM 接入手册（钉钉 / 飞书）</a></li>
+            <li><a class="is-active" aria-current="page" href="capability-import.html">AI 能力包导入实施手册</a></li>
+            <li><a href="config-templates.html">部署配置模板</a></li>
+          </ul>
+        </div>
+      </nav>
+        </aside>
+        <div class="docs-backdrop" id="docsBackdrop"></div>
+
+        <article class="docs-article">
+          <header class="docs-article-head">
+            <div class="docs-article-meta">
+              <span class="doc-badge ed-enterprise">企业版</span>
+              <span class="docs-cat-pill">部署实施</span>
+            </div>
+            <h1>AI 能力包导入实施手册</h1>
+            <p class="docs-article-desc">把开发环境配置好的智能体、Skill、自定义 API 与 MCP 迁移到正式环境。</p>
+            <div class="docs-article-actions">
+              <button class="docs-menu-btn" type="button" id="docsMenuToggle" aria-controls="docsSidebar" aria-expanded="false">☰ 文档目录</button>
+              <a class="docs-dl" href="src/capability-import.md" download>下载 Markdown</a>
+            </div>
+          </header>
+
+          <div class="docs-content">
+<p>本文档指导你把开发服务器上配置好的 AI 能力（智能体、Skill、自定义 API、MCP 服务器等）迁移到正式服务器。</p>
+<p>全程在网页上操作，不需要命令行。</p>
+<hr />
+<h2 id="_1">准备工作</h2>
+<ol>
+<li>能登录<strong>开发服务器</strong>的 ET-AI，并有管理员权限</li>
+<li>能登录<strong>正式服务器</strong>的 ET-AI，并有管理员权限</li>
+<li>两台服务器的 ET-AI 版本一致（版本不同可能缺少按钮或导入报错）</li>
+</ol>
+<hr />
+<h2 id="_2">第一步：在开发服务器导出能力包</h2>
+<ol>
+<li>用管理员账号登录开发服务器</li>
+<li>打开「<strong>实施工具</strong>」页面</li>
+<li>找到「<strong>实施工具--AI能力</strong>」区块，能看到四个按钮：</li>
+</ol>
+<p><code>导出AI能力    导入AI能力    刷新AI能力</code></p>
+<ol start="4">
+<li>点击「<strong>导出AI能力</strong>」</li>
+</ol>
+<p><strong>成功的样子</strong>：浏览器自动下载一个文件，名字类似 <code>ai-capabilities-1000-2026-10-28.zip</code>。</p>
+<blockquote>
+<p>这个 zip 里包含内容和文件，通常在几百 KB 到几十 MB 之间。如果导出失败，页面会弹出具体原因，按提示处理后重试。</p>
+</blockquote>
+<hr />
+<h2 id="zip">第二步：把 zip 文件传到正式服务器</h2>
+<p>用你习惯的方式（共享目录、U 盘、内网传输等）把 zip 拷到正式服务器上，确保<strong>你能从正式服务器的浏览器里选到它</strong>。</p>
+<hr />
+<h2 id="_3">第三步：在正式服务器导入</h2>
+<ol>
+<li>用管理员账号登录<strong>正式服务器</strong></li>
+<li>同样打开「<strong>实施工具</strong>」页面</li>
+<li>点击「<strong>导入AI能力</strong>」</li>
+<li>在弹出的文件选择框里，选中第二步拷过来的 zip</li>
+<li>稍等几秒，会弹出「<strong>导入AI能力包</strong>」窗口</li>
+</ol>
+<p>窗口里会显示：</p>
+<ul>
+<li>顶部：<strong>包指纹</strong>（一串字符）和<strong>来源公司</strong></li>
+<li>中间：<strong>导入方式</strong>（两个单选）</li>
+<li>下面：<strong>可以导入的类型清单</strong>，每类后面写着「包内 N 条」</li>
+</ul>
+<ol start="6">
+<li>先看一眼顶部信息，确认这是正确的包</li>
+<li>选导入方式（不确定就用下面默认的「合并导入」，两种方式的区别见下一节）</li>
+<li>勾选你要导入的类型。<strong>默认已经勾好了包里有内容的类型</strong>，通常不用改</li>
+<li>点击右下角「<strong>开始导入</strong>」</li>
+</ol>
+<p><strong>成功的样子</strong>：页面弹出一个提示框，内容类似：</p>
+<div class="codehilite"><pre><span></span><code>导入完成：智能体 新增 3、覆盖 1；MCP服务器 新增 1；包指纹 a1b2c3d4e5f6。请检查并更新 mcp/a2a 的 headers 凭据
+</code></pre></div>
+
+<p>每个类型都会写明 <strong>新增几条、覆盖几条、跳过几条</strong>，核对一下是否符合预期。</p>
+<hr />
+<h2 id="ai">第四步：刷新 AI 能力</h2>
+<p>导入完成后，<strong>必须</strong>执行这一步，否则界面上看不到新导入的能力。</p>
+<ol>
+<li>回到「实施工具--AI能力」区块</li>
+<li>点击「<strong>刷新AI能力</strong>」</li>
+</ol>
+<p><strong>成功的样子</strong>：提示「AI能力刷新已触发，20秒后允许重新刷新」，按钮会变灰约 20 秒。</p>
+<blockquote>
+<p>注意：系统里其它地方可能有「刷新缓存」之类的按钮，<strong>那些刷新不到 AI 能力</strong>，只有这里的「刷新AI能力」有效。</p>
+</blockquote>
+<hr />
+<h2 id="_4">第五步：检查导入结果</h2>
+<p>按下面几项逐条确认：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>怎么做</th>
+<th>注意事项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>智能体 / Skill</td>
+<td>打开智能体列表，看是否出现新导入的</td>
+<td>Skill 的文件目录也在包里，不需要单独拷</td>
+</tr>
+<tr>
+<td>自定义 API</td>
+<td>打开自定义 API 列表</td>
+<td>项目和接口会一起导入</td>
+</tr>
+<tr>
+<td>MCP / A2A 服务器</td>
+<td>打开对应列表</td>
+<td><strong>凭据需要手动补</strong>，见下方说明</td>
+</tr>
+<tr>
+<td>定时任务</td>
+<td>打开定时任务列表</td>
+<td><strong>默认是禁用状态</strong>，需要手动启用</td>
+</tr>
+<tr>
+<td>脚本 API / 网页 App</td>
+<td>打开对应列表</td>
+<td>一般不需要额外操作</td>
+</tr>
+<tr>
+<td>模型配置</td>
+<td>打开平台的「AI 模型」管理页</td>
+<td><strong>模型地址和密钥会被包里的值覆盖</strong>，务必核对是否与正式环境一致，否则所有 AI 功能都用不了</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关于 MCP / A2A 的凭据</strong>：导入完成后，页面提示会专门提醒一句「请检查并更新 mcp/a2a 的 headers 凭据」。因为凭据（token、密码等）通常不随包迁移，需要你在正式服务器上重新填写。</p>
+<p><strong>关于定时任务</strong>：包里的定时任务导入后一律是<strong>禁用</strong>状态，这是有意设计的。启用前请先确认它要用到的能力在正式服务器上都已经存在，否则任务会执行失败。</p>
+<hr />
+<h2 id="_5">两种导入方式怎么选</h2>
+<p>弹框里的「导入方式」有两个选项，只在<strong>非云环境</strong>或<strong>非「导入到所有公司」</strong>时可选：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>作用</th>
+<th>什么时候用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>合并导入</strong>（默认）</td>
+<td>只新增和覆盖同名的配置，<strong>不删除任何东西</strong></td>
+<td>第一次迁移、或者不想动正式环境已有配置时。<strong>不确定就选这个</strong></td>
+</tr>
+<tr>
+<td><strong>同步导入</strong></td>
+<td>导完后会删除正式服务器上「包里没有、但同类存在」的配置，让两边完全一致</td>
+<td>明确要求两边配置一模一样时</td>
+</tr>
+</tbody>
+</table></div>
+<p>选「同步导入」时，弹框会列出<strong>将要被删除的条目数量和名称</strong>，点确认前务必看清。删除前系统会自动备份，备份文件位置会显示在导入结果里。</p>
+<hr />
+<h2 id="_6">云环境专用：「导入到所有公司」</h2>
+<p>只有当正式服务器是多公司云环境，且你是<strong>管理公司</strong>的管理员时，才会看到「<strong>导入到所有公司</strong>」按钮。</p>
+<p>它的作用是把同一个能力包应用到所有公司。<strong>会覆盖各家公司已有的同名配置</strong>，点击后会二次确认，请谨慎使用。</p>
+<hr />
+<h2 id="_7">常见问题</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>遇到的问题</th>
+<th>原因</th>
+<th>怎么解决</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>没有「实施工具」或看不到 AI能力 区块</td>
+<td>账号不是管理员，或版本较旧</td>
+<td>换管理员账号；版本过旧请联系开发确认</td>
+</tr>
+<tr>
+<td>选文件后提示「能力包格式不正确」</td>
+<td>选错文件了</td>
+<td>只能选 <code>.zip</code>，确认选的是导出时下载的那个文件</td>
+</tr>
+<tr>
+<td>提示「能力包不能超过 200MB」</td>
+<td>包太大</td>
+<td>分开导出，比如先只导「智能体」，再导其它类型</td>
+</tr>
+<tr>
+<td>导入成功但界面上看不到新能力</td>
+<td>没有刷新</td>
+<td>执行第四步「刷新AI能力」</td>
+</tr>
+<tr>
+<td>提示「能力刷新未成功」</td>
+<td>刷新链路异常</td>
+<td>再点一次「刷新AI能力」；连续失败则查看服务器日志</td>
+</tr>
+<tr>
+<td>提示「包指纹不符」或「预览后环境已变化」</td>
+<td>预览之后正式环境有人改过配置，清理清单已失效</td>
+<td>重新点「导入AI能力」，重新选文件走一遍</td>
+</tr>
+<tr>
+<td>MCP / A2A 导入后连不上</td>
+<td>凭据没有随包迁移</td>
+<td>在对应服务器配置里补上 token、密码等 headers</td>
+</tr>
+<tr>
+<td>定时任务导入后不执行</td>
+<td>导入后默认禁用</td>
+<td>手动启用，并确认它依赖的能力都已在正式环境</td>
+</tr>
+<tr>
+<td>导入到一半报错</td>
+<td>包内某个文件读取失败</td>
+<td>按弹窗提示的原因处理；必要时在开发端重新导出</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="_8">需要重新导入时</h2>
+<p>直接重来一遍即可：再次点「导入AI能力」，选同一个包。</p>
+<ul>
+<li>用<strong>合并导入</strong>：同名配置会被覆盖，不会产生重复条目</li>
+<li>不需要先删除已有内容</li>
+</ul>
+<hr />
+<h2 id="_9">需要清空重导时</h2>
+<p>有些情况下不能直接覆盖，得先把目标环境的旧配置清干净再导：环境里有大量重复或错乱的条目、要连测试数据一起清掉、或者要求两边完全一致。</p>
+<h3 id="_10">操作步骤</h3>
+<ol>
+<li>打开「实施工具」页面</li>
+<li>在「实施工具--AI能力」区块，点击「<strong>清空AI能力</strong>」</li>
+<li>在弹出的窗口里勾选要清空的类型。<strong>默认一个都没勾</strong>，需要手动选择
+   - 每个类型后面会显示「<strong>当前 N 条</strong>」，这是正式服务器上现有的数量，清空后会归零
+   - 显示「当前无数据」的类型是灰的，勾不了
+   - 底部会汇总「已选择 N 类，共 M 条将被清空」，据此判断这次操作的影响面</li>
+<li>选择清空范围（只有云环境会显示这一项）：</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>选项</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>仅当前公司</strong>（默认）</td>
+<td>只清空你当前登录的这家公司</td>
+</tr>
+<tr>
+<td><strong>所有公司</strong></td>
+<td>逐家公司清空，每家单独备份。需用管理公司管理员身份操作</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>切换范围后，上面的条数会重新统计一次；选「所有公司」时显示的是各公司累加值。</p>
+</blockquote>
+<ol start="5">
+<li>点击「<strong>清空</strong>」</li>
+<li>弹出确认框时，核对清空范围和类型，确认无误再点确定</li>
+<li>完成后，提示框会显示删除了多少条、备份文件在哪</li>
+</ol>
+<h3 id="_11">清空之后</h3>
+<ol>
+<li>回到「实施工具--AI能力」，点击「<strong>刷新AI能力</strong>」</li>
+<li>按本文档第三步的流程，重新导入能力包</li>
+<li>按第五步检查导入结果</li>
+</ol>
+<h3 id="_12">注意事项</h3>
+<ul>
+<li><strong>清空后无法通过界面恢复</strong>。恢复的唯一办法是找到提示里给出的备份 zip，按正常导入流程导回来，所以<strong>备份路径一定要记下来</strong></li>
+<li>备份每家公司一份，文件名形如 <code>capability-backup-20261028-110500-nofp.zip</code>，位置显示在结束时的提示框里</li>
+<li>清空「智能体」会连它的 Skill 文件目录一起删掉</li>
+<li><strong>清空「模型配置」会让整个 AI 功能不可用</strong>，确认之前先想清楚是否真的需要清</li>
+<li>清空完不刷新的话，界面上可能还显示旧条目，刷新一次即可</li>
+</ul>
+<h3 id="_13">清空还是直接导入？</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>用哪个</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只是更新配置内容</td>
+<td>直接导入（合并），不用清空</td>
+</tr>
+<tr>
+<td>环境里有旧的多余条目想删掉</td>
+<td>同步导入，或先清空再导入</td>
+</tr>
+<tr>
+<td>要求两边完全一致</td>
+<td>同步导入省事；清空后重导最彻底，但风险最高</td>
+</tr>
+</tbody>
+</table></div>
+          </div>
+
+          <nav class="docs-pager-nav" aria-label="上下篇">
+            <a class="docs-pager prev" href="im.html"><span>上一篇</span><strong>IM 接入手册（钉钉 / 飞书）</strong></a>
+            <a class="docs-pager next" href="config-templates.html"><span>下一篇</span><strong>部署配置模板</strong></a>
+          </nav>
+        </article>
+
+      <aside class="docs-toc" aria-label="本页目录">
+        <div class="docs-toc-title">本页目录</div>
+        <ul class="docs-toc-list"><li><a href="#_1">准备工作</a></li><li><a href="#_2">第一步：在开发服务器导出能力包</a></li><li><a href="#zip">第二步：把 zip 文件传到正式服务器</a></li><li><a href="#_3">第三步：在正式服务器导入</a></li><li><a href="#ai">第四步：刷新 AI 能力</a></li><li><a href="#_4">第五步：检查导入结果</a></li><li><a href="#_5">两种导入方式怎么选</a></li><li><a href="#_6">云环境专用：「导入到所有公司」</a></li><li><a href="#_7">常见问题</a></li><li><a href="#_8">需要重新导入时</a></li><li><a href="#_9">需要清空重导时</a><ul class="docs-toc-list"><li><a href="#_10">操作步骤</a></li><li><a href="#_11">清空之后</a></li><li><a href="#_12">注意事项</a></li><li><a href="#_13">清空还是直接导入？</a></li></ul></li></ul>
+      </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="index.html">文档中心</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="docs.js?v=20261223c" defer></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>
