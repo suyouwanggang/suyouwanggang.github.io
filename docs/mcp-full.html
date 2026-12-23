@@ -124,7 +124,7 @@
 
           <div class="docs-content">
 <blockquote>
-<p>版本：2026-12-07
+<p>版本：2026-12-23
 适用：完整版（多公司 / 云端部署）
 读者：客户 IT、实施、售前
 相关文档：<a href="./oauth.html">MCP OAuth 2.1 接入说明</a></p>
@@ -239,13 +239,17 @@ X-PARTNER-USER:    &lt;对方用户标识&gt;
 
 <p>用户同步场景下，映射规则通常就是「对方用户 ID = ET 用户外部编码」，不需要额外授权交互。</p>
 <h4 id="a23">A2.3 授权频率与运维注意</h4>
-<p>授权一次后自动续期，不需要每次调用都重新授权。以下情况需要用户重新授权：</p>
+<p>授权一次后由客户端自动用 refresh token 续期（有效期 30 天、每次刷新轮换），不需要每次调用都重新授权。以下情况才需要用户重新授权：</p>
 <ul>
-<li>服务重启（refresh token 存进程内存）；</li>
-<li>refresh token 过期或被吊销。</li>
+<li>refresh token 超过 30 天未使用而过期，或服务端授权数据被清理；</li>
+<li>客户端本地丢失了 refresh token（如清空了本地凭据）。</li>
 </ul>
-<p>多实例部署要求 authorize 与 token 请求落到同一实例；否则授权流程会失败。
-服务间调用如果不希望承担重复授权成本，建议选 ET 用户令牌或私有认证协议。</p>
+<p>授权数据（DCR 客户端、授权码、refresh token）落数据库 <code>ai_mcp_oauth</code>，签名密钥落 <code>ai_runtime_state</code> 由各节点共享，因此：</p>
+<ul>
+<li><strong>服务重启后无需重新授权</strong>，refresh token 仍然有效；</li>
+<li><strong>多实例部署无需会话粘性</strong>：authorize、token、refresh 请求可以落到任意实例——授权码在任意节点都能兑换，刷新在任意节点都能完成，access token 在任意节点都能验签；授权码单次消费与 refresh token 轮换用数据库原子更新保证并发下只有一次成功。</li>
+</ul>
+<p>OAuth 2.1 适合实现了标准 MCP 授权流程的客户端（只填服务器地址即可，授权一次长期自动续期）。服务间调用如果客户端不支持该流程（纯无头、不能打开浏览器或无法处理动态注册），再选 ET 用户令牌或私有认证协议。</p>
 <h3 id="a3-oauth-21">A3. OAuth 2.1 接入流程</h3>
 <p>ET 自身同时充当授权服务器（AS）和资源服务器（RS）：</p>
 <div class="codehilite"><pre><span></span><code>POST /mcp（无 token）
@@ -287,8 +291,7 @@ X-PARTNER-USER:    &lt;对方用户标识&gt;
 <li>这是 <strong>OAuth 2.1 授权码 + PKCE</strong>，不是 OIDC：没有 id_token、userinfo、登出，不能当第三方系统登录使用。</li>
 <li>授权需要<strong>能打开浏览器</strong>的客户端；纯无头服务请改用用户令牌方式。</li>
 <li>scope 固定为 <code>mcp</code>，不参与工具过滤。</li>
-<li>多实例部署：authorize 与 token 请求须落到同一实例，并配置一致的
-   <code>ai.mcp.oauth.signing-secret</code>；服务重启后用户需重新授权。</li>
+<li>多实例部署：无需会话粘性，各节点须连同一数据库；<code>ai.mcp.oauth.signing-secret</code> 留空即由数据库共享签名密钥，显式配置时各节点一致；对外基地址推导的 <code>iss</code>/<code>aud</code> 须一致（反向代理透传 <code>Host</code> / <code>X-Forwarded-*</code>）。服务重启后无需重新授权。</li>
 </ol>
 <h3 id="a4">A4. 客户端配置示例</h3>
 <p>OAuth 客户端（以通用 <code>mcp.json</code> 形状为例，具体字段名以客户端为准）：</p>
@@ -337,8 +340,12 @@ X-PARTNER-USER:    &lt;对方用户标识&gt;
 <td>回调地址必须是 <code>https://&lt;ET域名&gt;/pm/oauth/...</code>；确认外部域名与代理配置一致</td>
 </tr>
 <tr>
-<td>重启后要求重新授权</td>
-<td>当前授权数据存内存，属已知行为；多实例需改用共享存储</td>
+<td>重启或换节点后要求重新授权</td>
+<td>正常情况下授权数据落库，无需重新授权；检查各节点是否连同一数据库、数据库是否可用（不可用会降级为文件/进程内存储）</td>
+</tr>
+<tr>
+<td>多实例 A 签发、B 验签失败</td>
+<td>检查各节点是否连同一数据库、<code>ai.config.name</code> 是否一致（共享签名密钥按此区分）、显式配置的 <code>ai.mcp.oauth.signing-secret</code> 是否一致，以及 <code>iss</code>/<code>aud</code> 基地址是否一致</td>
 </tr>
 </tbody>
 </table></div>
