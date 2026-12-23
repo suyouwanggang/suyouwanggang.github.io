@@ -136,110 +136,6 @@
       </div>
     </section>
 
-    <section class="section daily-section" id="daily">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">Daily · 每日灵犀</p>
-          <h2>每天认识一个具体特性</h2>
-          <p>一天一个特性小贴士：看看它解决什么问题、怎么用、何时用。每个特性都有配套截图与完整文档，今天没看够，可以翻翻前几天，或者提前看看明天。</p>
-        </div>
-        <div class="daily-layout reveal">
-          <article class="daily-card" id="dailyCard">
-            <div class="daily-top">
-              <span class="daily-date" id="dailyDate">今日 · 2026年12月23日</span>
-              <span class="daily-day" id="dailyDay">Day 1</span>
-            </div>
-            <div class="daily-meta">
-              <span class="daily-cat" id="dailyCat">Tool</span>
-              <span class="daily-tag" id="dailyTag">开发扩展</span>
-            </div>
-            <h3 id="dailyTitle">正在加载今日特性…</h3>
-            <p class="daily-summary" id="dailySummary"></p>
-            <div class="daily-actions">
-              <a class="btn btn-primary daily-cta" id="dailyLink" href="features/tool-annotation.html">阅读完整文档 ↗</a>
-            </div>
-            <div class="daily-nav">
-              <button type="button" class="daily-btn" id="dailyPrev">← 前一天</button>
-              <span class="daily-pos" id="dailyPos">01 / 14</span>
-              <button type="button" class="daily-btn" id="dailyToday" hidden>回到今天</button>
-              <button type="button" class="daily-btn" id="dailyNext">后一天 →</button>
-            </div>
-          </article>
-          <aside class="daily-side">
-            <div class="feed-card">
-              <h3>产品动态</h3>
-              <ol class="feed-list" id="dailyChangelog">
-                <li class="feed-item">
-                  <span class="feed-date">2026-12-23</span>
-                  <b>v1.0.0</b>
-                  <p>易趋灵犀首个公开版本</p>
-                </li>
-              </ol>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="about">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">About · 关于易趋</p>
-          <h2>易趋 EasyTrack 与易趋灵犀</h2>
-          <p>易趋灵犀不是凭空出现的新玩具，它来自易趋 EasyTrack 多年企业级项目管理实践与 AI 引擎积累，面向个人用户做的一次「轻装独立」交付。</p>
-        </div>
-
-        <div class="about-grid">
-          <article class="about-card reveal">
-            <div class="about-badge company">01</div>
-            <h3>易趋 EasyTrack</h3>
-            <p>企业级项目管理平台。长期服务于项目组合、研发管理、合同、工时、预算与协同等企业场景，官方对外站点：</p>
-            <a class="text-link" href="https://www.etppm.com/" target="_blank" rel="noopener">www.etppm.com <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="about-card reveal" style="--d:.1s">
-            <div class="about-badge engine">02</div>
-            <h3>易趋 AI 引擎 et-ai</h3>
-            <p>沉淀在企业平台里的 AI 内核：负责对话主循环、拦截器链、能力注册与分发、确认与留痕。七类能力形态在同一套机制下被检索、调度与观测。</p>
-            <ul class="mini-tags">
-              <li>对话主循环</li><li>拦截器链</li><li>能力注册中心</li><li>执行留痕</li>
-            </ul>
-          </article>
-          <article class="about-card reveal" style="--d:.2s">
-            <div class="about-badge lingxi">03</div>
-            <h3>易趋灵犀 EasyTrack Mind</h3>
-            <p>把易趋 AI 引擎封装成个人独立版（仓库名 <code>pm-ai</code>）：原生可执行文件、本地 SQLite、前端内嵌，Windows / Linux 解压即用，模型与数据由自己掌握。</p>
-            <ul class="mini-tags">
-              <li>单文件运行</li><li>本地数据</li><li>个人工作台</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="relation-panel reveal">
-          <div class="relation-title">三者的关系</div>
-          <div class="relation-flow" aria-label="易趋 EasyTrack、易趋 AI 引擎与易趋灵犀的关系">
-            <div class="rel-node">
-              <span class="rel-k">企业平台</span>
-              <strong>易趋 EasyTrack</strong>
-              <small>业务场景 · 能力沉淀</small>
-            </div>
-            <div class="rel-arrow" aria-hidden="true"><span class="flow-dash"></span><em>沉淀 &amp; 接入</em></div>
-            <div class="rel-node core">
-              <span class="rel-k">共享内核</span>
-              <strong>易趋 AI 引擎 et-ai</strong>
-              <small>主循环 · 拦截器 · 能力调度</small>
-            </div>
-            <div class="rel-arrow" aria-hidden="true"><span class="flow-dash"></span><em>本地封装</em></div>
-            <div class="rel-node">
-              <span class="rel-k">个人独立版</span>
-              <strong>易趋灵犀</strong>
-              <small>pm-ai · 原生可执行文件</small>
-            </div>
-          </div>
-          <p class="relation-note">一句话理解：<b>易趋 EasyTrack</b> 提供企业级业务土壤与产品体系，<b>et-ai</b> 是其中沉淀出的 AI 引擎，<b>易趋灵犀</b> 把这套引擎装进个人电脑，独立运行、本地使用。</p>
-        </div>
-      </div>
-    </section>
-
     <section class="section section-alt" id="features">
       <div class="container">
         <div class="section-head reveal">
@@ -687,6 +583,110 @@ gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
 
 <span class="c-cmt"># 3. 校验下载文件的 SHA-256</span>
 sha256sum -c SHA256SUMS.txt</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section daily-section" id="daily">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Daily · 每日灵犀</p>
+          <h2>每天认识一个具体特性</h2>
+          <p>一天一个特性小贴士：看看它解决什么问题、怎么用、何时用。每个特性都有配套截图与完整文档，今天没看够，可以翻翻前几天，或者提前看看明天。</p>
+        </div>
+        <div class="daily-layout reveal">
+          <article class="daily-card" id="dailyCard">
+            <div class="daily-top">
+              <span class="daily-date" id="dailyDate">今日 · 2026年12月23日</span>
+              <span class="daily-day" id="dailyDay">Day 1</span>
+            </div>
+            <div class="daily-meta">
+              <span class="daily-cat" id="dailyCat">Tool</span>
+              <span class="daily-tag" id="dailyTag">开发扩展</span>
+            </div>
+            <h3 id="dailyTitle">正在加载今日特性…</h3>
+            <p class="daily-summary" id="dailySummary"></p>
+            <div class="daily-actions">
+              <a class="btn btn-primary daily-cta" id="dailyLink" href="features/tool-annotation.html">阅读完整文档 ↗</a>
+            </div>
+            <div class="daily-nav">
+              <button type="button" class="daily-btn" id="dailyPrev">← 前一天</button>
+              <span class="daily-pos" id="dailyPos">01 / 14</span>
+              <button type="button" class="daily-btn" id="dailyToday" hidden>回到今天</button>
+              <button type="button" class="daily-btn" id="dailyNext">后一天 →</button>
+            </div>
+          </article>
+          <aside class="daily-side">
+            <div class="feed-card">
+              <h3>产品动态</h3>
+              <ol class="feed-list" id="dailyChangelog">
+                <li class="feed-item">
+                  <span class="feed-date">2026-12-23</span>
+                  <b>v1.0.0</b>
+                  <p>易趋灵犀首个公开版本</p>
+                </li>
+              </ol>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">About · 关于易趋</p>
+          <h2>易趋 EasyTrack 与易趋灵犀</h2>
+          <p>易趋灵犀不是凭空出现的新玩具，它来自易趋 EasyTrack 多年企业级项目管理实践与 AI 引擎积累，面向个人用户做的一次「轻装独立」交付。</p>
+        </div>
+
+        <div class="about-grid">
+          <article class="about-card reveal">
+            <div class="about-badge company">01</div>
+            <h3>易趋 EasyTrack</h3>
+            <p>企业级项目管理平台。长期服务于项目组合、研发管理、合同、工时、预算与协同等企业场景，官方对外站点：</p>
+            <a class="text-link" href="https://www.etppm.com/" target="_blank" rel="noopener">www.etppm.com <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="about-card reveal" style="--d:.1s">
+            <div class="about-badge engine">02</div>
+            <h3>易趋 AI 引擎 et-ai</h3>
+            <p>沉淀在企业平台里的 AI 内核：负责对话主循环、拦截器链、能力注册与分发、确认与留痕。七类能力形态在同一套机制下被检索、调度与观测。</p>
+            <ul class="mini-tags">
+              <li>对话主循环</li><li>拦截器链</li><li>能力注册中心</li><li>执行留痕</li>
+            </ul>
+          </article>
+          <article class="about-card reveal" style="--d:.2s">
+            <div class="about-badge lingxi">03</div>
+            <h3>易趋灵犀 EasyTrack Mind</h3>
+            <p>把易趋 AI 引擎封装成个人独立版（仓库名 <code>pm-ai</code>）：原生可执行文件、本地 SQLite、前端内嵌，Windows / Linux 解压即用，模型与数据由自己掌握。</p>
+            <ul class="mini-tags">
+              <li>单文件运行</li><li>本地数据</li><li>个人工作台</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="relation-panel reveal">
+          <div class="relation-title">三者的关系</div>
+          <div class="relation-flow" aria-label="易趋 EasyTrack、易趋 AI 引擎与易趋灵犀的关系">
+            <div class="rel-node">
+              <span class="rel-k">企业平台</span>
+              <strong>易趋 EasyTrack</strong>
+              <small>业务场景 · 能力沉淀</small>
+            </div>
+            <div class="rel-arrow" aria-hidden="true"><span class="flow-dash"></span><em>沉淀 &amp; 接入</em></div>
+            <div class="rel-node core">
+              <span class="rel-k">共享内核</span>
+              <strong>易趋 AI 引擎 et-ai</strong>
+              <small>主循环 · 拦截器 · 能力调度</small>
+            </div>
+            <div class="rel-arrow" aria-hidden="true"><span class="flow-dash"></span><em>本地封装</em></div>
+            <div class="rel-node">
+              <span class="rel-k">个人独立版</span>
+              <strong>易趋灵犀</strong>
+              <small>pm-ai · 原生可执行文件</small>
+            </div>
+          </div>
+          <p class="relation-note">一句话理解：<b>易趋 EasyTrack</b> 提供企业级业务土壤与产品体系，<b>et-ai</b> 是其中沉淀出的 AI 引擎，<b>易趋灵犀</b> 把这套引擎装进个人电脑，独立运行、本地使用。</p>
         </div>
       </div>
     </section>
