@@ -83,16 +83,28 @@
       <div class="container feature-layout">
         <article class="feature-main">
           
-      <figure class="shot-card">
+      <figure class="shot-card shot-carousel" data-shot-carousel tabindex="0" aria-label="特性截图轮播">
         <div class="shot-window">
           <div class="shot-bar" aria-hidden="true">
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            <span class="shot-url">127.0.0.1:8000/pm/</span>
-            <span class="shot-tag">真实界面</span>
+            <span class="shot-url" data-shot-url>灵犀 · 管理后台 / 智能体</span>
+            <span class="shot-tag" data-shot-tag>真实界面</span>
+            <span class="shot-count" data-shot-count aria-hidden="true">1 / 3</span>
           </div>
-          <img src="../assets/screens/tools.webp" width="1440" height="900" alt="工具管理页中可见与技能资源读取相关的工具" loading="eager">
+          <div class="shot-viewport">
+            <div class="shot-slide is-active" data-shot-slide data-url="灵犀 · 管理后台 / 智能体" data-tag="真实界面" data-title="智能体列表" data-caption="技能以智能体形式沉淀：本地 Skill 与远程 Skill 统一展示在列表中，带「已发布 / 草稿」状态与工时、测试、成本等分类标签。"><img src="../assets/screens/skill-agents.webp" width="1440" height="900" alt="灵犀管理后台智能体列表：ShowDoc、tencent-docs 等本地 Skill 与远程 Skill 卡片，带发布状态与分类标签" loading="eager" decoding="async"></div>
+            <div class="shot-slide" data-shot-slide data-url="灵犀 · 管理后台 / 智能体" data-tag="真实界面" data-title="Skill 内容与发布状态" data-caption="每个技能有独立的属性页：描述写清做什么、什么时候用，发布后生效；右侧 AI 助手给出改配置、查历史、发布等示例问法。"><img src="../assets/screens/skill-detail.webp" width="1440" height="900" alt="generate_pptx 智能体属性页：状态已发布 v35，展示描述与 PPTX Skill 内容，右侧 AI 助手列出可以怎么问" loading="lazy" decoding="async"></div>
+            <div class="shot-slide" data-shot-slide data-url="灵犀 · 管理后台 / 智能体" data-tag="真实界面" data-title="Skill 文件与脚本资源" data-caption="Skill 可以带参考文档与脚本资源（如 SKILL.md、editing.md、scripts/），需要时再读取，不必一次塞进上下文。"><img src="../assets/screens/skill-files.webp" width="1440" height="900" alt="generate_pptx 智能体文件页：scripts 目录与 editing.md、pptxgenjs.md、SKILL.md 等参考文档，右侧 AI 助手给出能力简介" loading="lazy" decoding="async"></div>
+          </div>
+            <button class="shot-arrow prev" type="button" data-shot-prev aria-label="上一张"><span aria-hidden="true">‹</span></button>
+            <button class="shot-arrow next" type="button" data-shot-next aria-label="下一张"><span aria-hidden="true">›</span></button>
         </div>
-        <figcaption><strong>工具与技能协同</strong><span>Skill 与工具、API、脚本统一进入能力体系；在工具管理页可以看到技能工作区读写与产物交付相关工具。</span></figcaption>
+        <figcaption data-shot-caption><strong>智能体列表</strong><span>技能以智能体形式沉淀：本地 Skill 与远程 Skill 统一展示在列表中，带「已发布 / 草稿」状态与工时、测试、成本等分类标签。</span></figcaption>
+        <div class="shot-thumbs" role="group" aria-label="截图缩略图">
+            <button class="shot-thumb is-active" type="button" data-shot-index="0" aria-label="查看第 1 张：智能体列表" aria-current="true"><img src="../assets/screens/skill-agents.webp" alt="" loading="lazy" decoding="async"></button>
+            <button class="shot-thumb" type="button" data-shot-index="1" aria-label="查看第 2 张：Skill 内容与发布状态"><img src="../assets/screens/skill-detail.webp" alt="" loading="lazy" decoding="async"></button>
+            <button class="shot-thumb" type="button" data-shot-index="2" aria-label="查看第 3 张：Skill 文件与脚本资源"><img src="../assets/screens/skill-files.webp" alt="" loading="lazy" decoding="async"></button>
+        </div>
       </figure>
     
           <div class="doc" id="doc">
@@ -189,6 +201,70 @@
       <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
     </div>
   </footer>
+
+  
+  <script>
+  (function () {
+    var root = document.querySelector("[data-shot-carousel]");
+    if (!root || !root.classList.contains("shot-carousel")) return;
+    var slides = Array.prototype.slice.call(root.querySelectorAll("[data-shot-slide]"));
+    var thumbs = Array.prototype.slice.call(root.querySelectorAll(".shot-thumb"));
+    var urlEl = root.querySelector("[data-shot-url]");
+    var tagEl = root.querySelector("[data-shot-tag]");
+    var countEl = root.querySelector("[data-shot-count]");
+    var capEl = root.querySelector("[data-shot-caption]");
+    var prev = root.querySelector("[data-shot-prev]");
+    var next = root.querySelector("[data-shot-next]");
+    var viewport = root.querySelector(".shot-viewport");
+    var cur = 0;
+    function show(n) {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle("is-active", i === cur); });
+      thumbs.forEach(function (t, i) {
+        var on = i === cur;
+        t.classList.toggle("is-active", on);
+        if (on) { t.setAttribute("aria-current", "true"); } else { t.removeAttribute("aria-current"); }
+      });
+      var s = slides[cur];
+      if (urlEl) urlEl.textContent = s.getAttribute("data-url") || "";
+      if (tagEl) tagEl.textContent = s.getAttribute("data-tag") || "";
+      if (countEl) countEl.textContent = (cur + 1) + " / " + slides.length;
+      if (capEl) {
+        capEl.textContent = "";
+        var st = document.createElement("strong");
+        st.textContent = s.getAttribute("data-title") || "";
+        var sp = document.createElement("span");
+        sp.textContent = s.getAttribute("data-caption") || "";
+        capEl.appendChild(st);
+        capEl.appendChild(sp);
+      }
+    }
+    if (prev) prev.addEventListener("click", function () { show(cur - 1); });
+    if (next) next.addEventListener("click", function () { show(cur + 1); });
+    thumbs.forEach(function (t) {
+      t.addEventListener("click", function () { show(Number(t.getAttribute("data-shot-index"))); });
+    });
+    root.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+    });
+    var sx = null, sy = null;
+    if (viewport) {
+      viewport.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      }, { passive: true });
+      viewport.addEventListener("touchend", function (e) {
+        if (sx === null) return;
+        var dx = e.changedTouches[0].clientX - sx;
+        var dy = e.changedTouches[0].clientY - sy;
+        sx = null; sy = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    }
+  })();
+  </script>
 
   <script src="../app.js" defer></script>
 </body>
