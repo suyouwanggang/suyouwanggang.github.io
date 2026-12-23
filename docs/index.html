@@ -9,9 +9,9 @@
   <meta property="og:description" content="易趋灵犀与 et-ai 引擎文档中心：快速上手、模型接入、插件开发、集成与 API、部署实施。">
   <meta property="og:type" content="article">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=20261223k">
-  <link rel="stylesheet" href="pygments.css?v=20261223k">
-  <link rel="stylesheet" href="docs.css?v=20261223k">
+  <link rel="stylesheet" href="../styles.css?v=20261223l">
+  <link rel="stylesheet" href="pygments.css?v=20261223l">
+  <link rel="stylesheet" href="docs.css?v=20261223l">
 </head>
 <body class="docs-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -58,7 +58,7 @@
         <p class="docs-lead">快速上手、模型接入、插件开发、集成 API 与部署实施，按主题整理的易趋灵犀与 et-ai 引擎文档。</p>
         <div class="docs-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
-          <input type="search" id="docsFilter" placeholder="搜索文档，例如：模型接入、插件、MCP、OAuth、Docker" aria-label="搜索文档" autocomplete="off">
+          <input type="search" id="docsFilter" data-index="search-index.json?v=20261223l" placeholder="搜索文档，例如：模型接入、插件、MCP、OAuth、Docker" aria-label="搜索文档" autocomplete="off">
         </div>
         <p class="docs-stats">20 篇文档 · 4 个分类</p>
       </div>
@@ -67,6 +67,8 @@
     <section class="docs-body">
       <div class="container docs-container">
         <p class="docs-empty" id="docsEmpty" hidden>没有找到匹配的文档，换个关键词试试。</p>
+        <p class="docs-results-meta" id="docsResultsMeta" hidden></p>
+        <div class="docs-results" id="docsResults" hidden></div>
       <section class="docs-cat" id="cat-start" data-docs-cat>
         <div class="docs-cat-head">
           <h2>快速上手</h2>
@@ -274,7 +276,7 @@
     </div>
   </footer>
 
-  <script src="docs.js?v=20261223k" defer></script>
+  <script src="docs.js?v=20261223l" defer></script>
   <script src="../app.js" defer></script>
 </body>
 </html>
