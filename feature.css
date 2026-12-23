@@ -244,6 +244,133 @@
   flex: none;
 }
 
+/* Screenshot carousel */
+.shot-window {
+  position: relative;
+}
+
+.shot-carousel {
+  outline: none;
+}
+
+.shot-carousel:focus-visible .shot-window {
+  box-shadow: 0 0 0 2px var(--cyan), 0 30px 80px rgba(0, 0, 0, 0.42);
+}
+
+.shot-viewport {
+  position: relative;
+  background: #0c1424;
+}
+
+.shot-slide {
+  display: none;
+}
+
+.shot-slide.is-active {
+  display: block;
+}
+
+.shot-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shot-count {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.shot-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 50%;
+  background: rgba(10, 16, 32, 0.72);
+  color: var(--text);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+  opacity: 0.82;
+  transition: opacity 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.shot-arrow span {
+  display: block;
+  margin-top: -3px;
+}
+
+.shot-arrow.prev { left: 12px; }
+.shot-arrow.next { right: 12px; }
+
+.shot-arrow:hover,
+.shot-arrow:focus-visible {
+  opacity: 1;
+  background: rgba(10, 16, 32, 0.94);
+  border-color: var(--cyan);
+  outline: none;
+}
+
+.shot-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 2px 2px 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.shot-thumb {
+  flex: 1 0 84px;
+  max-width: 140px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #0c1424;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.18s ease, border-color 0.18s ease;
+}
+
+.shot-thumb img {
+  display: block;
+  width: 100%;
+  height: 52px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.shot-thumb:hover,
+.shot-thumb:focus-visible {
+  opacity: 0.9;
+  outline: none;
+}
+
+.shot-thumb.is-active {
+  opacity: 1;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 1px var(--cyan);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot-arrow,
+  .shot-thumb {
+    transition: none;
+  }
+}
+
 /* Doc */
 .doc {
   display: grid;
@@ -674,6 +801,23 @@
 
   .shot-url {
     display: none;
+  }
+
+  .shot-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 1.25rem;
+  }
+
+  .shot-arrow.prev { left: 8px; }
+  .shot-arrow.next { right: 8px; }
+
+  .shot-thumb {
+    flex-basis: 72px;
+  }
+
+  .shot-thumb img {
+    height: 44px;
   }
 }
 
