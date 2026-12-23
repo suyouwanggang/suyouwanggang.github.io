@@ -10,7 +10,7 @@
   <meta property="og:type" content="article">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../feature.css?v=20261223">
+  <link rel="stylesheet" href="../feature.css?v=20261223b">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -85,11 +85,12 @@
           
       <figure class="shot-card shot-carousel" data-shot-carousel tabindex="0" aria-label="特性截图轮播">
         <div class="shot-window">
-          <div class="shot-bar" aria-hidden="true">
+          <div class="shot-bar">
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
             <span class="shot-url" data-shot-url>灵犀 · 监控大盘</span>
             <span class="shot-tag" data-shot-tag>真实界面</span>
             <span class="shot-count" data-shot-count aria-hidden="true">1 / 3</span>
+            <button class="shot-zoom" type="button" data-shot-zoom aria-label="查看大图">查看大图</button>
           </div>
           <div class="shot-viewport">
             <div class="shot-slide is-active" data-shot-slide data-url="灵犀 · 监控大盘" data-tag="真实界面" data-title="ET-AI 监控大盘" data-caption="监控大盘集中呈现请求数、成功率、平均轮次、Token、缓存命中率、成本与能力总数，支持今天 / 近 7 天 / 近 30 天切换，并可导出图片、AI 解读与刷新。"><img src="../assets/screens/monitor-dashboard.webp" width="1440" height="900" alt="ET-AI 监控大盘：请求数、成功率、平均耗时、Token、缓存命中率、成本、评价、用户确认、产出物与能力总数，以及请求趋势图" loading="eager" decoding="async"></div>
@@ -106,6 +107,16 @@
             <button class="shot-thumb" type="button" data-shot-index="2" aria-label="查看第 3 张：实施工具"><img src="../assets/screens/monitor-tools.webp" alt="" loading="lazy" decoding="async"></button>
         </div>
       </figure>
+    
+    <div class="shot-lightbox" data-shot-lightbox hidden role="dialog" aria-modal="true" aria-label="查看大图">
+      <button class="shot-lb-btn shot-lb-close" type="button" data-lb-close aria-label="关闭大图"><span aria-hidden="true">×</span></button>
+      <button class="shot-lb-btn shot-lb-arrow prev" type="button" data-lb-prev aria-label="上一张"><span aria-hidden="true">‹</span></button>
+      <button class="shot-lb-btn shot-lb-arrow next" type="button" data-lb-next aria-label="下一张"><span aria-hidden="true">›</span></button>
+      <figure class="shot-lb-figure">
+        <img class="shot-lb-img" data-lb-img src="../assets/screens/monitor-dashboard.webp" alt="" decoding="async">
+        <figcaption class="shot-lb-cap"><strong data-lb-title></strong><span data-lb-caption></span><em data-lb-count></em></figcaption>
+      </figure>
+    </div>
     
           <div class="doc" id="doc">
             <section class="doc-section" id="use-case"><h2>适用场景</h2><ul class="doc-list"><li>想知道 AI 实际跑了多少请求、成功率和平均耗时。</li><li>想观察 Token 消耗、成本与缓存命中情况。</li><li>想确认当前有多少可用能力，以及工具、API、脚本各占多少。</li><li>需要把监控结果导出图片，用于汇报或复盘。</li></ul></section><section class="doc-section" id="metrics"><h2>大盘指标</h2><dl class="doc-kv"><div><dt>请求数 / 成功率</dt><dd>统计周期内的调用总量与成功比例。</dd></div><div><dt>成功请求 / 异常数</dt><dd>成功调用次数与异常调用次数。</dd></div><div><dt>平均耗时 / P95</dt><dd>响应速度的整体水平与长尾耗时。</dd></div><div><dt>平均轮次 / 工具</dt><dd>每次请求平均经过的轮次与工具调用次数。</dd></div><div><dt>总 Token</dt><dd>输入与输出 Token 合计。</dd></div><div><dt>缓存命中率</dt><dd>命中缓存的请求比例与缓存次数。</dd></div><div><dt>成本 / 重答</dt><dd>模型调用成本与重答次数。</dd></div><div><dt>评价次数 / 用户确认</dt><dd>评价参与次数、确认次数与确认耗时。</dd></div><div><dt>产出物</dt><dd>生成并交付的文件或结果数量。</dd></div><div><dt>能力总数</dt><dd>当前可用能力合计，并按工具、API、脚本分类展示。</dd></div></dl></section><section class="doc-section" id="how-to"><h2>查看与解读</h2><ol class="doc-steps"><li><strong>选择范围</strong>进入「管理后台 → 监控」，选择今天、近 7 天或近 30 天。</li><li><strong>筛选用户</strong>按用户使用范围筛选，默认查看全部用户使用情况。</li><li><strong>看趋势</strong>在请求趋势图中对比请求数、成功请求、平均耗时与缓存命中率。</li><li><strong>看审计</strong>切换到「审计」查看调用明细，定位异常或高消耗请求。</li><li><strong>留档与解读</strong>需要时使用「导出图片」保存大盘，或用「AI 解读」生成指标说明。</li></ol></section><section class="doc-section" id="notes"><h2>注意事项</h2><div class="doc-callout"><p><strong>全新实例指标为 0 属正常。</strong>尚未配置模型或开始对话时，大盘没有调用数据；发起对话后再刷新查看。</p><p><strong>成本依赖模型配置。</strong>Token 与成本由实际模型调用产生，不同模型价格口径可能不同。</p></div><ul class="doc-list"><li>定期查看异常数与平均耗时，比只看总量更容易发现问题。</li><li>审计页可帮助确认某个动作是否真的执行、由什么能力执行。</li><li>能力总数变化可以作为排查检索结果变化的一个线索。</li></ul></section>
@@ -206,7 +217,8 @@
   <script>
   (function () {
     var root = document.querySelector("[data-shot-carousel]");
-    if (!root || !root.classList.contains("shot-carousel")) return;
+    if (!root) return;
+    var multi = root.classList.contains("shot-carousel");
     var slides = Array.prototype.slice.call(root.querySelectorAll("[data-shot-slide]"));
     var thumbs = Array.prototype.slice.call(root.querySelectorAll(".shot-thumb"));
     var urlEl = root.querySelector("[data-shot-url]");
@@ -218,6 +230,7 @@
     var viewport = root.querySelector(".shot-viewport");
     var cur = 0;
     function show(n) {
+      if (!multi || !slides.length) return;
       cur = (n + slides.length) % slides.length;
       slides.forEach(function (s, i) { s.classList.toggle("is-active", i === cur); });
       thumbs.forEach(function (t, i) {
@@ -239,28 +252,105 @@
         capEl.appendChild(sp);
       }
     }
-    if (prev) prev.addEventListener("click", function () { show(cur - 1); });
-    if (next) next.addEventListener("click", function () { show(cur + 1); });
-    thumbs.forEach(function (t) {
-      t.addEventListener("click", function () { show(Number(t.getAttribute("data-shot-index"))); });
+    if (multi) {
+      if (prev) prev.addEventListener("click", function () { show(cur - 1); });
+      if (next) next.addEventListener("click", function () { show(cur + 1); });
+      thumbs.forEach(function (t) {
+        t.addEventListener("click", function () { show(Number(t.getAttribute("data-shot-index"))); });
+      });
+      root.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+      });
+      var sx = null, sy = null;
+      if (viewport) {
+        viewport.addEventListener("touchstart", function (e) {
+          if (e.touches.length !== 1) return;
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+        }, { passive: true });
+        viewport.addEventListener("touchend", function (e) {
+          if (sx === null) return;
+          var dx = e.changedTouches[0].clientX - sx;
+          var dy = e.changedTouches[0].clientY - sy;
+          sx = null; sy = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+      }
+    }
+    var lb = document.querySelector("[data-shot-lightbox]");
+    if (!lb) return;
+    var lbImg = lb.querySelector("[data-lb-img]");
+    var lbTitle = lb.querySelector("[data-lb-title]");
+    var lbCaption = lb.querySelector("[data-lb-caption]");
+    var lbCount = lb.querySelector("[data-lb-count]");
+    var lbIndex = 0, lastFocus = null;
+    function renderLb() {
+      var s = slides[lbIndex];
+      if (!s) return;
+      var im = s.querySelector("img");
+      if (im) {
+        lbImg.src = im.getAttribute("src");
+        lbImg.alt = im.getAttribute("alt") || "";
+      }
+      if (lbTitle) lbTitle.textContent = s.getAttribute("data-title") || "";
+      if (lbCaption) lbCaption.textContent = s.getAttribute("data-caption") || "";
+      if (lbCount) lbCount.textContent = slides.length > 1 ? (lbIndex + 1) + " / " + slides.length : "";
+    }
+    function openLb() {
+      lbIndex = cur;
+      renderLb();
+      lastFocus = document.activeElement;
+      lb.hidden = false;
+      document.body.classList.add("shot-lb-open");
+      var cb = lb.querySelector("[data-lb-close]");
+      if (cb) cb.focus();
+    }
+    function closeLb() {
+      if (lb.hidden) return;
+      lb.hidden = true;
+      document.body.classList.remove("shot-lb-open");
+      if (multi) show(lbIndex);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function stepLb(d) {
+      if (slides.length < 2) return;
+      lbIndex = (lbIndex + d + slides.length) % slides.length;
+      renderLb();
+    }
+    var zoomBtn = root.querySelector("[data-shot-zoom]");
+    if (zoomBtn) zoomBtn.addEventListener("click", openLb);
+    slides.forEach(function (s) {
+      var im = s.querySelector("img");
+      if (im) im.addEventListener("click", function () { if (s.classList.contains("is-active")) openLb(); });
     });
-    root.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
-      else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+    var lbPrev = lb.querySelector("[data-lb-prev]");
+    var lbNext = lb.querySelector("[data-lb-next]");
+    if (lbPrev) lbPrev.addEventListener("click", function () { stepLb(-1); });
+    if (lbNext) lbNext.addEventListener("click", function () { stepLb(1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+    var closeBtn = lb.querySelector("[data-lb-close]");
+    if (closeBtn) closeBtn.addEventListener("click", closeLb);
+    document.addEventListener("keydown", function (e) {
+      if (lb.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); closeLb(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); stepLb(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); stepLb(1); }
     });
-    var sx = null, sy = null;
-    if (viewport) {
-      viewport.addEventListener("touchstart", function (e) {
+    var lx = null, ly = null;
+    var fig = lb.querySelector(".shot-lb-figure");
+    if (fig) {
+      fig.addEventListener("touchstart", function (e) {
         if (e.touches.length !== 1) return;
-        sx = e.touches[0].clientX;
-        sy = e.touches[0].clientY;
+        lx = e.touches[0].clientX;
+        ly = e.touches[0].clientY;
       }, { passive: true });
-      viewport.addEventListener("touchend", function (e) {
-        if (sx === null) return;
-        var dx = e.changedTouches[0].clientX - sx;
-        var dy = e.changedTouches[0].clientY - sy;
-        sx = null; sy = null;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+      fig.addEventListener("touchend", function (e) {
+        if (lx === null) return;
+        var dx = e.changedTouches[0].clientX - lx;
+        var dy = e.changedTouches[0].clientY - ly;
+        lx = null; ly = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) stepLb(dx < 0 ? 1 : -1);
       }, { passive: true });
     }
   })();
