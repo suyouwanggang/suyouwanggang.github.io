@@ -4,7 +4,7 @@
 
 - 易趋 EasyTrack 官网：<https://www.etppm.com/>
 - 推广与下载页：<https://suyouwanggang.github.io/>
-- GitHub Releases：<https://github.com/suyouwanggang/pm-ai/releases>
+- GitHub Releases：<https://github.com/suyouwanggang/suyouwanggang.github.io/releases>
 
 ## 易趋 EasyTrack、et-ai 与易趋灵犀
 
@@ -18,8 +18,8 @@
 
 | 平台 | 文件 | 链接 |
 |---|---|---|
-| Windows x64 | `pm-ai-win-x64.zip` | <https://github.com/suyouwanggang/pm-ai/releases/latest/download/pm-ai-win-x64.zip> |
-| Linux x64（glibc ≥ 2.34） | `pm-ai-linux-x64.tar.gz` | <https://github.com/suyouwanggang/pm-ai/releases/latest/download/pm-ai-linux-x64.tar.gz> |
+| Windows x64 | `pm-ai-win-x64.zip` | <https://github.com/suyouwanggang/suyouwanggang.github.io/releases/latest/download/pm-ai-win-x64.zip> |
+| Linux x64（glibc ≥ 2.34） | `pm-ai-linux-x64.tar.gz` | <https://github.com/suyouwanggang/suyouwanggang.github.io/releases/latest/download/pm-ai-linux-x64.tar.gz> |
 
 ### 快速开始
 
