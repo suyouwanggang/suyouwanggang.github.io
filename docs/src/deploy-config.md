@@ -264,7 +264,10 @@ docker run -d \
 
 - `--restart always`：机器/Docker 重启后自动拉起；不要用 `unless-stopped`。
 - `--memory` / `--cpus` 在创建容器时设置，代码通过 `docker exec` 执行时不传限制，直接继承。建议每容器 ≥ 2g/2cpus，生产 4g/4c；宿主机按「并发会话数 × 容器上限 + 应用本身」规划。
-- 多宿主池：`ai.skill.security.docker-hosts` 列出各宿主（`host` 必填，`container-name` / `workspace-path` 缺省继承全局），**所有 ET 节点配置必须完全一致**；默认 `docker-host-route-key: user`（按 `(companyId,userId)` 哈希路由，不需要网关粘性）；远程宿主使用 `ssh://user@ip`，禁止明文 `tcp://ip:2375`。
+- 多宿主池（企业集群特性）：`ai.skill.security.docker-hosts` 列出各目标（多台宿主或同宿主多容器；每项 `host` 必填，空串=本地，`container-name` / `workspace-path` 缺省继承全局 `docker-container-name` / `docker-workspace-path`），**所有 ET 节点配置必须完全一致**；每个目标都要预先建好同镜像常驻容器（`--restart always`），应用只通过 `docker exec` 使用已有容器，不会创建容器。
+- 路由：`docker-host-route-key: user`（默认，按 `(companyId,userId)` 一致性哈希，不需要网关粘性；增删目标只影响原本落在该目标的约 1/n 用户）或 `company`（按公司，仅多公司模式生效，否则告警并按用户）；远程宿主必须 `ssh://用户@IP:端口`（host 段填 IP，配好 SSH 密钥与 `known_hosts`），禁止明文 `tcp://IP:2375`（启动日志出现「【安全告警】」）。
+- 健康探测与故障策略：每个 ET 副本独立探测各目标（`docker exec <容器> echo ok`，默认每 60s、首探延迟 5s、超时 3s）；启动首探失败一次即不可达，运行期连续失败达到 `docker-health-fail-threshold`（默认 2）判不可达，恢复一次成功即重新纳入。`docker-failover-mode: ai`（默认）执行前拦截并返回不可用原因与可用节点列表，AI 可直接向用户说明结束，或在 headers 加 `X-Sandbox-Node: <节点短标识>` 重试（切换后工作区文件一致，容器内临时环境与已装依赖不保留）；`auto` 按路由分数自动避让到下一个可达目标，原目标恢复后自动回归；全部不可达时提示直接向用户说明、不重试。
+- 监控：管理后台「监控」→「🐳 Docker 沙箱节点」卡片展示「ET 节点 × 沙箱目标」健康矩阵（正常/不可达/未探测/未配置、配置不一致告警）；接口 `GET /api/ai/metric/docker-hosts`。完整配置项、YAML 示例与排障见 [Docker 服务实施手册](./docker.html)。
 - 多实例共用同一容器时，`docker-workspace-path` 按实例配置不同子路径（如 `/instance-a`）；发版前先清理容器工作区（容器写层会被 commit 进镜像）。
 - 容器访问域名不通时配置 `ai.skill.security.host-map`（容器可达 IPv4 → 域名列表），注入 Chrome `--host-resolver-rules`。
 
@@ -353,6 +356,8 @@ ai:
 | `shared-disk-redis.yml` | 多机 + 共享盘 + Redis | 在上一档基础上配 `ai.cluster.redis.*`，版本轮询放宽到 5m |
 | `s3-redis.yml` | 多机 + S3 + Redis（无共享盘） | data-dir 各节点本地；storage=s3 + `ai.storage.s3.*`；需 et-ai-s3 扩展与 `-Dloader.path=lib`；embedding-store / client-config=db；Redis |
 
+> 四个模板均为**企业版**部署配置。独立版（个人版）为单机部署，配置在发布包根目录 `application-release.yml`（键名相同）；完整配置项清单及每项的适用版本（独立版 / 企业版 / 通用）见[部署配置模板](./config-templates.html)。
+
 ---
 
 ## 11. 上线验证清单
@@ -362,6 +367,85 @@ ai:
 3. **Redis（形态 ③④，④ 必须启用）**：`/api/ai/metric/cluster-nodes` 可见全部节点且 `redisAvailable=true`；断开 Redis 后 30s 内降级正常、业务不中断。
 4. **S3（若启用）**：日志出现「S3 对象存储已启用」；生成产出物后 `ai_file_cache.object_key=artifact/{fileId}` 且 bucket 存在对象；删除本地文件后下载可回源（含 Range/206 视频拖动）。
 5. **粘性（仅无 Redis 部署）**：同一登录用户连续请求落到同一节点；启用 Redis 时无需网关粘性。
-6. **Docker**：`/api/ai/metric/docker-hosts` 各副本 `configMatched=true`；镜像版本满足 Node ≥ 24.22.1、Bun ≥ 1.4.4；容器 `--restart always`。
+6. **Docker**：管理后台「Docker 沙箱节点」矩阵各单元格「正常」，`/api/ai/metric/docker-hosts` 各副本 `configMatched=true`；镜像版本满足 Node ≥ 24.22.1、Bun ≥ 1.4.4；容器 `--restart always`。
 7. **定时任务**：集群同一时刻仅一个节点执行（无 Redis 时确保仅一个节点开启定时，或接受多节点执行风险）。
 8. **磁盘水位**：`ai-data-root`、Docker 数据目录、共享盘 / bucket 使用率监控与告警。
+9. **集群监控**：管理后台「集群在线节点」卡片显示全部副本，`/api/ai/metric/cluster-nodes` 仅当前节点 `self=true`；无节点长期「落后」，启用 Redis 的节点 `redisAvailable=true`。
+10. **故障演练（多宿主池）**：停掉一个目标容器，`ai` 模式应返回不可用指引并可用 `X-Sandbox-Node` 切换，`auto` 模式自动避让；容器恢复后约一个探测周期（默认 60 秒）内矩阵回到「正常」。
+
+---
+
+## 12. 集群监控（部署后运维）
+
+监控入口：管理后台「监控」（监控大盘）。与集群、Docker 宿主池相关的两张卡片如下，数据同时通过接口提供给外部监控轮询。
+
+### 12.1 集群在线节点
+
+卡片列出当前在线的全部 ET-AI 进程（单节点部署也会显示本节点一行）。每个进程一行，行键 `node:{nodeTag}:{pid}`；`nodeTag` 取主机名（容器内为容器 ID），取不到时退回 `pid{pid}`。
+
+| 列 | 内容 |
+|---|---|
+| 节点 | `nodeTag`；悬停显示 `nodeKey · PID` |
+| 实例 | `ai.config.name` · 向量存储后端（`file` / `db`）；AI 总开关关闭时追加「AI关闭」 |
+| 内存 | 已用堆 / 最大堆；悬停显示系统负载与核数（Windows 无 load 时只显示核数） |
+| 能力 / 向量 | 已注册能力数 / 向量数；悬停显示 `registry v… · capability v…` |
+| Redis | 未启用（未配置集群总线）/ 可用 / 降级（已启用但当前不可用） |
+| 启动 | 进程启动时间 |
+| 最近心跳 | 最近一次心跳时间；超过 55 秒标橙、超过 80 秒标红（卡片每 20 秒独立刷新，健康节点心跳年龄最大约 50 秒） |
+| 状态 | 「本节点」或「在线」；能力版本低于集群内最大值的节点追加「落后」标 |
+
+**在线判定与清理**
+
+- 启动完成后立即注册，此后每 30 秒续期心跳，过期时间 90 秒；心跳包含 nodeTag、pid、instance、startedAt、heapUsedMb、heapMaxMb、processors、loadAvg、registryVersion、capabilityVersion、capabilityCount、embeddingCount、redisEnabled、redisAvailable、embeddingStore、aiDisabled。
+- 心跳过期（90 秒未续期）即从列表过滤：进程被强杀或节点断网的异常下线最迟约 90 秒后从卡片消失；正常停机主动删除行，立即消失。
+- 过期行每小时清理一次（日志「[集群] 清理过期运行时状态 N 行」），避免运行时状态表膨胀。
+- 节点信息写运行时状态表 `ai_runtime_state`（`state_type=CLUSTER_NODE`，`company_id=0`），多节点共用同一数据库，任意节点的监控页看到同一份列表。
+
+**接口**：`GET /api/ai/metric/cluster-nodes`（需管理员权限，返回列表）：`nodeKey`、`nodeTag`、`pid`、`instance`、`startedAt`、`lastHeartbeat`、`expireTime`、`self`、`heapUsedMb`、`heapMaxMb`、`loadAvg`、`processors`、`registryVersion`、`capabilityVersion`、`capabilityCount`、`embeddingCount`、`redisEnabled`、`redisAvailable`、`embeddingStore`、`aiDisabled`（时间为毫秒时间戳，`loadAvg=-1` 表示当前平台不提供负载）。
+
+**异常判定与处理**
+
+| 现象 | 可能原因 | 处理 |
+|---|---|---|
+| 在线节点数少于部署副本数，或某节点约 90 秒后消失 | 进程退出 / 被强杀 / 节点断网 / 数据库不可达导致心跳写失败 | 登录该节点查进程与日志（「AI[集群] 节点心跳失败」「AI[集群] 读取节点列表失败」）；确认数据库连接与网络 |
+| 同一主机/容器出现多行 | 旧进程未退出，新进程已启动（行键含 PID） | 确认实例是否重复启动；正常停机后旧行自动删除 |
+| 心跳标橙/标红但节点未消失 | JVM 卡顿、GC 停顿或写库变慢 | 看内存列与 GC 日志；排查数据库负载 |
+| Redis 显示「降级」 | 已启用集群总线但 Redis 当前不可用 | 按第 8 节检查 Redis 连通性与认证；降级期间跨节点事件延迟增大（能力刷新/取消退化为轮询），业务不中断 |
+| 某节点「落后」 | 该节点能力版本低于集群最大值：无 Redis 时等待轮询（默认 30 秒），有 Redis 时通知未到达 | 等待一个轮询周期；持续落后查该节点与 Redis/数据库的连通性 |
+| 内存接近最大值 | 会话并发高或堆上限偏小 | 排查长会话与大工具返回；按需调整 JVM 堆参数 |
+
+**外部告警建议**（轮询 `/api/ai/metric/cluster-nodes`）
+
+- 在线节点数持续 2 分钟少于预期副本数；
+- 任意节点 `lastHeartbeat` 超过 80 秒（或 `expireTime` 已过）；
+- `redisEnabled=true` 且 `redisAvailable=false` 持续超过 1 分钟；
+- 任意节点 `capabilityVersion` 低于集群最大值持续超过 2 分钟；
+- `heapUsedMb / heapMaxMb > 85%`；Linux 上 `loadAvg > processors`；
+- 生产节点 `aiDisabled=true`（AI 总开关被关闭）。
+
+### 12.2 Docker 沙箱节点
+
+卡片展示「ET 节点 × 沙箱目标」健康矩阵，仅 `sandbox-mode: docker` 时显示：
+
+- 行 = 心跳未过期的 ET 节点（节点标签 + 实例名，本节点带「本节点」标记）；列 = 所有节点出现过的沙箱目标并集，标题 `host/containerName`（同宿主多容器各占一列）；
+- 单元格 = 该节点对目标容器的探测结果：正常 / 不可达 / 未探测 / 未配置；悬停显示容器名、工作区、最近检查时间与错误；
+- 节点列显示「配置不一致」标记并在卡片顶部警告：该节点的 `docker-hosts` / `docker-host-route-key` / `docker-failover-mode` 与当前节点不同，同一用户可能因请求落点不同而执行在不同宿主容器，需统一所有节点配置并重启；
+- 卡片标题旁显示不可达单元格数量；提示行显示当前故障模式与路由键。
+
+**接口**：`GET /api/ai/metric/docker-hosts`（需管理员权限）：`routeKey`、`failoverMode`、`selfConfigHash`、`hosts[]`、`replicas[]`（`nodeKey`、`nodeTag`、`pid`、`instance`、`lastHeartbeat`、`expireTime`、`self`、`routeKey`、`configHash`、`configMatched`、`targets[]`）；`targets[]` 含 `nodeId`、`host`、`containerName`、`workspacePath`、`healthy`、`checked`、`lastCheckAt`、`lastError`。
+
+**告警建议**：`targets[]` 中存在 `checked=true 且 healthy=false`；存在 `configMatched=false`；全部节点没有可用目标视为最高优先级。探测规则、故障切换与排查见 [Docker 服务实施手册](./docker.html)。
+
+### 12.3 日志关键字
+
+| 关键字 | 含义 |
+|---|---|
+| `AI[集群] 节点已注册: node:{nodeTag}:{pid}` | 进程启动后首次心跳注册成功 |
+| `AI[集群] 节点心跳失败` | 心跳写库失败（数据库不可达等） |
+| `AI[集群] 读取节点列表失败` | 查询在线节点失败 |
+| `[集群] 清理过期运行时状态 N 行` | 每小时清理过期节点行 |
+| `Docker 沙箱目标不可达（执行前探测）` | 执行前/执行失败后即时探测发现目标不可达 |
+| `Docker 沙箱目标不可达，路由暂避开该目标（恢复后自动回归）` | 定时探测连续失败达到阈值 |
+| `Docker 沙箱目标恢复，重新纳入路由` | 目标恢复 |
+| `沙箱节点配置重复` | `docker-hosts` 中存在相同 `host + container-name` |
+| `【安全告警】` + `明文、无鉴权的 Docker API` | 配置了 `tcp://` 等明文 Docker 地址 |
