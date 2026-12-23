@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLI 接入指南 — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="使用 ppm-cli 登录、查询并执行能力，适合脚本与 CI 集成。">
+  <meta property="og:title" content="CLI 接入指南 — 文档中心 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="使用 ppm-cli 登录、查询并执行能力，适合脚本与 CI 集成。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+  <link rel="stylesheet" href="pygments.css?v=20261223c">
+  <link rel="stylesheet" href="docs.css?v=20261223c">
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="index.html" class="active" aria-current="page">文档</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container docs-container">
+      <nav class="breadcrumb docs-crumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+        <a href="index.html">文档中心</a><span aria-hidden="true">/</span>
+        <a href="index.html#cat-integration">集成与 API</a><span aria-hidden="true">/</span>
+        <span>CLI 接入指南</span>
+      </nav>
+
+      <div class="docs-layout">
+        <aside class="docs-sidebar" id="docsSidebar" aria-label="文档导航">
+          <div class="docs-sidebar-head">
+            <span>文档目录</span>
+            <button class="docs-sidebar-close" type="button" id="docsSidebarClose" aria-label="关闭文档目录">×</button>
+          </div>
+      <nav class="docs-nav" aria-label="文档目录">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">快速上手</div>
+          <ul>
+            <li><a href="quick-start.html">快速开始</a></li>
+            <li><a href="model-config.html">模型接入</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">扩展开发</div>
+          <ul>
+            <li><a href="plugin-guide.html">插件开发指南</a></li>
+            <li><a href="plugin-python.html">Python 插件示例</a></li>
+            <li><a href="plugin-node.html">Node 插件示例</a></li>
+            <li><a href="plugin-java.html">Java 插件示例</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">集成与 API</div>
+          <ul>
+            <li><a href="mcp.html">MCP 接入指南（独立版）</a></li>
+            <li><a href="mcp-full.html">MCP 接入指南（完整版）</a></li>
+            <li><a href="oauth.html">MCP OAuth 2.1 接入说明</a></li>
+            <li><a class="is-active" aria-current="page" href="cli.html">CLI 接入指南</a></li>
+            <li><a href="chat-event.html">ChatEvent 事件契约</a></li>
+            <li><a href="custom-api.html">自定义 API 工作流程</a></li>
+            <li><a href="ai-engine.html">AI 引擎接入文档</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">部署实施</div>
+          <ul>
+            <li><a href="ollama.html">Ollama 本地模型实施手册</a></li>
+            <li><a href="docker.html">Docker 服务实施手册</a></li>
+            <li><a href="deploy-config.html">部署推荐配置</a></li>
+            <li><a href="s3.html">对象存储（S3 兼容）实施手册</a></li>
+            <li><a href="im.html">IM 接入手册（钉钉 / 飞书）</a></li>
+            <li><a href="capability-import.html">AI 能力包导入实施手册</a></li>
+            <li><a href="config-templates.html">部署配置模板</a></li>
+          </ul>
+        </div>
+      </nav>
+        </aside>
+        <div class="docs-backdrop" id="docsBackdrop"></div>
+
+        <article class="docs-article">
+          <header class="docs-article-head">
+            <div class="docs-article-meta">
+              <span class="doc-badge ed-enterprise">企业版</span>
+              <span class="docs-cat-pill">集成与 API</span>
+            </div>
+            <h1>CLI 接入指南</h1>
+            <p class="docs-article-desc">使用 ppm-cli 登录、查询并执行能力，适合脚本与 CI 集成。</p>
+            <div class="docs-article-actions">
+              <button class="docs-menu-btn" type="button" id="docsMenuToggle" aria-controls="docsSidebar" aria-expanded="false">☰ 文档目录</button>
+              <a class="docs-dl" href="src/cli.md" download>下载 Markdown</a>
+            </div>
+          </header>
+
+          <div class="docs-content">
+<blockquote>
+<p>版本：2026-12-07
+读者：实施、客户 IT、需要在脚本/CI 中调用能力的团队</p>
+</blockquote>
+<p>ET-AI CLI 是命令行客户端：登录、查询能力、执行能力。发行包内的可执行文件名为 <code>ppm-cli</code>，下文命令统一写作 <code>ppm-cli</code>。</p>
+<p>CLI 与服务端通过三个接口交互，本身不包含业务逻辑，调用权限与在系统内一致。</p>
+<hr />
+<h2 id="_1">一、获取与安装</h2>
+<h3 id="jvm">获取发行包（免 JVM，推荐）</h3>
+<p>发行包是一整份目录，目标机器不需要安装 Java：</p>
+<p>Windows：</p>
+<div class="codehilite"><pre><span></span><code>ppm-cli/
+  ppm-cli.exe        # 直接运行
+  ppm-cli.bat        # 控制台包装（自动切 UTF-8，避免中文乱码）
+  app/  runtime/     # 内置运行时
+</code></pre></div>
+
+<p>Linux：</p>
+<div class="codehilite"><pre><span></span><code>ppm-cli/
+  bin/ppm-cli        # 直接运行
+  lib/               # 内置运行时
+</code></pre></div>
+
+<p>Windows 用 <code>ppm-cli.bat</code> 启动，中文输出才不会乱码；Linux 直接运行 <code>bin/ppm-cli</code>。</p>
+<p>获取方式：随 ET 版本发布包提供，或联系实施人员获取与当前服务端匹配的版本。</p>
+<hr />
+<h2 id="_2">二、登录</h2>
+<div class="codehilite"><pre><span></span><code>ppm-cli<span class="w"> </span>login<span class="w"> </span>--server<span class="w"> </span>https://&lt;ET域名&gt;/pm<span class="w"> </span>--token<span class="w"> </span>&lt;用户令牌&gt;
+</code></pre></div>
+
+<ul>
+<li><code>--server</code>：服务基地址，含上下文路径（通常是 <code>/pm</code>）；</li>
+<li><code>--token</code>：ET 用户令牌，向管理员获取；</li>
+<li>登录信息加密保存在 <code>~/.ppm/config</code>，后续命令无需重复输入；</li>
+<li>退出：<code>ppm-cli logout</code>。</li>
+</ul>
+<hr />
+<h2 id="_3">三、常用命令</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 列出可调用能力</span>
+ppm-cli<span class="w"> </span>list
+
+<span class="c1"># 按意图搜索能力（AI 友好，适合不确定 apiCode 时）</span>
+ppm-cli<span class="w"> </span>tool.et_search_capabilities_by_intent<span class="w"> </span>--intent<span class="w"> </span><span class="s2">"查询我的项目列表"</span>
+
+<span class="c1"># 查看某个能力的参数</span>
+ppm-cli<span class="w"> </span>tool.et_get_capabilities_detail<span class="w"> </span>--apiCode<span class="w"> </span><span class="s2">"et.project.search"</span>
+
+<span class="c1"># 执行能力</span>
+ppm-cli<span class="w"> </span>et.project.search<span class="w"> </span>--name<span class="w"> </span><span class="s2">"数字孪生"</span>
+ppm-cli<span class="w"> </span>tool.et_execute_capability_request<span class="w"> </span>--apiCode<span class="w"> </span><span class="s2">"et.project.search"</span><span class="w"> </span>--params<span class="w"> </span><span class="s1">'{"name":"数字孪生"}'</span>
+</code></pre></div>
+
+<p>输出规则：</p>
+<ul>
+<li>终端直连时按可读格式展示；</li>
+<li>管道或重定向时自动输出 JSON；</li>
+<li>也可以显式加 <code>--format json</code>。</li>
+</ul>
+<hr />
+<h2 id="_4">四、复杂参数</h2>
+<p>含空格、换行、JSON、代码等字符的参数，用 Base64 传入，前缀 <code>b64:</code>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 原始值：console.log("hello");</span>
+ppm-cli<span class="w"> </span>tool.et_skill_execute<span class="w"> </span>--code<span class="w"> </span><span class="s2">"b64:Y29uc29sZS5sb2coImhlbGxvIik7"</span>
+</code></pre></div>
+
+<p>参数值会被自动解码，不需要手动做 JSON 转义。</p>
+<hr />
+<h2 id="_5">五、脚本示例</h2>
+<div class="codehilite"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
+
+ppm-cli<span class="w"> </span>login<span class="w"> </span>--server<span class="w"> </span><span class="s2">"</span><span class="nv">$ET_SERVER</span><span class="s2">"</span><span class="w"> </span>--token<span class="w"> </span><span class="s2">"</span><span class="nv">$ET_TOKEN</span><span class="s2">"</span>
+
+<span class="c1"># 取项目列表并交给 jq 处理</span>
+ppm-cli<span class="w"> </span>et.project.search<span class="w"> </span>--format<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">'.data'</span>
+
+<span class="c1"># 按名称批量查询</span>
+<span class="k">for</span><span class="w"> </span>name<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"数字孪生"</span><span class="w"> </span><span class="s2">"智慧园区"</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>ppm-cli<span class="w"> </span>et.project.search<span class="w"> </span>--name<span class="w"> </span><span class="s2">"</span><span class="nv">$name</span><span class="s2">"</span><span class="w"> </span>--format<span class="w"> </span>json
+<span class="k">done</span>
+</code></pre></div>
+
+<p>在 CI 中建议把令牌放环境变量或密钥管理，不要写进脚本。</p>
+<hr />
+<h2 id="mcp-a2a">六、与 MCP / A2A 的区别</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>CLI</th>
+<th>MCP</th>
+<th>A2A</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>调用方式</td>
+<td>命令行/脚本</td>
+<td>标准 MCP 客户端</td>
+<td>标准 A2A 客户端</td>
+</tr>
+<tr>
+<td>适合</td>
+<td>批处理、CI、运维</td>
+<td>AI 对话、Agent 工具调用</td>
+<td>多轮智能体任务</td>
+</tr>
+<tr>
+<td>身份</td>
+<td>ET 用户令牌</td>
+<td>OAuth / 令牌 / IM / 登录态</td>
+<td>令牌 / 登录态</td>
+</tr>
+<tr>
+<td>是否需要浏览器</td>
+<td>否</td>
+<td>OAuth 方式需要</td>
+<td>否</td>
+</tr>
+</tbody>
+</table></div>
+<p>三者可以同时使用，权限都按调用者身份校验。</p>
+<hr />
+<h2 id="_6">七、排障</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>未登录</code> / 401</td>
+<td>重新 <code>ppm-cli login</code>，确认令牌未过期</td>
+</tr>
+<tr>
+<td>连接失败</td>
+<td>确认 <code>--server</code> 含上下文路径且从本机可达</td>
+</tr>
+<tr>
+<td>中文乱码</td>
+<td>Windows 下用 <code>ppm-cli.bat</code>，或先执行 <code>chcp 65001</code></td>
+</tr>
+<tr>
+<td>找不到 apiCode</td>
+<td>先 <code>ppm-cli list</code> 或按意图搜索，前缀匹配到多个时会提示补全</td>
+</tr>
+<tr>
+<td>大参数被截断/转义出错</td>
+<td>改用 <code>b64:</code> 传值</td>
+</tr>
+</tbody>
+</table></div>
+          </div>
+
+          <nav class="docs-pager-nav" aria-label="上下篇">
+            <a class="docs-pager prev" href="oauth.html"><span>上一篇</span><strong>MCP OAuth 2.1 接入说明</strong></a>
+            <a class="docs-pager next" href="chat-event.html"><span>下一篇</span><strong>ChatEvent 事件契约</strong></a>
+          </nav>
+        </article>
+
+      <aside class="docs-toc" aria-label="本页目录">
+        <div class="docs-toc-title">本页目录</div>
+        <ul class="docs-toc-list"><li><a href="#_1">一、获取与安装</a><ul class="docs-toc-list"><li><a href="#jvm">获取发行包（免 JVM，推荐）</a></li></ul></li><li><a href="#_2">二、登录</a></li><li><a href="#_3">三、常用命令</a></li><li><a href="#_4">四、复杂参数</a></li><li><a href="#_5">五、脚本示例</a></li><li><a href="#mcp-a2a">六、与 MCP / A2A 的区别</a></li><li><a href="#_6">七、排障</a></li></ul>
+      </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="index.html">文档中心</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="docs.js?v=20261223c" defer></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>
