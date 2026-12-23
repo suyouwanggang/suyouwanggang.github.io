@@ -10,7 +10,7 @@
   <meta property="og:type" content="article">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../feature.css?v=20261223">
+  <link rel="stylesheet" href="../feature.css?v=20261223b">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -85,11 +85,12 @@
           
       <figure class="shot-card shot-carousel" data-shot-carousel tabindex="0" aria-label="特性截图轮播">
         <div class="shot-window">
-          <div class="shot-bar" aria-hidden="true">
+          <div class="shot-bar">
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
             <span class="shot-url" data-shot-url>127.0.0.1:8000/pm/</span>
             <span class="shot-tag" data-shot-tag>本地运行</span>
             <span class="shot-count" data-shot-count aria-hidden="true">1 / 2</span>
+            <button class="shot-zoom" type="button" data-shot-zoom aria-label="查看大图">查看大图</button>
           </div>
           <div class="shot-viewport">
             <div class="shot-slide is-active" data-shot-slide data-url="127.0.0.1:8000/pm/" data-tag="本地运行" data-title="本地运行入口" data-caption="实例启动后通过浏览器访问本机地址即可进入登录页；界面、数据与运行目录都在本机。"><img src="../assets/screens/login.webp" width="1440" height="900" alt="易趋灵犀本地登录页：灵犀 AI 登录入口，只有用户名与密码两个字段" loading="eager" decoding="async"></div>
@@ -104,6 +105,16 @@
             <button class="shot-thumb" type="button" data-shot-index="1" aria-label="查看第 2 张：本机工作台"><img src="../assets/screens/tools.webp" alt="" loading="lazy" decoding="async"></button>
         </div>
       </figure>
+    
+    <div class="shot-lightbox" data-shot-lightbox hidden role="dialog" aria-modal="true" aria-label="查看大图">
+      <button class="shot-lb-btn shot-lb-close" type="button" data-lb-close aria-label="关闭大图"><span aria-hidden="true">×</span></button>
+      <button class="shot-lb-btn shot-lb-arrow prev" type="button" data-lb-prev aria-label="上一张"><span aria-hidden="true">‹</span></button>
+      <button class="shot-lb-btn shot-lb-arrow next" type="button" data-lb-next aria-label="下一张"><span aria-hidden="true">›</span></button>
+      <figure class="shot-lb-figure">
+        <img class="shot-lb-img" data-lb-img src="../assets/screens/login.webp" alt="" decoding="async">
+        <figcaption class="shot-lb-cap"><strong data-lb-title></strong><span data-lb-caption></span><em data-lb-count></em></figcaption>
+      </figure>
+    </div>
     
           <div class="doc" id="doc">
             <section class="doc-section" id="where"><h2>数据放在哪里</h2><dl class="doc-kv"><div><dt><code>data/ppm_ai.db</code></dt><dd>本地 SQLite 数据库，保存会话、记忆、配置等结构化数据。</dd></div><div><dt><code>ai-data-root/</code></dt><dd>运行时数据目录，保存文件、技能资源、缓存与其他本地产物。</dd></div><div><dt><code>license/</code></dt><dd>授权文件目录，试用与正式授权都放在这里。</dd></div></dl><p>不依赖外部数据库，也不需要单独的数据库服务。数据目录跟着安装目录走，复制整个目录即可完成迁移。</p></section><section class="doc-section" id="backup"><h2>备份与迁移</h2><ol class="doc-steps"><li><strong>停止服务</strong>先关闭易趋灵犀进程，避免数据库在写入中被复制。</li><li><strong>复制目录</strong>把 <code>data/</code>、<code>ai-data-root/</code> 与 <code>license/</code> 一起复制到备份位置。</li><li><strong>恢复或迁移</strong>在新位置解压同版本程序，把备份目录放回安装目录下。</li><li><strong>启动核对</strong>启动服务并登录，核对会话、记忆、文件与授权是否正常。</li></ol></section><section class="doc-section" id="upgrade"><h2>升级时保留数据</h2><ul class="doc-list"><li>升级程序时只替换可执行文件与启动脚本，保留 <code>data/</code>、<code>ai-data-root/</code> 与 <code>license/</code>。</li><li>升级前建议先做一次完整备份，尤其是跨越较多版本时。</li><li>不要把数据目录提交到 Git、网盘公开目录或发给不可信的人。</li></ul></section><section class="doc-section" id="notes"><h2>注意事项</h2><div class="doc-callout"><p><strong>只监听本机。</strong>个人版默认面向本机使用，不要把 8000 端口直接暴露到公网或不可信局域网。</p><p><strong>删除目录等于删除数据。</strong>清理缓存、浏览器数据或程序目录前，先确认是否一并删掉了 <code>data/</code> 与 <code>ai-data-root/</code>。</p></div><ul class="doc-list"><li>需要多人协作或公网访问时，应使用正式的企业部署方式，而不是直接暴露个人版本机端口。</li><li>授权文件与数据目录分开备份，便于授权到期后只替换授权。</li><li>迁移到另一台电脑后，首次启动仍会按本机环境初始化运行目录。</li></ul></section>
@@ -204,7 +215,8 @@
   <script>
   (function () {
     var root = document.querySelector("[data-shot-carousel]");
-    if (!root || !root.classList.contains("shot-carousel")) return;
+    if (!root) return;
+    var multi = root.classList.contains("shot-carousel");
     var slides = Array.prototype.slice.call(root.querySelectorAll("[data-shot-slide]"));
     var thumbs = Array.prototype.slice.call(root.querySelectorAll(".shot-thumb"));
     var urlEl = root.querySelector("[data-shot-url]");
@@ -216,6 +228,7 @@
     var viewport = root.querySelector(".shot-viewport");
     var cur = 0;
     function show(n) {
+      if (!multi || !slides.length) return;
       cur = (n + slides.length) % slides.length;
       slides.forEach(function (s, i) { s.classList.toggle("is-active", i === cur); });
       thumbs.forEach(function (t, i) {
@@ -237,28 +250,105 @@
         capEl.appendChild(sp);
       }
     }
-    if (prev) prev.addEventListener("click", function () { show(cur - 1); });
-    if (next) next.addEventListener("click", function () { show(cur + 1); });
-    thumbs.forEach(function (t) {
-      t.addEventListener("click", function () { show(Number(t.getAttribute("data-shot-index"))); });
+    if (multi) {
+      if (prev) prev.addEventListener("click", function () { show(cur - 1); });
+      if (next) next.addEventListener("click", function () { show(cur + 1); });
+      thumbs.forEach(function (t) {
+        t.addEventListener("click", function () { show(Number(t.getAttribute("data-shot-index"))); });
+      });
+      root.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+      });
+      var sx = null, sy = null;
+      if (viewport) {
+        viewport.addEventListener("touchstart", function (e) {
+          if (e.touches.length !== 1) return;
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+        }, { passive: true });
+        viewport.addEventListener("touchend", function (e) {
+          if (sx === null) return;
+          var dx = e.changedTouches[0].clientX - sx;
+          var dy = e.changedTouches[0].clientY - sy;
+          sx = null; sy = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+      }
+    }
+    var lb = document.querySelector("[data-shot-lightbox]");
+    if (!lb) return;
+    var lbImg = lb.querySelector("[data-lb-img]");
+    var lbTitle = lb.querySelector("[data-lb-title]");
+    var lbCaption = lb.querySelector("[data-lb-caption]");
+    var lbCount = lb.querySelector("[data-lb-count]");
+    var lbIndex = 0, lastFocus = null;
+    function renderLb() {
+      var s = slides[lbIndex];
+      if (!s) return;
+      var im = s.querySelector("img");
+      if (im) {
+        lbImg.src = im.getAttribute("src");
+        lbImg.alt = im.getAttribute("alt") || "";
+      }
+      if (lbTitle) lbTitle.textContent = s.getAttribute("data-title") || "";
+      if (lbCaption) lbCaption.textContent = s.getAttribute("data-caption") || "";
+      if (lbCount) lbCount.textContent = slides.length > 1 ? (lbIndex + 1) + " / " + slides.length : "";
+    }
+    function openLb() {
+      lbIndex = cur;
+      renderLb();
+      lastFocus = document.activeElement;
+      lb.hidden = false;
+      document.body.classList.add("shot-lb-open");
+      var cb = lb.querySelector("[data-lb-close]");
+      if (cb) cb.focus();
+    }
+    function closeLb() {
+      if (lb.hidden) return;
+      lb.hidden = true;
+      document.body.classList.remove("shot-lb-open");
+      if (multi) show(lbIndex);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function stepLb(d) {
+      if (slides.length < 2) return;
+      lbIndex = (lbIndex + d + slides.length) % slides.length;
+      renderLb();
+    }
+    var zoomBtn = root.querySelector("[data-shot-zoom]");
+    if (zoomBtn) zoomBtn.addEventListener("click", openLb);
+    slides.forEach(function (s) {
+      var im = s.querySelector("img");
+      if (im) im.addEventListener("click", function () { if (s.classList.contains("is-active")) openLb(); });
     });
-    root.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
-      else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+    var lbPrev = lb.querySelector("[data-lb-prev]");
+    var lbNext = lb.querySelector("[data-lb-next]");
+    if (lbPrev) lbPrev.addEventListener("click", function () { stepLb(-1); });
+    if (lbNext) lbNext.addEventListener("click", function () { stepLb(1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+    var closeBtn = lb.querySelector("[data-lb-close]");
+    if (closeBtn) closeBtn.addEventListener("click", closeLb);
+    document.addEventListener("keydown", function (e) {
+      if (lb.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); closeLb(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); stepLb(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); stepLb(1); }
     });
-    var sx = null, sy = null;
-    if (viewport) {
-      viewport.addEventListener("touchstart", function (e) {
+    var lx = null, ly = null;
+    var fig = lb.querySelector(".shot-lb-figure");
+    if (fig) {
+      fig.addEventListener("touchstart", function (e) {
         if (e.touches.length !== 1) return;
-        sx = e.touches[0].clientX;
-        sy = e.touches[0].clientY;
+        lx = e.touches[0].clientX;
+        ly = e.touches[0].clientY;
       }, { passive: true });
-      viewport.addEventListener("touchend", function (e) {
-        if (sx === null) return;
-        var dx = e.changedTouches[0].clientX - sx;
-        var dy = e.changedTouches[0].clientY - sy;
-        sx = null; sy = null;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+      fig.addEventListener("touchend", function (e) {
+        if (lx === null) return;
+        var dx = e.changedTouches[0].clientX - lx;
+        var dy = e.changedTouches[0].clientY - ly;
+        lx = null; ly = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) stepLb(dx < 0 ? 1 : -1);
       }, { passive: true });
     }
   })();
