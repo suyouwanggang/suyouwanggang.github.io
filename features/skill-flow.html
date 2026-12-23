@@ -10,7 +10,7 @@
   <meta property="og:type" content="article">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../feature.css?v=20261223">
+  <link rel="stylesheet" href="../feature.css?v=20261223b">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -85,11 +85,12 @@
           
       <figure class="shot-card shot-carousel" data-shot-carousel tabindex="0" aria-label="特性截图轮播">
         <div class="shot-window">
-          <div class="shot-bar" aria-hidden="true">
+          <div class="shot-bar">
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
             <span class="shot-url" data-shot-url>灵犀 · 管理后台 / 智能体</span>
             <span class="shot-tag" data-shot-tag>真实界面</span>
             <span class="shot-count" data-shot-count aria-hidden="true">1 / 3</span>
+            <button class="shot-zoom" type="button" data-shot-zoom aria-label="查看大图">查看大图</button>
           </div>
           <div class="shot-viewport">
             <div class="shot-slide is-active" data-shot-slide data-url="灵犀 · 管理后台 / 智能体" data-tag="真实界面" data-title="智能体列表" data-caption="技能以智能体形式沉淀：本地 Skill 与远程 Skill 统一展示在列表中，带「已发布 / 草稿」状态与工时、测试、成本等分类标签。"><img src="../assets/screens/skill-agents.webp" width="1440" height="900" alt="灵犀管理后台智能体列表：ShowDoc、tencent-docs 等本地 Skill 与远程 Skill 卡片，带发布状态与分类标签" loading="eager" decoding="async"></div>
@@ -106,6 +107,16 @@
             <button class="shot-thumb" type="button" data-shot-index="2" aria-label="查看第 3 张：Skill 文件与脚本资源"><img src="../assets/screens/skill-files.webp" alt="" loading="lazy" decoding="async"></button>
         </div>
       </figure>
+    
+    <div class="shot-lightbox" data-shot-lightbox hidden role="dialog" aria-modal="true" aria-label="查看大图">
+      <button class="shot-lb-btn shot-lb-close" type="button" data-lb-close aria-label="关闭大图"><span aria-hidden="true">×</span></button>
+      <button class="shot-lb-btn shot-lb-arrow prev" type="button" data-lb-prev aria-label="上一张"><span aria-hidden="true">‹</span></button>
+      <button class="shot-lb-btn shot-lb-arrow next" type="button" data-lb-next aria-label="下一张"><span aria-hidden="true">›</span></button>
+      <figure class="shot-lb-figure">
+        <img class="shot-lb-img" data-lb-img src="../assets/screens/skill-agents.webp" alt="" decoding="async">
+        <figcaption class="shot-lb-cap"><strong data-lb-title></strong><span data-lb-caption></span><em data-lb-count></em></figcaption>
+      </figure>
+    </div>
     
           <div class="doc" id="doc">
             <section class="doc-section" id="use-case"><h2>适用场景</h2><ul class="doc-list"><li>固定套路的多步骤任务：PPT 生成、PDF 处理、Mermaid 图表、固定格式报告。</li><li>需要反复向模型解释同一套步骤、口径或模板，希望一次沉淀、长期复用。</li><li>流程里既有说明性知识（怎么判断、怎么排版），又有可执行脚本或模板文件。</li><li>希望不同对话、不同用户得到一致的处理方式，减少遗漏与随意发挥。</li></ul></section><section class="doc-section" id="how-it-works"><h2>工作原理</h2><p>Skill 不是单一函数，而是把「说明 + 参考文档 + 脚本/资源 + 固定步骤」打成一个可复用的包。创建并发布后，它作为一种能力进入统一检索：对话中按用户意图命中，模型读取说明，按步骤调用脚本或已有工具，最终交付结果；发布后的 Skill 立即生效，不需要重启服务或手动刷新。</p><p>与提示词相比，Skill 把做法放在独立、可维护的源目录里，并通过统一检索按需进入上下文；与单个 Tool 相比，Skill 描述的是完整流程，而不是一个原子动作。</p></section><section class="doc-section" id="how-to"><h2>如何沉淀一个 Skill</h2><ol class="doc-steps"><li><strong>拆解流程</strong>先手动跑通一遍，写清输入、关键判断、步骤顺序、产出格式和失败处理。</li><li><strong>让 AI 创建</strong>管理员在智能体页选择 AI 创建，或在对话里直接说明要把哪套流程做成 Skill；AI 会建好基本信息并初始化 SKILL.md、references/ 与 scripts/。已有现成技能时，也可以从技能市场搜索导入，或导入 ZIP 压缩包。</li><li><strong>补充资料与脚本</strong>继续用对话让 AI 写清适用场景、输入输出、步骤与约束，并补上需要的参考文档或辅助脚本；此时 Skill 还是草稿，可以反复调整。</li><li><strong>发布即生效</strong>在智能体列表点击「发布」，Skill 立即进入可用能力，无需重启或手动刷新。</li><li><strong>真实任务验证</strong>在对话里用真实任务描述触发，确认能被检索到并按步骤执行；效果不理想时直接让 AI 修改 Skill 内容，保存后自动生效。</li><li><strong>迭代收敛</strong>根据失败案例补充约束与示例，删除重复或无效步骤，让流程稳定复现。</li></ol></section><section class="doc-section" id="compare"><h2>与 Tool、Agent 的区别</h2><dl class="doc-kv"><div><dt>Tool</dt><dd>单一、原子的动作，例如读文件、查数据、发请求。模型直接选一个工具调用。</dd></div><div><dt>Skill</dt><dd>多步流程与做法沉淀，包含说明、脚本和资源，解决「这类事通常怎么做」。</dd></div><div><dt>Agent</dt><dd>带有角色与任务边界的主体，可接收目标、自主规划并分派子任务。</dd></div><div><dt>组合方式</dt><dd>Skill 的步骤里可以调用 Tool 与脚本；复杂任务也可以由 Agent 选择并执行 Skill。</dd></div></dl><p>选型时先问：这是一次动作，还是一套做法？一次动作做成 Tool；一套可复用做法做成 Skill；需要角色和目标自主推进时交给 Agent。</p></section><section class="doc-section" id="notes"><h2>注意事项</h2><div class="doc-callout"><p><strong>说明要能独立读懂。</strong>模型拿到技能说明时不应依赖对话之外的隐含前提，输入、步骤和输出格式都要写全。</p><p><strong>脚本要有明确边界。</strong>脚本只接收明确参数、返回可解析结果；涉及外部请求或写操作时说明影响与限制。</p><p><strong>草稿不会生效。</strong>新建和导入的 Skill 默认是草稿，需要发布后才能在对话里使用；创建与发布需要管理员权限。</p></div><ul class="doc-list"><li>技能说明同样进入模型上下文，只写行为指令，不写实现理由与排查旁白。</li><li>先跑通再沉淀，避免把还不稳定的步骤固化成技能。</li><li>技能需要调用有副作用的工具时，确认卡片依然生效。</li></ul></section>
@@ -206,7 +217,8 @@
   <script>
   (function () {
     var root = document.querySelector("[data-shot-carousel]");
-    if (!root || !root.classList.contains("shot-carousel")) return;
+    if (!root) return;
+    var multi = root.classList.contains("shot-carousel");
     var slides = Array.prototype.slice.call(root.querySelectorAll("[data-shot-slide]"));
     var thumbs = Array.prototype.slice.call(root.querySelectorAll(".shot-thumb"));
     var urlEl = root.querySelector("[data-shot-url]");
@@ -218,6 +230,7 @@
     var viewport = root.querySelector(".shot-viewport");
     var cur = 0;
     function show(n) {
+      if (!multi || !slides.length) return;
       cur = (n + slides.length) % slides.length;
       slides.forEach(function (s, i) { s.classList.toggle("is-active", i === cur); });
       thumbs.forEach(function (t, i) {
@@ -239,28 +252,105 @@
         capEl.appendChild(sp);
       }
     }
-    if (prev) prev.addEventListener("click", function () { show(cur - 1); });
-    if (next) next.addEventListener("click", function () { show(cur + 1); });
-    thumbs.forEach(function (t) {
-      t.addEventListener("click", function () { show(Number(t.getAttribute("data-shot-index"))); });
+    if (multi) {
+      if (prev) prev.addEventListener("click", function () { show(cur - 1); });
+      if (next) next.addEventListener("click", function () { show(cur + 1); });
+      thumbs.forEach(function (t) {
+        t.addEventListener("click", function () { show(Number(t.getAttribute("data-shot-index"))); });
+      });
+      root.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+      });
+      var sx = null, sy = null;
+      if (viewport) {
+        viewport.addEventListener("touchstart", function (e) {
+          if (e.touches.length !== 1) return;
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+        }, { passive: true });
+        viewport.addEventListener("touchend", function (e) {
+          if (sx === null) return;
+          var dx = e.changedTouches[0].clientX - sx;
+          var dy = e.changedTouches[0].clientY - sy;
+          sx = null; sy = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+      }
+    }
+    var lb = document.querySelector("[data-shot-lightbox]");
+    if (!lb) return;
+    var lbImg = lb.querySelector("[data-lb-img]");
+    var lbTitle = lb.querySelector("[data-lb-title]");
+    var lbCaption = lb.querySelector("[data-lb-caption]");
+    var lbCount = lb.querySelector("[data-lb-count]");
+    var lbIndex = 0, lastFocus = null;
+    function renderLb() {
+      var s = slides[lbIndex];
+      if (!s) return;
+      var im = s.querySelector("img");
+      if (im) {
+        lbImg.src = im.getAttribute("src");
+        lbImg.alt = im.getAttribute("alt") || "";
+      }
+      if (lbTitle) lbTitle.textContent = s.getAttribute("data-title") || "";
+      if (lbCaption) lbCaption.textContent = s.getAttribute("data-caption") || "";
+      if (lbCount) lbCount.textContent = slides.length > 1 ? (lbIndex + 1) + " / " + slides.length : "";
+    }
+    function openLb() {
+      lbIndex = cur;
+      renderLb();
+      lastFocus = document.activeElement;
+      lb.hidden = false;
+      document.body.classList.add("shot-lb-open");
+      var cb = lb.querySelector("[data-lb-close]");
+      if (cb) cb.focus();
+    }
+    function closeLb() {
+      if (lb.hidden) return;
+      lb.hidden = true;
+      document.body.classList.remove("shot-lb-open");
+      if (multi) show(lbIndex);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function stepLb(d) {
+      if (slides.length < 2) return;
+      lbIndex = (lbIndex + d + slides.length) % slides.length;
+      renderLb();
+    }
+    var zoomBtn = root.querySelector("[data-shot-zoom]");
+    if (zoomBtn) zoomBtn.addEventListener("click", openLb);
+    slides.forEach(function (s) {
+      var im = s.querySelector("img");
+      if (im) im.addEventListener("click", function () { if (s.classList.contains("is-active")) openLb(); });
     });
-    root.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
-      else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+    var lbPrev = lb.querySelector("[data-lb-prev]");
+    var lbNext = lb.querySelector("[data-lb-next]");
+    if (lbPrev) lbPrev.addEventListener("click", function () { stepLb(-1); });
+    if (lbNext) lbNext.addEventListener("click", function () { stepLb(1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+    var closeBtn = lb.querySelector("[data-lb-close]");
+    if (closeBtn) closeBtn.addEventListener("click", closeLb);
+    document.addEventListener("keydown", function (e) {
+      if (lb.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); closeLb(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); stepLb(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); stepLb(1); }
     });
-    var sx = null, sy = null;
-    if (viewport) {
-      viewport.addEventListener("touchstart", function (e) {
+    var lx = null, ly = null;
+    var fig = lb.querySelector(".shot-lb-figure");
+    if (fig) {
+      fig.addEventListener("touchstart", function (e) {
         if (e.touches.length !== 1) return;
-        sx = e.touches[0].clientX;
-        sy = e.touches[0].clientY;
+        lx = e.touches[0].clientX;
+        ly = e.touches[0].clientY;
       }, { passive: true });
-      viewport.addEventListener("touchend", function (e) {
-        if (sx === null) return;
-        var dx = e.changedTouches[0].clientX - sx;
-        var dy = e.changedTouches[0].clientY - sy;
-        sx = null; sy = null;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+      fig.addEventListener("touchend", function (e) {
+        if (lx === null) return;
+        var dx = e.changedTouches[0].clientX - lx;
+        var dy = e.changedTouches[0].clientY - ly;
+        lx = null; ly = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) stepLb(dx < 0 ? 1 : -1);
       }, { passive: true });
     }
   })();
