@@ -117,13 +117,3 @@ Windows 可使用 `certutil -hashfile pm-ai-win-x64.zip SHA256` 核对摘要。
 
 包内附带通用试用授权 `license/license.lic`，不绑定机器，有效期 2026-12-23 至 2027-02-21（60 天），覆盖日常对话、Skill、定时任务、AIGC、插件等常用能力。试用到期或需要正式授权，请联系发布者获取正式授权文件并替换程序目录 `license/` 下的 `license.lic`。
 
-## 本站开发
-
-本站是纯静态页面，无构建依赖。直接打开 `index.html`，或在仓库根目录执行：
-
-```bash
-python -m http.server 4173
-# 浏览器访问 http://localhost:4173/
-```
-
-推送到 `main` 分支后由 GitHub Pages 自动发布（仓库 Settings → Pages 选择 `main` / 根目录，或使用 `.github/workflows/pages.yml`）。
