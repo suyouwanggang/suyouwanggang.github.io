@@ -10,7 +10,7 @@
   <meta property="og:description" content="来自易趋 EasyTrack 的个人独立版 AI 智能体工作台。一个原生可执行文件，灵犀一点，想法直接落地。">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261223l">
+  <link rel="stylesheet" href="styles.css?v=20261223m">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -330,35 +330,199 @@
           <p>易趋灵犀沿用了易趋 AI 引擎的核心链路：模型负责思考，拦截器负责秩序，能力注册中心负责把「想法」接到「可执行的动作」。</p>
         </div>
 
-        <div class="pipeline reveal" aria-label="引擎分层结构">
-          <div class="pipe-col">
-            <h3>接入层</h3>
-            <ul>
-              <li>Web 工作台 / 内嵌对话页</li>
-              <li>本地 HTTP API</li>
-              <li>MCP / A2A 客户端接入</li>
-            </ul>
+        <figure class="engine-figure reveal" aria-labelledby="archTitle">
+          <figcaption class="engine-figure-head">
+            <span class="figure-tag">FIG 01</span>
+            <h3 id="archTitle">分层架构：接入层 · 引擎层 · 模型与能力</h3>
+            <span class="figure-note">模型负责思考，引擎负责秩序、路由与留痕</span>
+          </figcaption>
+          <div class="dg-scroll">
+            <svg class="dg-svg" viewBox="0 0 1160 500" role="img" aria-labelledby="archSvgTitle archSvgDesc">
+              <title id="archSvgTitle">易趋灵犀引擎分层架构图</title>
+              <desc id="archSvgDesc">接入层通过消息与流式事件连接引擎层，引擎层调用模型服务，并把请求分派给能力层的七类能力。</desc>
+              <defs>
+                <pattern id="archDots" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1.2" fill="#94a3b8" fill-opacity="0.14"/>
+                </pattern>
+                <linearGradient id="archCore" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#1a2a54" stop-opacity="0.72"/>
+                  <stop offset="1" stop-color="#0d1426" stop-opacity="0.9"/>
+                </linearGradient>
+                <marker id="archArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0 L10 5 L0 10 z" fill="#6ee7ff"/>
+                </marker>
+              </defs>
+              <rect x="8" y="8" width="1144" height="484" rx="22" fill="url(#archDots)"/>
+
+              <!-- 接入层 -->
+              <rect class="dg-layer" x="24" y="96" width="190" height="320" rx="18"/>
+              <text class="dg-heading" x="48" y="132">接入层</text>
+              <text class="dg-mini" x="48" y="151">统一入口 · 多端接入</text>
+              <rect class="dg-box" x="40" y="168" width="158" height="76" rx="12"/>
+              <text class="dg-box-title" x="119" y="198" text-anchor="middle">Web 工作台</text>
+              <text class="dg-box-sub" x="119" y="219" text-anchor="middle">内嵌对话页</text>
+              <rect class="dg-box" x="40" y="258" width="158" height="56" rx="12"/>
+              <text class="dg-box-title" x="119" y="291" text-anchor="middle">本地 HTTP API</text>
+              <rect class="dg-box" x="40" y="330" width="158" height="66" rx="12"/>
+              <text class="dg-box-title" x="119" y="357" text-anchor="middle">MCP / A2A</text>
+              <text class="dg-box-sub" x="119" y="376" text-anchor="middle">客户端接入</text>
+
+              <!-- 引擎层 -->
+              <rect class="dg-layer-core" x="286" y="56" width="484" height="400" rx="20" fill="url(#archCore)"/>
+              <text class="dg-heading" x="310" y="94">引擎层 · et-ai</text>
+              <text class="dg-mini" x="310" y="113">对话主循环 · 拦截器链 · 能力调度</text>
+
+              <rect class="dg-box" x="306" y="128" width="206" height="64" rx="12"/>
+              <text class="dg-box-title" x="322" y="154">对话主循环</text>
+              <text class="dg-box-sub" x="322" y="174">多轮推理 · 流式输出</text>
+              <rect class="dg-box" x="526" y="128" width="228" height="64" rx="12"/>
+              <text class="dg-box-title" x="542" y="154">上下文装配</text>
+              <text class="dg-box-sub" x="542" y="174">提示词 · 历史 · 记忆 · 业务上下文</text>
+
+              <rect class="dg-box-accent" x="306" y="206" width="448" height="78" rx="14"/>
+              <text class="dg-box-title" x="322" y="231">拦截器链</text>
+              <text class="dg-mini" x="738" y="231" text-anchor="end">每回合统一编排</text>
+              <rect class="dg-chip dg-pill-1" x="322" y="245" width="98" height="28" rx="14"/>
+              <text class="dg-pill-label" x="371" y="263" text-anchor="middle">注入</text>
+              <rect class="dg-chip dg-pill-2" x="428" y="245" width="98" height="28" rx="14"/>
+              <text class="dg-pill-label" x="477" y="263" text-anchor="middle">防护</text>
+              <rect class="dg-chip dg-pill-3" x="534" y="245" width="98" height="28" rx="14"/>
+              <text class="dg-pill-label" x="583" y="263" text-anchor="middle">确认</text>
+              <rect class="dg-chip dg-pill-4" x="640" y="245" width="98" height="28" rx="14"/>
+              <text class="dg-pill-label" x="689" y="263" text-anchor="middle">防呆</text>
+
+              <rect class="dg-box" x="306" y="300" width="216" height="68" rx="12"/>
+              <text class="dg-box-title" x="322" y="326">能力注册中心</text>
+              <text class="dg-box-sub" x="322" y="346">按意图检索 · 参数与说明</text>
+              <rect class="dg-box" x="536" y="300" width="218" height="68" rx="12"/>
+              <text class="dg-box-title" x="552" y="326">请求分派器</text>
+              <text class="dg-box-sub" x="552" y="346">确认后路由到执行器</text>
+
+              <rect class="dg-chip" x="306" y="386" width="140" height="44" rx="12"/>
+              <text class="dg-chip-text" x="376" y="413" text-anchor="middle">上下文快照</text>
+              <rect class="dg-chip" x="460" y="386" width="140" height="44" rx="12"/>
+              <text class="dg-chip-text" x="530" y="413" text-anchor="middle">执行日志</text>
+              <rect class="dg-chip" x="614" y="386" width="140" height="44" rx="12"/>
+              <text class="dg-chip-text" x="684" y="413" text-anchor="middle">监控指标</text>
+
+              <!-- 模型服务 -->
+              <rect class="dg-box-model" x="846" y="76" width="290" height="112" rx="16"/>
+              <text class="dg-subhead-violet" x="866" y="106">模型服务</text>
+              <text class="dg-box-sub" x="866" y="133">大模型推理 · 意图识别 · 能力选择</text>
+              <text class="dg-box-sub" x="866" y="153">结果归纳 · 流式输出</text>
+              <text class="dg-mini" x="866" y="172">多供应商可切换</text>
+
+              <!-- 能力层 -->
+              <rect class="dg-layer" x="846" y="216" width="290" height="240" rx="16"/>
+              <text class="dg-subhead" x="866" y="246">能力层</text>
+              <text class="dg-mini" x="866" y="264">七类能力统一注册与调度</text>
+              <rect class="dg-chip" x="864" y="278" width="122" height="34" rx="10"/>
+              <text class="dg-chip-text" x="925" y="300" text-anchor="middle">API 平台接口</text>
+              <rect class="dg-chip" x="996" y="278" width="122" height="34" rx="10"/>
+              <text class="dg-chip-text" x="1057" y="300" text-anchor="middle">Tool 原子工具</text>
+              <rect class="dg-chip" x="864" y="322" width="122" height="34" rx="10"/>
+              <text class="dg-chip-text" x="925" y="344" text-anchor="middle">Agent 智能体</text>
+              <rect class="dg-chip" x="996" y="322" width="122" height="34" rx="10"/>
+              <text class="dg-chip-text" x="1057" y="344" text-anchor="middle">Skill 技能</text>
+              <rect class="dg-chip" x="864" y="366" width="122" height="34" rx="10"/>
+              <text class="dg-chip-text" x="925" y="388" text-anchor="middle">MCP 外部工具</text>
+              <rect class="dg-chip" x="996" y="366" width="122" height="34" rx="10"/>
+              <text class="dg-chip-text" x="1057" y="388" text-anchor="middle">A2A 远程智能体</text>
+              <rect class="dg-chip" x="864" y="410" width="254" height="34" rx="10"/>
+              <text class="dg-chip-text" x="991" y="432" text-anchor="middle">脚本 · 脚本型能力</text>
+
+              <!-- 连接 -->
+              <path class="dg-arrow" d="M220 256 H282" marker-start="url(#archArrow)" marker-end="url(#archArrow)"/>
+              <text class="dg-label" x="252" y="242" text-anchor="middle">消息 / 事件</text>
+              <path class="dg-arrow" d="M774 132 H842" marker-start="url(#archArrow)" marker-end="url(#archArrow)"/>
+              <text class="dg-label" x="808" y="119" text-anchor="middle">推理 / 调用</text>
+              <path class="dg-arrow" d="M774 336 H842" marker-start="url(#archArrow)" marker-end="url(#archArrow)"/>
+              <text class="dg-label" x="808" y="323" text-anchor="middle">分派 / 结果</text>
+
+              <text class="dg-caption" x="580" y="486" text-anchor="middle">模型只负责思考；拦截器、注册中心与分派器负责秩序、路由与执行。</text>
+            </svg>
           </div>
-          <div class="pipe-arrow" aria-hidden="true">⇄</div>
-          <div class="pipe-col core">
-            <h3>引擎层 · et-ai</h3>
-            <ul>
-              <li>对话主循环与上下文装配</li>
-              <li>拦截器链：注入 / 防护 / 确认 / 防呆</li>
-              <li>能力注册、检索与请求分派</li>
-              <li>上下文快照、执行日志与指标</li>
-            </ul>
+          <p class="dg-swipe-hint">左右滑动查看完整图示</p>
+        </figure>
+
+        <figure class="engine-figure reveal" aria-labelledby="loopTitle">
+          <figcaption class="engine-figure-head">
+            <span class="figure-tag">FIG 02</span>
+            <h3 id="loopTitle">一次请求的执行闭环</h3>
+            <span class="figure-note">能力结果回流到模型，循环直到任务收敛</span>
+          </figcaption>
+          <div class="dg-scroll">
+            <svg class="dg-svg" viewBox="0 0 1160 360" role="img" aria-labelledby="loopSvgTitle loopSvgDesc">
+              <title id="loopSvgTitle">一次请求的执行闭环流程图</title>
+              <desc id="loopSvgDesc">用户消息经上下文装配交给模型理解与规划；需要能力时依次经过能力检索、确认与执行、观测与回流，结果回流给模型循环推理直到收敛，最后交付并留痕。</desc>
+              <defs>
+                <pattern id="loopDots" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1.2" fill="#94a3b8" fill-opacity="0.14"/>
+                </pattern>
+                <marker id="loopArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0 L10 5 L0 10 z" fill="#6ee7ff"/>
+                </marker>
+              </defs>
+              <rect x="8" y="8" width="1144" height="344" rx="22" fill="url(#loopDots)"/>
+
+              <rect class="dg-start" x="24" y="66" width="120" height="56" rx="28"/>
+              <text class="dg-box-title" x="84" y="100" text-anchor="middle">用户消息</text>
+
+              <rect class="dg-step" x="196" y="56" width="176" height="76" rx="14"/>
+              <text class="dg-box-title" x="212" y="86">01 上下文装配</text>
+              <text class="dg-box-sub" x="212" y="105">提示词 · 历史 · 记忆</text>
+              <text class="dg-mini" x="212" y="122">业务上下文 · 请求快照</text>
+
+              <rect class="dg-step" x="420" y="56" width="190" height="76" rx="14"/>
+              <text class="dg-box-title" x="436" y="86">02 理解与规划</text>
+              <text class="dg-box-sub" x="436" y="105">识别意图 · 判断是否调用</text>
+              <text class="dg-mini" x="436" y="122">规划后续步骤</text>
+
+              <path class="dg-diamond" d="M760 56 L824 94 L760 132 L696 94 Z"/>
+              <text class="dg-box-title" x="760" y="99" text-anchor="middle">需要能力？</text>
+
+              <rect class="dg-step" x="900" y="56" width="200" height="76" rx="14"/>
+              <text class="dg-box-title" x="916" y="86">06 交付与留痕</text>
+              <text class="dg-box-sub" x="916" y="105">流式回答 · 文件 · 页面</text>
+              <text class="dg-mini" x="916" y="122">执行记录与指标可回查</text>
+
+              <rect class="dg-step" x="196" y="196" width="176" height="80" rx="14"/>
+              <text class="dg-box-title" x="212" y="226">03 能力检索</text>
+              <text class="dg-box-sub" x="212" y="247">注册中心匹配候选</text>
+              <text class="dg-mini" x="212" y="264">返回参数定义与说明</text>
+
+              <rect class="dg-step dg-step-warn" x="420" y="196" width="200" height="80" rx="14"/>
+              <text class="dg-box-title" x="436" y="226">04 确认与执行</text>
+              <text class="dg-box-sub" x="436" y="247">有副作用 → 确认卡片</text>
+              <text class="dg-mini" x="436" y="264">确认后分派执行器</text>
+
+              <rect class="dg-step" x="664" y="196" width="210" height="80" rx="14"/>
+              <text class="dg-box-title" x="680" y="226">05 观测与回流</text>
+              <text class="dg-box-sub" x="680" y="247">结果 / 错误 / 日志回填</text>
+              <text class="dg-mini" x="680" y="264">模型继续推理或纠偏</text>
+
+              <path class="dg-arrow" d="M144 94 H192" marker-end="url(#loopArrow)"/>
+              <path class="dg-arrow" d="M372 94 H416" marker-end="url(#loopArrow)"/>
+              <path class="dg-arrow" d="M610 94 H692" marker-end="url(#loopArrow)"/>
+              <path class="dg-arrow" d="M824 94 H896" marker-end="url(#loopArrow)"/>
+              <text class="dg-label" x="860" y="83" text-anchor="middle">否 · 直接回答</text>
+
+              <path class="dg-arrow" d="M760 132 V146 Q760 158 748 158 H296 Q284 158 284 170 V192" marker-end="url(#loopArrow)"/>
+              <text class="dg-label" x="520" y="150" text-anchor="middle">是 · 需要能力</text>
+
+              <path class="dg-arrow" d="M372 236 H416" marker-end="url(#loopArrow)"/>
+              <path class="dg-arrow" d="M620 236 H660" marker-end="url(#loopArrow)"/>
+
+              <path class="dg-arrow" d="M769 276 V292 Q769 306 783 306 H879 Q893 306 893 292 V184 Q893 170 879 170 H529 Q515 170 515 184 V134" marker-end="url(#loopArrow)"/>
+              <rect class="dg-loop-tag" x="650" y="158" width="152" height="24" rx="12"/>
+              <text class="dg-label" x="726" y="174" text-anchor="middle">未收敛 → 继续推理</text>
+
+              <path class="dg-arrow" d="M874 236 H984 Q1000 236 1000 220 V136" marker-end="url(#loopArrow)"/>
+              <text class="dg-label" x="1012" y="190">收敛后交付</text>
+            </svg>
           </div>
-          <div class="pipe-arrow" aria-hidden="true">⇄</div>
-          <div class="pipe-col">
-            <h3>能力层</h3>
-            <ul>
-              <li>API · Tool · 脚本</li>
-              <li>Agent · 子 Agent</li>
-              <li>Skill · MCP · A2A</li>
-            </ul>
-          </div>
-        </div>
+          <p class="dg-swipe-hint">左右滑动查看完整图示</p>
+        </figure>
 
         <div class="flow-wrap">
           <div class="flow-line" aria-hidden="true"></div>
