@@ -332,7 +332,7 @@
     });
   });
 
-  // 每日灵犀：按北京时间从 daily.json 轮换能力条目
+  // 每日灵犀：按北京时间从 daily.json 轮换特性条目
   var dailyCard = document.getElementById("dailyCard");
   if (dailyCard) {
     var dailyEls = {
@@ -342,10 +342,6 @@
       tag: document.getElementById("dailyTag"),
       title: document.getElementById("dailyTitle"),
       summary: document.getElementById("dailySummary"),
-      detail: document.getElementById("dailyDetail"),
-      code: document.getElementById("dailyCode"),
-      codeText: document.getElementById("dailyCodeText"),
-      codeLang: document.getElementById("dailyCodeLang"),
       link: document.getElementById("dailyLink"),
       pos: document.getElementById("dailyPos"),
       prev: document.getElementById("dailyPrev"),
@@ -425,17 +421,6 @@
           dailyEls.tag.hidden = !item.tag;
           dailyEls.title.textContent = item.title || "";
           dailyEls.summary.textContent = item.summary || "";
-          dailyEls.detail.textContent = item.detail || "";
-
-          if (item.code) {
-            dailyEls.code.hidden = false;
-            dailyEls.codeText.textContent = item.code;
-            dailyEls.codeLang.hidden = !item.codeLang;
-            dailyEls.codeLang.textContent = item.codeLang || "";
-          } else {
-            dailyEls.code.hidden = true;
-            dailyEls.codeLang.hidden = true;
-          }
 
           dailyEls.link.setAttribute("href", item.link || "#engine");
           dailyEls.link.textContent = (item.linkText || "查看详情") + " ↗";
