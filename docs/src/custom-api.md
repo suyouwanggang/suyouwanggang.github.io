@@ -5,10 +5,29 @@
 自定义 API 面向的是**已有 HTTP 接口**：既可以是外部系统的接口，也可以是本系统内部的接口（填相对路径，自动带当前调用者登录态）。不需要写代码，由管理员在页面上把接口的地址、方法、参数和请求头配置进来，系统按配置代为发起请求。
 
 - 入口：管理后台 →「扩展」（自定义 API 能力列表）。
+- 创建方式：优先用 **AI 对话创建**（见第二节），也可以按后续章节在页面上手工配置；两种方式读写同一份配置，可随时互相补充。
 - 能力编码（apiCode）自动生成，形式为 `ext.{实例名}.{编码}`，其中「编码」是你在表单里填写的值。
 - 中文名、编码保存后都可以修改；但编码已被智能体或脚本 API 引用后，修改需同步更新引用方。
 
-## 二、先建 API 项目（公共地址与公共请求头）
+## 二、创建方式：优先用 AI 对话创建
+
+自定义 API 的配置接口已开放给 AI：描述接口地址、鉴权方式和参数，由 AI 调用管理接口完成创建，不必手工逐项填表。适合接口多、参数多，或先把接口跑通再细调的场景。
+
+**怎么做**
+
+1. 在对话里说明要接的接口与用途，例如：「把 `https://api.example.com` 的 `GET /v1/orders/{id}` 接进来，用 `Authorization: Bearer xxx` 鉴权，功能是查询订单详情」。
+2. AI 会先确认再调用 `custom.api.project.save` 创建 API 项目（公共地址与公共请求头）、调用 `custom.api.save` 创建接口定义与参数。
+3. AI 保存后是**草稿**，需要发布才对对话可用：发布用 `custom.api.publish`，停用用 `custom.api.disable`；查询用 `custom.api.list` / `custom.api.info`。项目发布（`custom.api.project.publish`）会级联发布组内草稿接口。
+4. 发布后让 AI 用真实参数试跑一次：成功与失败都记在「日志」页签，也可打开该接口用右侧 AI 助手核对或修改。
+
+**注意**
+
+- **权限**：这些管理接口要求**公司管理员**，普通用户让 AI 创建或发布会失败。
+- **表单内 AI 助手**：打开某个自定义 API 后，右侧助手可以继续按对话修改当前配置（如「把方法改成 POST」「加 pageNo / pageSize 两个查询参数」），改动即时落库并刷新表单；删除、停用、发布这类操作会先说明影响。
+- **录入后核对**：AI 写进去的定义建议回表单看一遍——请求路径与参数名是否与接口一致、请求头凭据是否齐全、状态是否已发布。
+- 手工配置的完整字段说明见后续章节；AI 创建后同样可以用表单继续编辑。
+
+## 三、手工创建：先建 API 项目（公共地址与公共请求头）
 
 同一系统的接口通常共用一个域名和一套鉴权。把这些公共部分放到 API 项目里，组内接口不必重复填写。
 
@@ -26,7 +45,7 @@
 - 删除项目不会删除接口，组内接口回到「未分组」。
 - 不建项目也可以：新建接口时地址直接填完整的 `http(s)://` 地址即可。
 
-## 三、身份认证
+## 四、身份认证
 
 外部 HTTP 接口不会自动带本系统的登录态，按场景选择认证方式：
 
@@ -131,7 +150,7 @@ public class ErpSignInterceptor implements HttpRequestInterceptor {
 - 已配置的请求头在拦截器之前写入 `builder`，拦截器里可用 `builder.setHeader(...)` 覆盖同名头；
 - 当前用户通过 `AiChatContext.getCurrentContext().getUser()` 获取，可取 `getId()` / `getName()` / `getDisplayName()` / `getCompanyID()` / `getJobNumber()`。
 
-## 四、新建 API
+## 五、手工新建 API
 
 入口：管理后台 →「扩展」→「新建」。保存后可在表单里继续编辑，或发布上线。
 
@@ -160,17 +179,7 @@ public class ErpSignInterceptor implements HttpRequestInterceptor {
 
 各子表每列填说明、类型、是否必填、示例。
 
-### 也可以直接用 AI 对话录入
-
-自定义 API 的管理接口已开放给 AI，不必手工逐项填表：
-
-- **对话创建 / 修改**：直接告诉 AI 要接哪个接口，例如「把 `https://api.example.com` 的 `GET /v1/orders/{id}` 接进来，用 `Authorization: Bearer xxx` 鉴权」。AI 会先确认再调用 `custom.api.project.save` / `custom.api.save` 创建 API 项目和 API 定义，发布用 `custom.api.publish`，停用用 `custom.api.disable`；查询用 `custom.api.list` / `custom.api.info`。
-- **权限**：这些管理接口要求**公司管理员**，普通用户让 AI 创建或发布会失败。
-- **状态**：AI 保存后同样是草稿，仍需发布才对 AI 可用；项目发布（`custom.api.project.publish`）会级联发布组内草稿接口。
-- **表单内 AI 助手**：打开某个自定义 API 后，右侧助手可以直接按对话修改当前配置（如「把方法改成 POST」「加 pageNo / pageSize 两个查询参数」），改动即时落库并刷新表单；删除、停用、发布这类操作会先说明影响。
-- **录入后核对**：AI 写进去的定义建议回表单核对一遍——请求路径与参数名是否与接口一致、请求头凭据是否齐全、状态是否已发布；再用日志页签或右侧助手实际试跑一次确认。
-
-## 五、状态、发布与验证
+## 六、状态、发布与验证
 
 | 状态 | 含义 |
 |---|---|
@@ -196,7 +205,7 @@ public class ErpSignInterceptor implements HttpRequestInterceptor {
 - 当前配置表单没有这两个开关的字段，用 AI 对话设置即可，例如：「把订单删除接口设为仅管理员可执行，并在执行前二次确认：标题…，内容…，级别 danger」——AI 会调用 `custom.api.save` 写入这些字段。
 - 设置后可继续用 AI 修改或关闭；改动会记录在「配置变更」审计里，可核对 `confirmRequired`、`confirmTitle`、`confirmContent`、`confirmType`、`requireAdmin` 的变更。
 
-## 六、排障
+## 七、排障
 
 | 现象 | 处理 |
 |---|---|
