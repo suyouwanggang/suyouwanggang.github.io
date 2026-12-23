@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>把复杂任务拆给子 Agent — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="Agent 带有角色与任务边界；复杂任务可以拆给子 Agent，支持后台运行与结果回传。">
+  <meta property="og:title" content="把复杂任务拆给子 Agent — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="Agent 带有角色与任务边界；复杂任务可以拆给子 Agent，支持后台运行与结果回传。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../feature.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="../index.html#verify">校验</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="feature-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="../index.html">首页</a><span>/</span>
+          <a href="../index.html#daily">每日灵犀</a><span>/</span>
+          <span aria-current="page">把复杂任务拆给子 Agent</span>
+        </nav>
+        <div class="feature-hero-grid">
+          <div class="feature-hero-copy">
+            <div class="feature-badges">
+              <span class="f-badge">Agent</span>
+              <span class="f-badge tag">复杂任务拆解</span>
+              <span class="f-issue">每日灵犀 · 第 12 期</span>
+            </div>
+            <h1>把复杂任务拆给子 Agent</h1>
+            <p class="feature-lead">Agent 带有角色与任务边界；复杂任务可以拆给子 Agent，支持后台运行与结果回传。</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#doc">阅读完整文档</a>
+              <a class="btn btn-ghost" href="../index.html#download">下载体验</a>
+            </div>
+          </div>
+          <aside class="feature-facts" aria-label="特性信息">
+            <div><span>分类</span><strong>Agent</strong></div>
+            <div><span>标签</span><strong>复杂任务拆解</strong></div>
+            <div><span>阅读</span><strong>3 分钟</strong></div>
+            <div><span>版本</span><strong>v1.0.0</strong></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-body">
+      <div class="container feature-layout">
+        <article class="feature-main">
+          
+      <figure class="shot-card">
+        <div class="shot-window">
+          <div class="shot-bar" aria-hidden="true">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="shot-url">127.0.0.1:8000/pm/</span>
+            <span class="shot-tag">真实界面</span>
+          </div>
+          <img src="../assets/screens/agent.webp" width="1440" height="900" alt="易趋灵犀智能体管理页：新建智能体、标签管理与筛选" loading="eager">
+        </div>
+        <figcaption><strong>智能体页</strong><span>智能体页支持新建智能体、标签管理与来源筛选；主智能体可以把边界清晰的子任务分派给子智能体。</span></figcaption>
+      </figure>
+    
+          <div class="doc" id="doc">
+            <section class="doc-section" id="use-case"><h2>适用场景</h2><ul class="doc-list"><li>一个任务包含多个相对独立的子问题，可以并行或分阶段处理。</li><li>部分工作需要专门角色，例如资料检索、代码检查、文档整理。</li><li>长任务不希望阻塞主对话，需要放到后台执行并在完成后回传结果。</li><li>希望主流程专注拆解与汇总，把细节执行交给子 Agent。</li></ul></section><section class="doc-section" id="what"><h2>Agent 与子 Agent</h2><p>Agent 带有自己的角色、目标与任务边界。子 Agent 由主流程按需创建或选择，在后台执行分派给它的子任务，完成后把结果回传给主流程，由主流程继续整理、复核与交付。</p><p>在「管理后台 → 智能体」中可以管理智能体：新建智能体、管理标签、按来源筛选。把角色边界写清楚，子 Agent 才能稳定地处理对应任务。</p></section><section class="doc-section" id="how-to"><h2>使用步骤</h2><ol class="doc-steps"><li><strong>管理智能体</strong>打开「管理后台 → 智能体」，按需要新建智能体并写清角色、目标与限制。</li><li><strong>提出任务</strong>在对话中给出复杂任务，让主流程判断是否需要拆解。</li><li><strong>分派执行</strong>边界清晰的子任务交给子 Agent；长任务在后台运行，不阻塞主对话。</li><li><strong>回传汇总</strong>子 Agent 完成后回传结果，主流程负责合并、复核与输出。</li><li><strong>查看记录</strong>需要时在监控与审计中查看子任务调用情况。</li></ol></section><section class="doc-section" id="notes"><h2>注意事项</h2><div class="doc-callout"><p><strong>边界比数量重要。</strong>每个子任务写清目标、输入、产出格式与不要做的事，避免多个子 Agent 重复或冲突。</p><p><strong>并发有上限。</strong>同时运行的子任务与累计次数受平台限制，不要一次拆出过多任务。</p><p><strong>结果需要复核。</strong>子 Agent 的产出应由主流程检查后再交付；涉及副作用的动作仍走确认。</p></div><ul class="doc-list"><li>简单的单步任务不需要拆，直接调用工具更快。</li><li>子 Agent 共享本地运行环境与数据权限，分派时注意信息范围。</li><li>后台任务完成后的结果需要留意查看，不要假设一定自动完成交付。</li></ul></section>
+          </div>
+          <nav class="feature-pager" aria-label="上一篇与下一篇">
+            <a class="pager-link prev" href="byok.html">
+              <span>← 上一篇 · 模型接入</span>
+              <strong>模型自由接入，不绑供应商</strong>
+            </a>
+            <a class="pager-link next" href="single-binary.html">
+              <span>下一篇 · 交付 →</span>
+              <strong>一个原生可执行文件，解压就能启动</strong>
+            </a>
+          </nav>
+        </article>
+
+        <aside class="feature-side">
+          <div class="side-card toc-card">
+            <h3>本页目录</h3>
+            <ol><li><a href="#use-case">适用场景</a></li><li><a href="#what">Agent 与子 Agent</a></li><li><a href="#how-to">使用步骤</a></li><li><a href="#notes">注意事项</a></li></ol>
+          </div>
+          <div class="side-card">
+            <h3>相关特性</h3>
+            <div class="related-list"><a href="skill-flow.html">把多步流程沉淀成一个 Skill</a><a href="a2a-client.html">把任务委派给远程 A2A 智能体</a><a href="monitor.html">请求、Token、成本与能力总数，一屏看清</a></div>
+          </div>
+          <div class="side-card side-cta">
+            <h3>想亲手试试？</h3>
+            <p>下载 v1.0.0，本地几分钟内跑起来。</p>
+            <a class="btn btn-primary btn-block" href="../index.html#download">下载易趋灵犀</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="feature-cta">
+      <div class="container">
+        <div class="feature-cta-inner">
+          <div>
+            <h2>每天认识一个具体特性</h2>
+            <p>回到「每日灵犀」看看今天的内容，或继续浏览全部特性文档。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="../index.html#daily">回到每日灵犀</a>
+            <a class="btn btn-ghost" href="../index.html#features">全部特性</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>
