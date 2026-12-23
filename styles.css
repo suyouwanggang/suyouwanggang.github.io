@@ -2249,13 +2249,15 @@ ul, ol {
 
 .daily-layout {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 20px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .daily-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   padding: 28px;
   border-radius: var(--radius);
   border: 1px solid rgba(110, 231, 255, 0.24);
@@ -2347,47 +2349,13 @@ ul, ol {
   font-size: 1rem;
 }
 
-.daily-detail {
-  margin-top: 8px;
-  color: var(--text-soft);
-  font-size: 0.92rem;
-}
-
-.daily-code {
-  margin-top: 16px;
-  padding: 15px 16px;
-  border-radius: 12px;
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  background: #0a1020;
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.7;
-  color: #d7e3f7;
-}
-
-.daily-code code {
-  background: none;
-  border: none;
-  padding: 0;
-  color: inherit;
-  font-size: inherit;
-}
-
-.daily-codelang {
-  margin-top: 7px;
-  font-size: 0.72rem;
-  color: var(--text-dim);
-  font-family: var(--font-mono);
-}
-
 .daily-actions {
   margin-top: 18px;
   font-size: 0.9rem;
 }
 
 .daily-nav {
-  margin-top: 22px;
+  margin-top: auto;
   padding-top: 16px;
   border-top: 1px solid rgba(148, 163, 184, 0.14);
   display: flex;
@@ -2423,9 +2391,11 @@ ul, ol {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  height: 100%;
 }
 
 .feed-card {
+  flex: 1;
   padding: 22px 22px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
