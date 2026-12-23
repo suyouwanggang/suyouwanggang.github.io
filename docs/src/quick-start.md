@@ -6,8 +6,8 @@
 
 | 平台 | 文件 | 下载 |
 |---|---|---|
-| Windows x64 | `pm-ai-win-x64.zip` | [pm-ai-win-x64.zip](https://github.com/suyouwanggang/pm-ai/releases/latest/download/pm-ai-win-x64.zip) |
-| Linux x64（glibc ≥ 2.34） | `pm-ai-linux-x64.tar.gz` | [pm-ai-linux-x64.tar.gz](https://github.com/suyouwanggang/pm-ai/releases/latest/download/pm-ai-linux-x64.tar.gz) |
+| Windows x64 | `pm-ai-win-x64.zip` | [pm-ai-win-x64.zip](https://github.com/suyouwanggang/suyouwanggang.github.io/releases/latest/download/pm-ai-win-x64.zip) |
+| Linux x64（glibc ≥ 2.34） | `pm-ai-linux-x64.tar.gz` | [pm-ai-linux-x64.tar.gz](https://github.com/suyouwanggang/suyouwanggang.github.io/releases/latest/download/pm-ai-linux-x64.tar.gz) |
 
 下载后建议先按站点「校验」章节与仓库 `README.md` 核对 `SHA256SUMS.txt` 摘要与 GPG 签名。
 
