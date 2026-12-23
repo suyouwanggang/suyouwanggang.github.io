@@ -172,7 +172,7 @@ grant_type=refresh_token&refresh_token=...&client_id=...
 | `McpOAuthTokenController` | 授权码兑换 / refresh 轮换 |
 | `McpOAuthService` | 流程核心：客户端校验、授权码、PKCE、token 轮换 |
 | `McpOAuthJwt` | access token 签发与验签（HS256） |
-| `McpOAuthStore` | 进程内存储（Caffeine）：client / code / refresh token |
+| `McpOAuthStore` | 授权数据存储：落库 `ai_mcp_oauth`（DCR client / 授权码 / refresh token），多节点共享 |
 | `McpUserInterceptor` | `/mcp` 入口分流，Bearer 分支验签并装配 `AiChatContext` |
 | `McpServerToolExecutor` / `McpServerTransport` | 匿名 `tools/call` 转 HTTP 401 |
 
@@ -213,22 +213,29 @@ JWT（HS256），claims：
 
 签名密钥解析顺序：
 
-1. 配置 `ai.mcp.oauth.signing-secret`；
-2. 数据目录 `{dataRoot}/mcp-oauth/signing-secret`：首次启动生成并持久化，重启不失效。
+1. 配置 `ai.mcp.oauth.signing-secret`（最高优先级；强制统一或轮换密钥时用）；
+2. 数据库共享密钥：`ai_runtime_state`（`state_type=MCP_OAUTH_SIGNING_SECRET`，键 `mcp-oauth-signing:{ai.config.name}`）。首次使用时生成并落库，各节点、各次重启读同一个值；多节点并发首次启动只有一份生效；
+3. 升级兼容：数据目录 `{dataRoot}/mcp-oauth/signing-secret` 存在旧密钥时导入库并沿用，已签发的 access token 仍可验签；
+4. 数据库不可用时退回数据目录文件 / 进程内临时密钥（仅作降级兜底，此时多节点间可能验签不一致）。
+
+因此连接同一数据库的多节点部署**不需要**显式配置 `signing-secret`；配置它只用于强制指定统一值或轮换密钥（轮换后旧 access token 至多 1 小时内失效，客户端会自动用 refresh token 换新）。
 
 不足 32 字节的值会做 SHA-256 派生（HMAC256 要求 32 字节，但不该因为配短了启动失败）。
 
 ### 5.5 存储与生命周期
 
-当前为进程内缓存，不建表：
+授权数据落库 `ai_mcp_oauth`（全局 schema，`oauth_kind` 区分类型；company_id 只记录归属、不参与查询）。多节点共享同一数据库，因此 authorize / token / refresh 请求可以落到任意实例，**无需会话粘性**：
 
-| 数据 | 位置 | 有效期 | 重启后 |
+| 数据 | `oauth_kind` | 有效期 | 重启 / 跨节点 |
 |---|---|---|---|
-| client（DCR） | Caffeine | 30 天 | 丢失，客户端下次连接会重新注册 |
-| 授权码 | Caffeine | 5 分钟、单次 | 丢失（5 分钟内也可能被重启清掉） |
-| refresh token | Caffeine | 30 天 | **丢失，用户需重新授权** |
+| client（DCR） | `CLIENT` | 长期（不过期，清理任务不删） | 保留，客户端无需重新注册 |
+| 授权码 | `CODE` | 5 分钟、单次 | 保留，任意节点可兑换 |
+| refresh token | `TOKEN` | 30 天、轮换 | 保留，重启或换节点仍可刷新 |
 
-授权码的消费是原子操作（`computeIfPresent`），并发下同一码只能换一次 token。
+- 授权码消费为数据库原子更新（`used 0→1` 的 CAS），多节点并发兑换同一授权码只有一次成功；PKCE 与参数校验在消费之前完成，verifier 写错不会把码烧掉；
+- refresh token 轮换同样用 `revoked 0→1` 的 CAS，两个节点并发刷新只有一个成功，旧 token 立即失效；
+- 过期记录由每日定时任务清理（分布式锁保证多节点只跑一次）；`CLIENT` 永久保留；
+- 多节点部署前提：各节点连同一个数据库（企业版多节点本身满足）；各节点对外基地址（`iss`/`aud`）须一致；节点间时钟偏差过大会导致 JWT 提前或延后过期。
 
 ### 5.6 PKCE
 
@@ -239,6 +246,8 @@ JWT（HS256），claims：
 ### 5.7 refresh token 轮换
 
 刷新时先吊销旧 token 再签发新 token。旧 token 再用返回 `invalid_grant`；若检测到已吊销 token 被重用，调用方可中断该客户端链（当前实现只返回错误，不做链式吊销）。
+
+吊销是数据库原子条件更新（`revoked 0→1`），两个节点并发刷新同一个 refresh token 时只有一个能成功签发新 token。
 
 ### 5.8 安全措施汇总
 
@@ -266,7 +275,7 @@ JWT（HS256），claims：
 ai:
   mcp:
     oauth:
-      signing-secret: ''     # 多实例必须显式配置且各实例一致；留空则自动生成并持久化
+      signing-secret: ''     # 留空即可：多节点通过数据库共享签名密钥；显式配置时各节点须一致；用于强制统一或轮换
       login-redirect: false  # 未登录访问授权页时 302 到前端登录并回跳（需前端配合，见 6.1）
 ```
 
@@ -313,13 +322,13 @@ function resumeOAuthAfterLogin() {
 
 ## 7. 限制与已知问题
 
-1. **内存存储**：服务重启后 refresh token 失效，所有客户端需要重新授权。若不可接受，把 `McpOAuthStore` 换成共享存储实现即可，对外方法签名不变。
-2. **多实例部署**：授权码与 refresh token 不共享，authorize 与 token 请求必须落到同一实例；签名密钥必须显式配置一致。
+1. **多节点依赖共享数据库**：授权数据落 `ai_mcp_oauth`、签名密钥落 `ai_runtime_state`，多节点须连同一数据库；数据库不可用时降级为单节点文件/进程内存储，此时重启失效且节点间不共享（独立版单机 SQLite 不存在该问题）。
+2. **DCR 注册限流按实例计数**：每 IP 每分钟 10 次为单实例内存计数，多节点部署下实际阈值随节点数放宽；异常刷注册时才需关注。
 3. **RFC 8414 路径形式**：issuer 带 contextPath（`/pm`）时，规范中的 path-insertion 地址是
    `https://host/.well-known/oauth-authorization-server/pm`，当前只在 `.../pm/.well-known/oauth-authorization-server` 提供。
    如果客户端的发现实现只认前一种，需要在网关层把该路径转发进来。
 4. **scope 不参与工具过滤**：目前所有已授权用户看到全部工具。需要按用户/部门限制工具时，在 `tools/list` 按 scope 过滤。
-5. **无客户端认证**：public client + PKCE，适用于原生/桌面客户端。若客户是服务端对服务端调用，后续可增加 `client_credentials`。
+5. **无客户端认证**：public client + PKCE，适用于原生/桌面客户端；服务端到服务端调用如需应用级凭据，可增加 `client_credentials`。
 
 ## 8. 排障
 
@@ -328,11 +337,11 @@ function resumeOAuthAfterLogin() {
 | 客户端连接后不弹授权 | 确认返回的是 HTTP 401 且带 `WWW-Authenticate`；若 `initialize` 返回 200，说明请求没被判定为 OAuth 客户端，检查 `X-ET-AI-MCP-MODE: oauth` 或是否带了旧的 `X-ET-AI-MCP: 1` 路径 |
 | 授权页显示"请先登录"但已登录 | 平台会话解析未覆盖 `/oauth` 路径；先登录 ET 再重新打开授权链接 |
 | `invalid_redirect_uri` | 回调地址未在 DCR 注册，或与注册值不完全一致 |
-| `invalid_grant: 授权码无效或已过期` | 超过 5 分钟、已被使用、或服务重启 |
+| `invalid_grant: 授权码无效或已过期` | 超过 5 分钟或已被使用（含多节点并发兑换） |
 | `invalid_grant: PKCE 校验失败` | 客户端 `code_verifier` 与授权时的 `code_challenge` 不匹配 |
 | `invalid_grant: resource 与本站 MCP 端点不一致` | 客户端声明的 `resource` 与 `{base}/mcp` 不符（多包了一层路径、尾斜杠差异已兼容） |
 | token 有效但 `/mcp` 仍 401 | 检查 `iss`/`aud` 是否由同一基地址推导（反代 Host 头丢失会导致不一致）；检查用户公司状态与许可 |
-| 多实例 A 签发、B 验签失败 | `ai.mcp.oauth.signing-secret` 未统一配置 |
+| 多实例 A 签发、B 验签失败 | 检查各节点是否连同一数据库、`ai.config.name` 是否一致（共享密钥按此区分）；若显式配置了 `ai.mcp.oauth.signing-secret` 须各节点一致；再检查各节点对外基地址推导的 `iss`/`aud` 是否一致（反向代理需透传 `Host` / `X-Forwarded-*`） |
 
 ## 9. 验收清单
 
@@ -405,8 +414,8 @@ function resumeOAuthAfterLogin() {
 
 ### 10.4 token 存储
 
-- 用户级 token：`{dataRoot}/mcp-oauth-tokens/{companyId}.json`，按 `serverName + userId` 存；
-- 内存 Caffeine 缓存，写操作只标脏，**每 2 秒合并落盘**（原子写），避免并发互覆盖；
+- 用户级 token 落库 `ai_mcp_oauth`（`oauth_kind=USER_TOKEN`，键 `companyId:serverName:userId`，单条 upsert），多节点共享，并发保存不同用户不会互相覆盖；
+- 授权 state 跨节点：先查本节点内存，未命中再读 Redis（可用时，TTL 自动过期）或 `ai_runtime_state` 兜底；因此外部 AS 回调可以落到任意节点（Redis 与数据库都不可用时退化为单节点生效）；
 - access token 过期前 60 秒自动用 refresh token 刷新；401 时强制刷新一次，失败转为重新授权引导。
 
 ### 10.5 已知限制
