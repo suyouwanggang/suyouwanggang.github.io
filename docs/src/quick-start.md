@@ -47,4 +47,4 @@ cd pm-ai-linux-x64
 
 - [模型接入](./model-config.html)：配置字段、接入步骤与测试验证
 - [插件开发指南](./plugin-guide.html)：用插件扩展工具、拦截器与 API 钩子
-- [MCP 接入指南（独立版）](./mcp.html)：把独立版 MCP 服务接入外部 AI 客户端
+- [MCP 接入指南（独立版）](./mcp.html)：在独立版中接入外部 MCP 服务器，把外部工具注册为能力
