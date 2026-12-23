@@ -83,16 +83,30 @@
       <div class="container feature-layout">
         <article class="feature-main">
           
-      <figure class="shot-card">
+      <figure class="shot-card shot-carousel" data-shot-carousel tabindex="0" aria-label="特性截图轮播">
         <div class="shot-window">
           <div class="shot-bar" aria-hidden="true">
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            <span class="shot-url">127.0.0.1:8000/pm/</span>
-            <span class="shot-tag">真实界面</span>
+            <span class="shot-url" data-shot-url>灵犀 · 管理后台 / 定时任务</span>
+            <span class="shot-tag" data-shot-tag>真实界面</span>
+            <span class="shot-count" data-shot-count aria-hidden="true">1 / 4</span>
           </div>
-          <img src="../assets/screens/schedule.webp" width="1440" height="900" alt="易趋灵犀定时任务页：任务列表与新建定时任务入口" loading="eager">
+          <div class="shot-viewport">
+            <div class="shot-slide is-active" data-shot-slide data-url="灵犀 · 管理后台 / 定时任务" data-tag="真实界面" data-title="定时任务列表" data-caption="列表展示任务名称、执行内容、执行周期、下次执行、上次执行与状态，支持搜索与新建定时任务。"><img src="../assets/screens/schedule-list.webp" width="1440" height="900" alt="灵犀管理后台定时任务列表：我的待办巡检、AI 报告、我的空间数据每日导出，展示执行内容、执行周期、下次执行与上次结果" loading="eager" decoding="async"></div>
+            <div class="shot-slide" data-shot-slide data-url="灵犀 · 管理后台 / 定时任务" data-tag="真实界面" data-title="新建定时任务" data-caption="新建任务时可以选择目标能力或只写一句话任务，设置执行周期与时区；页面提示定时任务无人值守，执行时不会弹确认框。"><img src="../assets/screens/schedule-new.webp" width="1440" height="900" alt="新建定时任务弹窗：顶部提示定时任务无人值守、不会弹确认框；填写任务名称、目标能力、一句话任务、执行周期、时区、任务说明与执行参数" loading="lazy" decoding="async"></div>
+            <div class="shot-slide" data-shot-slide data-url="灵犀 · 管理后台 / 定时任务" data-tag="真实界面" data-title="定时任务详情" data-caption="可以随时查看任务的配置：目标能力、一句话任务内容、执行周期与时区。"><img src="../assets/screens/schedule-detail.webp" width="1440" height="900" alt="定时任务详情弹窗：任务名称「我的空间数据每日导出」，目标能力未指定（纯一句话任务），每周日 9:00，时区 Asia/Shanghai" loading="lazy" decoding="async"></div>
+            <div class="shot-slide" data-shot-slide data-url="灵犀 · AI 工作台 / AI 任务" data-tag="真实界面" data-title="AI 任务 · 自动化任务" data-caption="在 AI 工作台也能直接看到自动化任务：是否启用、下次执行时间与上次执行结果一屏可见。"><img src="../assets/screens/schedule-ai-tasks.webp" width="1440" height="900" alt="灵犀 AI 工作台的 AI 任务页：自动化任务标签下展示我的待办巡检、AI 报告、我的空间数据每日导出三张卡片，带启用状态、下次执行与上次执行结果" loading="lazy" decoding="async"></div>
+          </div>
+            <button class="shot-arrow prev" type="button" data-shot-prev aria-label="上一张"><span aria-hidden="true">‹</span></button>
+            <button class="shot-arrow next" type="button" data-shot-next aria-label="下一张"><span aria-hidden="true">›</span></button>
         </div>
-        <figcaption><strong>定时任务页</strong><span>列表展示任务名称、执行内容、执行周期、下次执行、上次执行、执行结果与状态，支持新建定时任务。</span></figcaption>
+        <figcaption data-shot-caption><strong>定时任务列表</strong><span>列表展示任务名称、执行内容、执行周期、下次执行、上次执行与状态，支持搜索与新建定时任务。</span></figcaption>
+        <div class="shot-thumbs" role="group" aria-label="截图缩略图">
+            <button class="shot-thumb is-active" type="button" data-shot-index="0" aria-label="查看第 1 张：定时任务列表" aria-current="true"><img src="../assets/screens/schedule-list.webp" alt="" loading="lazy" decoding="async"></button>
+            <button class="shot-thumb" type="button" data-shot-index="1" aria-label="查看第 2 张：新建定时任务"><img src="../assets/screens/schedule-new.webp" alt="" loading="lazy" decoding="async"></button>
+            <button class="shot-thumb" type="button" data-shot-index="2" aria-label="查看第 3 张：定时任务详情"><img src="../assets/screens/schedule-detail.webp" alt="" loading="lazy" decoding="async"></button>
+            <button class="shot-thumb" type="button" data-shot-index="3" aria-label="查看第 4 张：AI 任务 · 自动化任务"><img src="../assets/screens/schedule-ai-tasks.webp" alt="" loading="lazy" decoding="async"></button>
+        </div>
       </figure>
     
           <div class="doc" id="doc">
@@ -189,6 +203,70 @@
       <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
     </div>
   </footer>
+
+  
+  <script>
+  (function () {
+    var root = document.querySelector("[data-shot-carousel]");
+    if (!root || !root.classList.contains("shot-carousel")) return;
+    var slides = Array.prototype.slice.call(root.querySelectorAll("[data-shot-slide]"));
+    var thumbs = Array.prototype.slice.call(root.querySelectorAll(".shot-thumb"));
+    var urlEl = root.querySelector("[data-shot-url]");
+    var tagEl = root.querySelector("[data-shot-tag]");
+    var countEl = root.querySelector("[data-shot-count]");
+    var capEl = root.querySelector("[data-shot-caption]");
+    var prev = root.querySelector("[data-shot-prev]");
+    var next = root.querySelector("[data-shot-next]");
+    var viewport = root.querySelector(".shot-viewport");
+    var cur = 0;
+    function show(n) {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle("is-active", i === cur); });
+      thumbs.forEach(function (t, i) {
+        var on = i === cur;
+        t.classList.toggle("is-active", on);
+        if (on) { t.setAttribute("aria-current", "true"); } else { t.removeAttribute("aria-current"); }
+      });
+      var s = slides[cur];
+      if (urlEl) urlEl.textContent = s.getAttribute("data-url") || "";
+      if (tagEl) tagEl.textContent = s.getAttribute("data-tag") || "";
+      if (countEl) countEl.textContent = (cur + 1) + " / " + slides.length;
+      if (capEl) {
+        capEl.textContent = "";
+        var st = document.createElement("strong");
+        st.textContent = s.getAttribute("data-title") || "";
+        var sp = document.createElement("span");
+        sp.textContent = s.getAttribute("data-caption") || "";
+        capEl.appendChild(st);
+        capEl.appendChild(sp);
+      }
+    }
+    if (prev) prev.addEventListener("click", function () { show(cur - 1); });
+    if (next) next.addEventListener("click", function () { show(cur + 1); });
+    thumbs.forEach(function (t) {
+      t.addEventListener("click", function () { show(Number(t.getAttribute("data-shot-index"))); });
+    });
+    root.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+    });
+    var sx = null, sy = null;
+    if (viewport) {
+      viewport.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      }, { passive: true });
+      viewport.addEventListener("touchend", function (e) {
+        if (sx === null) return;
+        var dx = e.changedTouches[0].clientX - sx;
+        var dy = e.changedTouches[0].clientY - sy;
+        sx = null; sy = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    }
+  })();
+  </script>
 
   <script src="../app.js" defer></script>
 </body>
