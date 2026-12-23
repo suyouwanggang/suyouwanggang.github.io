@@ -10,7 +10,7 @@
   <meta property="og:type" content="article">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../feature.css?v=20261223">
+  <link rel="stylesheet" href="../feature.css?v=20261223b">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -85,11 +85,12 @@
           
       <figure class="shot-card shot-carousel" data-shot-carousel tabindex="0" aria-label="特性截图轮播">
         <div class="shot-window">
-          <div class="shot-bar" aria-hidden="true">
+          <div class="shot-bar">
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
             <span class="shot-url" data-shot-url>灵犀 · 管理后台 / MCP</span>
             <span class="shot-tag" data-shot-tag>真实界面</span>
             <span class="shot-count" data-shot-count aria-hidden="true">1 / 4</span>
+            <button class="shot-zoom" type="button" data-shot-zoom aria-label="查看大图">查看大图</button>
           </div>
           <div class="shot-viewport">
             <div class="shot-slide is-active" data-shot-slide data-url="灵犀 · 管理后台 / MCP" data-tag="真实界面" data-title="MCP 能力列表" data-caption="接入后的外部 MCP 工具集中展示：可按服务器分组浏览，每张卡片带工具名、说明与来源。"><img src="../assets/screens/mcp-list.webp" width="1440" height="900" alt="灵犀管理后台 MCP 能力列表：左侧按服务器分组（全部、GitHub、notion 等），右侧展示 get_commit 等外部工具卡片" loading="eager" decoding="async"></div>
@@ -108,6 +109,16 @@
             <button class="shot-thumb" type="button" data-shot-index="3" aria-label="查看第 4 张：MCP 接入指南"><img src="../assets/screens/mcp-guide.webp" alt="" loading="lazy" decoding="async"></button>
         </div>
       </figure>
+    
+    <div class="shot-lightbox" data-shot-lightbox hidden role="dialog" aria-modal="true" aria-label="查看大图">
+      <button class="shot-lb-btn shot-lb-close" type="button" data-lb-close aria-label="关闭大图"><span aria-hidden="true">×</span></button>
+      <button class="shot-lb-btn shot-lb-arrow prev" type="button" data-lb-prev aria-label="上一张"><span aria-hidden="true">‹</span></button>
+      <button class="shot-lb-btn shot-lb-arrow next" type="button" data-lb-next aria-label="下一张"><span aria-hidden="true">›</span></button>
+      <figure class="shot-lb-figure">
+        <img class="shot-lb-img" data-lb-img src="../assets/screens/mcp-list.webp" alt="" decoding="async">
+        <figcaption class="shot-lb-cap"><strong data-lb-title></strong><span data-lb-caption></span><em data-lb-count></em></figcaption>
+      </figure>
+    </div>
     
           <div class="doc" id="doc">
             <section class="doc-section" id="use-case"><h2>适用场景</h2><ul class="doc-list"><li>团队已经在外部 MCP 服务器上提供了工具，不想重复开发。</li><li>需要把第三方服务、内部系统或行业工具接入对话。</li><li>希望外部工具与本地工具一起参与检索，由模型按任务选择。</li><li>希望接入过程可配置、可启停，而不是写死在代码里。</li></ul></section><section class="doc-section" id="how-it-works"><h2>工作原理</h2><p>易趋灵犀作为 MCP 客户端连接外部 MCP 服务器：保存服务器配置后，平台获取该服务器提供的工具清单，并把它们纳入统一的能力检索与调度。对话中如果用户任务匹配到外部工具，模型按工具说明调用，结果返回上下文。</p><p>这里说的是「接入外部 MCP 工具」。平台也可以按授权范围对外提供 MCP Server 服务，两者方向不同：一个是客户端接入，一个是对外开放。</p></section><section class="doc-section" id="how-to"><h2>接入步骤</h2><ol class="doc-steps"><li><strong>查看指南</strong>进入「管理后台 → MCP」，先阅读页面上的「接入指南」，确认支持的连接方式与鉴权要求。</li><li><strong>添加服务器</strong>在「管理服务器」中新增服务器，填写服务器地址、传输方式与必要的请求头或鉴权信息。</li><li><strong>测试连接</strong>保存后测试连接，确认服务器可访问且工具清单能被发现。</li><li><strong>对话验证</strong>回到对话，用自然语言描述一个需要外部工具的任务，观察模型是否检索并调用正确工具。</li><li><strong>按需启停</strong>不再使用时停用或删除服务器，避免无关工具干扰检索。</li></ol></section><section class="doc-section" id="reference"><h2>配置关注点</h2><dl class="doc-kv"><div><dt>服务器地址</dt><dd>外部 MCP 服务的访问地址；远程服务需保证本机网络可达。</dd></div><div><dt>传输方式</dt><dd>按接入指南选择对应方式；不同方式对地址与启动参数的要求不同。</dd></div><div><dt>鉴权信息</dt><dd>按服务器要求填写请求头、Token 或 OAuth 等凭据。</dd></div><div><dt>工具清单</dt><dd>连接成功后平台会获取可用工具；工具过多时可只保留常用服务器。</dd></div><div><dt>连接状态</dt><dd>关注连接是否正常；外部服务变更后可能需要重新连接或刷新。</dd></div></dl></section><section class="doc-section" id="notes"><h2>注意事项</h2><div class="doc-callout"><p><strong>外部工具不在本机。</strong>可用性、数据与权限由对应 MCP 服务器负责，接入前确认其可信。</p><p><strong>凭据不要外泄。</strong>鉴权信息只保存在本地配置中，不要贴进对话或公开仓库。</p><p><strong>工具不是越多越好。</strong>接入过多服务器会稀释检索结果，按任务保留必要工具即可。</p></div><ul class="doc-list"><li>对外提供 MCP Server 与接入外部 MCP 服务器是两件事，后者不自动开放任何对外服务。</li><li>外部工具涉及写操作时，确认卡片仍应生效。</li><li>连接异常时先检查地址、网络、鉴权与外部服务状态。</li></ul></section>
@@ -208,7 +219,8 @@
   <script>
   (function () {
     var root = document.querySelector("[data-shot-carousel]");
-    if (!root || !root.classList.contains("shot-carousel")) return;
+    if (!root) return;
+    var multi = root.classList.contains("shot-carousel");
     var slides = Array.prototype.slice.call(root.querySelectorAll("[data-shot-slide]"));
     var thumbs = Array.prototype.slice.call(root.querySelectorAll(".shot-thumb"));
     var urlEl = root.querySelector("[data-shot-url]");
@@ -220,6 +232,7 @@
     var viewport = root.querySelector(".shot-viewport");
     var cur = 0;
     function show(n) {
+      if (!multi || !slides.length) return;
       cur = (n + slides.length) % slides.length;
       slides.forEach(function (s, i) { s.classList.toggle("is-active", i === cur); });
       thumbs.forEach(function (t, i) {
@@ -241,28 +254,105 @@
         capEl.appendChild(sp);
       }
     }
-    if (prev) prev.addEventListener("click", function () { show(cur - 1); });
-    if (next) next.addEventListener("click", function () { show(cur + 1); });
-    thumbs.forEach(function (t) {
-      t.addEventListener("click", function () { show(Number(t.getAttribute("data-shot-index"))); });
+    if (multi) {
+      if (prev) prev.addEventListener("click", function () { show(cur - 1); });
+      if (next) next.addEventListener("click", function () { show(cur + 1); });
+      thumbs.forEach(function (t) {
+        t.addEventListener("click", function () { show(Number(t.getAttribute("data-shot-index"))); });
+      });
+      root.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+      });
+      var sx = null, sy = null;
+      if (viewport) {
+        viewport.addEventListener("touchstart", function (e) {
+          if (e.touches.length !== 1) return;
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+        }, { passive: true });
+        viewport.addEventListener("touchend", function (e) {
+          if (sx === null) return;
+          var dx = e.changedTouches[0].clientX - sx;
+          var dy = e.changedTouches[0].clientY - sy;
+          sx = null; sy = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+      }
+    }
+    var lb = document.querySelector("[data-shot-lightbox]");
+    if (!lb) return;
+    var lbImg = lb.querySelector("[data-lb-img]");
+    var lbTitle = lb.querySelector("[data-lb-title]");
+    var lbCaption = lb.querySelector("[data-lb-caption]");
+    var lbCount = lb.querySelector("[data-lb-count]");
+    var lbIndex = 0, lastFocus = null;
+    function renderLb() {
+      var s = slides[lbIndex];
+      if (!s) return;
+      var im = s.querySelector("img");
+      if (im) {
+        lbImg.src = im.getAttribute("src");
+        lbImg.alt = im.getAttribute("alt") || "";
+      }
+      if (lbTitle) lbTitle.textContent = s.getAttribute("data-title") || "";
+      if (lbCaption) lbCaption.textContent = s.getAttribute("data-caption") || "";
+      if (lbCount) lbCount.textContent = slides.length > 1 ? (lbIndex + 1) + " / " + slides.length : "";
+    }
+    function openLb() {
+      lbIndex = cur;
+      renderLb();
+      lastFocus = document.activeElement;
+      lb.hidden = false;
+      document.body.classList.add("shot-lb-open");
+      var cb = lb.querySelector("[data-lb-close]");
+      if (cb) cb.focus();
+    }
+    function closeLb() {
+      if (lb.hidden) return;
+      lb.hidden = true;
+      document.body.classList.remove("shot-lb-open");
+      if (multi) show(lbIndex);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function stepLb(d) {
+      if (slides.length < 2) return;
+      lbIndex = (lbIndex + d + slides.length) % slides.length;
+      renderLb();
+    }
+    var zoomBtn = root.querySelector("[data-shot-zoom]");
+    if (zoomBtn) zoomBtn.addEventListener("click", openLb);
+    slides.forEach(function (s) {
+      var im = s.querySelector("img");
+      if (im) im.addEventListener("click", function () { if (s.classList.contains("is-active")) openLb(); });
     });
-    root.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
-      else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+    var lbPrev = lb.querySelector("[data-lb-prev]");
+    var lbNext = lb.querySelector("[data-lb-next]");
+    if (lbPrev) lbPrev.addEventListener("click", function () { stepLb(-1); });
+    if (lbNext) lbNext.addEventListener("click", function () { stepLb(1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+    var closeBtn = lb.querySelector("[data-lb-close]");
+    if (closeBtn) closeBtn.addEventListener("click", closeLb);
+    document.addEventListener("keydown", function (e) {
+      if (lb.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); closeLb(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); stepLb(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); stepLb(1); }
     });
-    var sx = null, sy = null;
-    if (viewport) {
-      viewport.addEventListener("touchstart", function (e) {
+    var lx = null, ly = null;
+    var fig = lb.querySelector(".shot-lb-figure");
+    if (fig) {
+      fig.addEventListener("touchstart", function (e) {
         if (e.touches.length !== 1) return;
-        sx = e.touches[0].clientX;
-        sy = e.touches[0].clientY;
+        lx = e.touches[0].clientX;
+        ly = e.touches[0].clientY;
       }, { passive: true });
-      viewport.addEventListener("touchend", function (e) {
-        if (sx === null) return;
-        var dx = e.changedTouches[0].clientX - sx;
-        var dy = e.changedTouches[0].clientY - sy;
-        sx = null; sy = null;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+      fig.addEventListener("touchend", function (e) {
+        if (lx === null) return;
+        var dx = e.changedTouches[0].clientX - lx;
+        var dy = e.changedTouches[0].clientY - ly;
+        lx = null; ly = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) stepLb(dx < 0 ? 1 : -1);
       }, { passive: true });
     }
   })();
