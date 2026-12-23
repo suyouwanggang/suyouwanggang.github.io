@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用 @Tool 把一个动作注册成工具 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="给方法加上 @Tool 与 @ToolParam，启动后自动进入工具注册表，模型按意图检索后调用。">
+  <meta property="og:title" content="用 @Tool 把一个动作注册成工具 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="给方法加上 @Tool 与 @ToolParam，启动后自动进入工具注册表，模型按意图检索后调用。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../feature.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="../index.html#verify">校验</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="feature-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="../index.html">首页</a><span>/</span>
+          <a href="../index.html#daily">每日灵犀</a><span>/</span>
+          <span aria-current="page">用 @Tool 把一个动作注册成工具</span>
+        </nav>
+        <div class="feature-hero-grid">
+          <div class="feature-hero-copy">
+            <div class="feature-badges">
+              <span class="f-badge">Tool</span>
+              <span class="f-badge tag">开发扩展</span>
+              <span class="f-issue">每日灵犀 · 第 01 期</span>
+            </div>
+            <h1>用 @Tool 把一个动作注册成工具</h1>
+            <p class="feature-lead">给方法加上 @Tool 与 @ToolParam，启动后自动进入工具注册表，模型按意图检索后调用。</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#doc">阅读完整文档</a>
+              <a class="btn btn-ghost" href="../index.html#download">下载体验</a>
+            </div>
+          </div>
+          <aside class="feature-facts" aria-label="特性信息">
+            <div><span>分类</span><strong>Tool</strong></div>
+            <div><span>标签</span><strong>开发扩展</strong></div>
+            <div><span>阅读</span><strong>3 分钟</strong></div>
+            <div><span>版本</span><strong>v1.0.0</strong></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-body">
+      <div class="container feature-layout">
+        <article class="feature-main">
+          
+      <figure class="shot-card">
+        <div class="shot-window">
+          <div class="shot-bar" aria-hidden="true">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="shot-url">127.0.0.1:8000/pm/</span>
+            <span class="shot-tag">真实界面</span>
+          </div>
+          <img src="../assets/screens/tools.webp" width="1440" height="900" alt="易趋灵犀工具管理页：展示工具名称、说明与来源标签" loading="eager">
+        </div>
+        <figcaption><strong>工具管理页</strong><span>已注册工具集中展示在工具管理页，支持搜索与查看功能说明、来源标签。</span></figcaption>
+      </figure>
+    
+          <div class="doc" id="doc">
+            <section class="doc-section" id="use-case"><h2>适用场景</h2><ul class="doc-list"><li>把系统里已有的一个动作（查询、创建、转换、通知）暴露给对话使用。</li><li>希望模型根据用户意图自动选工具、自动填参数，而不是在提示词里硬编码流程。</li><li>需要把内部能力标准化后，被 Skill、脚本或子 Agent 复用。</li><li>希望同一套能力既能在对话里调用，也能被审计与监控记录。</li></ul></section><section class="doc-section" id="how-it-works"><h2>工作原理</h2><p>在方法上声明 <code>@Tool</code> 与 <code>@ToolParam</code>，平台启动时扫描并注册到工具注册表。对话中，引擎先把用户意图送去检索，命中工具后把工具说明与参数定义交给模型，模型组织参数并调用，执行结果再回填到上下文中。</p><ol class="doc-steps"><li><strong>扫描注册</strong>启动时扫描带注解的方法，收集工具名、说明与参数结构。</li><li><strong>意图检索</strong>根据用户问题检索最相关的工具，控制进入模型上下文的工具数量。</li><li><strong>模型选参</strong>模型阅读工具说明后决定是否调用，并按参数定义填写入参。</li><li><strong>分派执行</strong>引擎路由到对应方法执行；有副作用的动作先经过确认卡片。</li><li><strong>结果回填</strong>执行结果返回模型，继续生成回答或进入下一步。</li></ol><p>工具说明是给模型看的，写法应直接回答「做什么、什么时候用、什么时候不要用」。参数说明同理：写清含义与格式，不要把调用方式写死成一大段字面 JSON。</p></section><section class="doc-section" id="how-to"><h2>如何新增一个工具</h2><ol class="doc-steps"><li><strong>定义方法</strong>在业务代码中新增一个职责单一的方法，入参尽量少而明确。</li><li><strong>加注解</strong>方法加 <code>@Tool(name, description)</code>，每个参数加 <code>@ToolParam(description, ...)</code>。</li><li><strong>写说明</strong>说明写清触发时机、返回内容与限制；有副作用的动作应说明影响范围。</li><li><strong>启动确认</strong>启动实例后进入「管理后台 → 工具」，搜索工具名，确认已出现在列表中。</li><li><strong>对话验证</strong>在对话里用自然语言描述任务，观察模型是否选中该工具、参数是否正确。</li></ol><pre class="doc-code" data-lang="Java"><code>@Tool(name = &quot;et_demo_echo&quot;, description = &quot;回显输入文本。&quot;)
+public String echo(@ToolParam(description = &quot;要回显的文本&quot;) String text) {
+    return text;
+}</code></pre><p>以上是简化示例。真实工具通常还需要在参数上声明是否必填、兼容别名等信息，具体字段以项目内工具注解定义为准。</p></section><section class="doc-section" id="reference"><h2>注解字段速查</h2><dl class="doc-kv"><div><dt><code>name</code></dt><dd>工具的唯一标识，建议使用稳定的 <code>et_</code> 前缀，避免歧义与冲突。</dd></div><div><dt><code>description</code></dt><dd>模型可见的行为指令：这个工具做什么、何时调用、边界是什么。</dd></div><div><dt><code>@ToolParam description</code></dt><dd>单个参数的含义、格式与取值约束，帮助模型正确填参。</dd></div><div><dt><code>required</code></dt><dd>参数是否必填；必填项缺失时模型应补充或向用户追问。</dd></div><div><dt><code>alias</code></dt><dd>兼容旧名称或常见叫法，仅作兼容，不替代正式名称。</dd></div></dl><p class="doc-note">注解定义与注册流程以仓库中工具核心包为准；新增工具后重启实例即可感知。</p></section><section class="doc-section" id="notes"><h2>注意事项</h2><div class="doc-callout"><p><strong>说明写给模型看。</strong>不要在工具说明里塞实现理由、排查信息或给评审看的旁白，模型只需要知道何时用、怎么用。</p><p><strong>一个工具只做一件事。</strong>职责越单一，模型越容易选对、填对参数；多步流程应沉淀为 Skill 或 Agent。</p><p><strong>副作用交给确认。</strong>删除、覆盖、发送、批量修改等动作必须纳入确认流程，不要绕过拦截器直接执行。</p></div><ul class="doc-list"><li>参数类型保持简单明确，避免让模型猜测格式。</li><li>工具名与参数名一旦对外使用，不要随意改名；需要兼容时使用别名过渡。</li><li>工具调用会进入监控与审计，便于排查与评估效果。</li></ul></section>
+          </div>
+          <nav class="feature-pager" aria-label="上一篇与下一篇">
+            <a class="pager-link prev" href="gpg-verify.html">
+              <span>← 上一篇 · 安全</span>
+              <strong>下载前先校验 SHA-256 与 GPG 签名</strong>
+            </a>
+            <a class="pager-link next" href="skill-flow.html">
+              <span>下一篇 · Skill →</span>
+              <strong>把多步流程沉淀成一个 Skill</strong>
+            </a>
+          </nav>
+        </article>
+
+        <aside class="feature-side">
+          <div class="side-card toc-card">
+            <h3>本页目录</h3>
+            <ol><li><a href="#use-case">适用场景</a></li><li><a href="#how-it-works">工作原理</a></li><li><a href="#how-to">如何新增一个工具</a></li><li><a href="#reference">注解字段速查</a></li><li><a href="#notes">注意事项</a></li></ol>
+          </div>
+          <div class="side-card">
+            <h3>相关特性</h3>
+            <div class="related-list"><a href="api-reuse.html">一个 apiCode，对话和外部系统共用</a><a href="script-api.html">把脚本封装成可检索的 API</a><a href="confirm-card.html">有副作用的动作，先发一张确认卡片</a></div>
+          </div>
+          <div class="side-card side-cta">
+            <h3>想亲手试试？</h3>
+            <p>下载 v1.0.0，本地几分钟内跑起来。</p>
+            <a class="btn btn-primary btn-block" href="../index.html#download">下载易趋灵犀</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="feature-cta">
+      <div class="container">
+        <div class="feature-cta-inner">
+          <div>
+            <h2>每天认识一个具体特性</h2>
+            <p>回到「每日灵犀」看看今天的内容，或继续浏览全部特性文档。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="../index.html#daily">回到每日灵犀</a>
+            <a class="btn btn-ghost" href="../index.html#features">全部特性</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>
