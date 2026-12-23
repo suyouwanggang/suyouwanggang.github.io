@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IM 接入手册（钉钉 / 飞书） — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="把钉钉、飞书或企业微信接入为 ET-AI 客户端，含前提、配置、验证与排障。">
+  <meta property="og:title" content="IM 接入手册（钉钉 / 飞书） — 文档中心 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="把钉钉、飞书或企业微信接入为 ET-AI 客户端，含前提、配置、验证与排障。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+  <link rel="stylesheet" href="pygments.css?v=20261223c">
+  <link rel="stylesheet" href="docs.css?v=20261223c">
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="index.html" class="active" aria-current="page">文档</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container docs-container">
+      <nav class="breadcrumb docs-crumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+        <a href="index.html">文档中心</a><span aria-hidden="true">/</span>
+        <a href="index.html#cat-deploy">部署实施</a><span aria-hidden="true">/</span>
+        <span>IM 接入手册（钉钉 / 飞书）</span>
+      </nav>
+
+      <div class="docs-layout">
+        <aside class="docs-sidebar" id="docsSidebar" aria-label="文档导航">
+          <div class="docs-sidebar-head">
+            <span>文档目录</span>
+            <button class="docs-sidebar-close" type="button" id="docsSidebarClose" aria-label="关闭文档目录">×</button>
+          </div>
+      <nav class="docs-nav" aria-label="文档目录">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">快速上手</div>
+          <ul>
+            <li><a href="quick-start.html">快速开始</a></li>
+            <li><a href="model-config.html">模型接入</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">扩展开发</div>
+          <ul>
+            <li><a href="plugin-guide.html">插件开发指南</a></li>
+            <li><a href="plugin-python.html">Python 插件示例</a></li>
+            <li><a href="plugin-node.html">Node 插件示例</a></li>
+            <li><a href="plugin-java.html">Java 插件示例</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">集成与 API</div>
+          <ul>
+            <li><a href="mcp.html">MCP 接入指南（独立版）</a></li>
+            <li><a href="mcp-full.html">MCP 接入指南（完整版）</a></li>
+            <li><a href="oauth.html">MCP OAuth 2.1 接入说明</a></li>
+            <li><a href="cli.html">CLI 接入指南</a></li>
+            <li><a href="chat-event.html">ChatEvent 事件契约</a></li>
+            <li><a href="custom-api.html">自定义 API 工作流程</a></li>
+            <li><a href="ai-engine.html">AI 引擎接入文档</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">部署实施</div>
+          <ul>
+            <li><a href="ollama.html">Ollama 本地模型实施手册</a></li>
+            <li><a href="docker.html">Docker 服务实施手册</a></li>
+            <li><a href="deploy-config.html">部署推荐配置</a></li>
+            <li><a href="s3.html">对象存储（S3 兼容）实施手册</a></li>
+            <li><a class="is-active" aria-current="page" href="im.html">IM 接入手册（钉钉 / 飞书）</a></li>
+            <li><a href="capability-import.html">AI 能力包导入实施手册</a></li>
+            <li><a href="config-templates.html">部署配置模板</a></li>
+          </ul>
+        </div>
+      </nav>
+        </aside>
+        <div class="docs-backdrop" id="docsBackdrop"></div>
+
+        <article class="docs-article">
+          <header class="docs-article-head">
+            <div class="docs-article-meta">
+              <span class="doc-badge ed-enterprise">企业版</span>
+              <span class="docs-cat-pill">部署实施</span>
+            </div>
+            <h1>IM 接入手册（钉钉 / 飞书）</h1>
+            <p class="docs-article-desc">把钉钉、飞书或企业微信接入为 ET-AI 客户端，含前提、配置、验证与排障。</p>
+            <div class="docs-article-actions">
+              <button class="docs-menu-btn" type="button" id="docsMenuToggle" aria-controls="docsSidebar" aria-expanded="false">☰ 文档目录</button>
+              <a class="docs-dl" href="src/im.md" download>下载 Markdown</a>
+            </div>
+          </header>
+
+          <div class="docs-content">
+<p>把钉钉 / 飞书作为 ET-AI 的客户端接入：员工在自己的 IM 里对着智能体说话，智能体通过 MCP 调用 ET-AI 的能力查数据、办事情。</p>
+<p><strong>本文自包含</strong>：前提条件 → 平台配置 → 验证 → 排障，按顺序做完即可完成接入，不需要先读其他文档。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>平台</th>
+<th>状态</th>
+<th>身份头</th>
+<th>映射字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>钉钉</td>
+<td>✅ 生产已验证（2026-11）</td>
+<td><code>X-Dingtalk-User-Id</code></td>
+<td>手机号</td>
+</tr>
+<tr>
+<td>飞书（aily / 豆包工作伙伴）</td>
+<td>🔧 代码已实现；<strong>平台侧灰度中</strong>，入口待确认</td>
+<td><code>x-aily-email</code></td>
+<td>邮箱</td>
+</tr>
+<tr>
+<td>企业微信</td>
+<td>🔧 代码已实现；需<strong>已认证企业 + 企业主体备案域名</strong></td>
+<td><code>X-WeCom-User-Id</code></td>
+<td>成员账号</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="_1">零、前提条件</h2>
+<p>接入前先确认这四项，缺任何一项后面都会卡住。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>条件</th>
+<th>怎么确认</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ET-AI 已部署，MCP 端点可达</td>
+<td><code>curl -s -o /dev/null -w "%{http_code}" -X POST https://&lt;你的域名&gt;/pm/mcp -H "Content-Type: application/json" -H "X-ET-AI-MCP: 1" -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code> — 期望 200</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>系统集成里已配好该平台</strong></td>
+<td>ET-AI 后台 → 系统集成 → 钉钉 / 飞书，填好应用 Key 与 Secret</td>
+</tr>
+<tr>
+<td>3</td>
+<td>有一个能登录平台管理后台的账号</td>
+<td>钉钉需企业管理员或已授权者；飞书需应用管理员</td>
+</tr>
+<tr>
+<td>4</td>
+<td>使用者的身份能在 ET-AI 里找到</td>
+<td>钉钉：<code>pm_user</code> 有对应<strong>手机号</strong>；飞书：<code>pm_user</code> 有对应<strong>邮箱</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>第 1 条的 <code>X-ET-AI-MCP</code> 标记头是硬要求，缺了直接返回 400。第 4 条是映射的关键——对不上就认不出人，后面所有配置都白做。</p>
+</blockquote>
+<hr />
+<h2 id="_2">一、先明确能力边界</h2>
+<p>接入前必须和业务方对齐，否则会做出一堆用不上的预期。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>诉求</th>
+<th>是否成立</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>员工在 IM 里问 ET-AI，AI 查数据/办事情</td>
+<td>✅</td>
+<td>本文的目的</td>
+</tr>
+<tr>
+<td>每个员工以<strong>自己的权限</strong>查数据</td>
+<td>✅</td>
+<td>靠 IM 传入的用户身份映射到 <code>pm_user</code></td>
+</tr>
+<tr>
+<td>AI 主动给员工发 IM 消息</td>
+<td>⚠️</td>
+<td>不走这条链路，用现有的 <code>message_send</code> 工具</td>
+</tr>
+<tr>
+<td>读员工和别人的聊天记录</td>
+<td>❌</td>
+<td>平台不开放，任何声称能做的方案都是逆向协议</td>
+</tr>
+<tr>
+<td>把 AI 拉进群</td>
+<td>❌</td>
+<td>智能体只能一对一</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="_3">二、整体链路</h2>
+<div class="codehilite"><pre><span></span><code>员工在 IM 里对智能体说话
+   │
+   ▼
+IM 智能体（IM 平台当"大脑"：决定调哪个工具、怎么组织多轮）
+   │  MCP over Streamable HTTP
+   ▼
+ET-AI  /pm/mcp
+   │  ① 校验连接凭据（ET-AI-IM-SECRET）
+   │  ② 取平台注入的用户身份 → 映射 pm_user
+   │  ③ 以该用户身份签发 JWT
+   ▼
+业务系统 API（权限校验在这里，与网页端完全一致）
+</code></pre></div>
+
+<p><strong>关键分工</strong>：IM 平台负责理解意图和组织对话，ET-AI 只提供能力与数据。人设、提示词、选模型都在平台侧；ET-AI 不参与决策，也不划分权限——权限完全由业务 API 按当前用户判定。</p>
+<hr />
+<h2 id="_4">三、认证模型：两层</h2>
+<p>只认用户身份头是不够的。端点公网可达，任何人都能自己伪造一个用户 ID 冒充别人。所以必须两层都过：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>层</th>
+<th>头</th>
+<th>作用</th>
+<th>谁提供</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连接级</td>
+<td><code>ET-AI-IM-SECRET</code></td>
+<td>证明请求来自本企业配置的客户端</td>
+<td>管理员手填（由应用 Secret 派生）</td>
+</tr>
+<tr>
+<td>用户级</td>
+<td>各平台自己的身份头</td>
+<td>说明"当前是谁"</td>
+<td>平台自动注入，模型改不到</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>不要直接把应用 Secret 填进平台配置。</strong> 它是换取企业 access_token 的万能钥匙，填进去等于多复制一份，还会暴露给配智能体的运营人员。用派生值见 4.1。</p>
+</blockquote>
+<h3 id="_5">连接密钥怎么算</h3>
+<p><code>ET-AI-IM-SECRET</code> = <code>HMAC-SHA256(&lt;应用Secret&gt;, "et-ai-mcp")</code>，小写十六进制。</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s1">'et-ai-mcp'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>dgst<span class="w"> </span>-sha256<span class="w"> </span>-hmac<span class="w"> </span><span class="s1">'&lt;应用Secret&gt;'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $2}'</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">hmac</span><span class="o">,</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="n">hmac</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="sa">b</span><span class="s1">'&lt;应用Secret&gt;'</span><span class="p">,</span> <span class="sa">b</span><span class="s1">'et-ai-mcp'</span><span class="p">,</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="k">new</span><span class="w"> </span><span class="n">HmacUtils</span><span class="p">(</span><span class="n">HmacAlgorithms</span><span class="p">.</span><span class="na">HMAC_SHA_256</span><span class="p">,</span><span class="w"> </span><span class="n">appSecret</span><span class="p">).</span><span class="na">hmacHex</span><span class="p">(</span><span class="s">"et-ai-mcp"</span><span class="p">)</span>
+</code></pre></div>
+
+<ul>
+<li>换应用 Secret 后必须重算并回填</li>
+<li>泄漏了也<strong>反推不出</strong>应用 Secret</li>
+<li>ET-AI 侧用常量时间比较，无需额外交互</li>
+</ul>
+<hr />
+<h2 id="_6">四、平台配置</h2>
+<h3 id="40">4.0 后台入口</h3>
+<p><strong>钉钉</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>后台</th>
+<th>地址</th>
+<th>用来做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEAP 开发后台</td>
+<td><a href="https://deap.dingtalk.com">https://deap.dingtalk.com</a></td>
+<td>建 MCP 服务、建智能体、挂技能</td>
+</tr>
+<tr>
+<td>开放平台开发者后台</td>
+<td><a href="https://open-dev.dingtalk.com">https://open-dev.dingtalk.com</a></td>
+<td>权限管理、可见范围、凭证（appKey/appSecret）</td>
+</tr>
+<tr>
+<td>钉钉管理后台</td>
+<td><a href="https://oa.dingtalk.com">https://oa.dingtalk.com</a></td>
+<td>分配子管理员、给运营人员开 DEAP 权限</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>建 MCP 和智能体在 <strong>DEAP</strong>；配通讯录权限和拿密钥在 <strong>开放平台</strong>。两个后台容易混。</p>
+</blockquote>
+<p><strong>飞书</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>后台</th>
+<th>地址</th>
+<th>用来做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>企业内部 MCP 服务管理</td>
+<td><code>https://&lt;企业域名&gt;.feishu.cn/ai/mcpservers</code></td>
+<td>注册企业内部 MCP 服务</td>
+</tr>
+<tr>
+<td>飞书开放平台开发者后台</td>
+<td><a href="https://open.feishu.cn/app">https://open.feishu.cn/app</a></td>
+<td>应用凭证（App ID / App Secret）、权限</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong><code>&lt;企业域名&gt;</code> 怎么找</strong>：登录飞书网页版，地址栏 <code>https://xxxx.feishu.cn/...</code> 里的 <code>xxxx</code> 就是。示例：<code>https://yourcompany.feishu.cn</code> → 企业域名是 <code>yourcompany</code>。
+也可以在管理后台「企业设置 → 企业信息 → 企业信息管理」里看「企业域名」一栏（需<strong>超级管理员</strong>或拥有「企业信息管理」权限）。
+拿不到就让 IT / 管理员提供，不要猜。</p>
+<p>飞书的 AI 助手几经改名（飞书 Aily → aily 工作助手 → 豆包工作伙伴），不同版本入口位置不一样。<strong><code>aily.feishu.cn</code> 是帮助文档站，不是控制台</strong>，别在那儿找。
+找不到「MCP 服务管理」时，从飞书客户端 AI 对话输入框的「+」→「工具」→「工具管理」→「新建工具」→「自定义工具」进。</p>
+</blockquote>
+<h3 id="41">4.1 钉钉接入</h3>
+<p><strong>① 建 MCP 服务</strong></p>
+<p><a href="https://deap.dingtalk.com">https://deap.dingtalk.com</a> → 开发模式 → MCP → 自定义 MCP → 新建</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>类型</td>
+<td><strong>Streamable HTTP</strong>（不支持 Stdio）</td>
+</tr>
+<tr>
+<td>HTTP URL</td>
+<td><code>https://&lt;你的域名&gt;/pm/mcp</code></td>
+</tr>
+<tr>
+<td>鉴权方式</td>
+<td><strong>API-Key 认证</strong>（不要选 OAuth，ET-AI 未实现 OAuth 授权端点）</td>
+</tr>
+</tbody>
+</table></div>
+<p>请求头：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X-ET-AI-MCP</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>ET-AI-IM-SECRET</code></td>
+<td>见第三节</td>
+</tr>
+</tbody>
+</table></div>
+<p>填完点「MCP 检测」，通过后右侧会列出工具。</p>
+<p><strong>② 建智能体并挂载</strong></p>
+<p><a href="https://deap.dingtalk.com">https://deap.dingtalk.com</a> → 智能体 → 新建或打开 → 技能里添加刚建的 MCP → 保存</p>
+<blockquote>
+<p>只建 MCP 不挂智能体，永远走不到真实对话——日志表现为只有 <code>initialize</code> + <code>tools/list</code>，没有 <code>tools/call</code>。</p>
+</blockquote>
+<p><strong>③ 开通讯录权限</strong></p>
+<p><a href="https://open-dev.dingtalk.com">https://open-dev.dingtalk.com</a> → 应用开发 → 企业内部应用 → 你的应用 → 权限管理</p>
+<ol>
+<li>授权 <strong>「通讯录用户信息读权限」</strong></li>
+<li><strong>「通讯录权限范围 / 可见范围」必须覆盖所有使用者</strong></li>
+</ol>
+<p>第 2 条最容易漏。漏了的表现是：<strong>调试页面能通、真实用户不通</strong>（调试跑的是开发者本人）。</p>
+<p><strong>钉钉自动注入的头</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>头</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X-Dingtalk-User-Id</code></td>
+<td>成员 userid（企业内唯一）</td>
+</tr>
+<tr>
+<td><code>X-Dingtalk-Corp-Id</code></td>
+<td>企业 ID，用于定位公司</td>
+</tr>
+<tr>
+<td><code>X-Dingtalk-Agent-Uuid</code> / <code>X-Dingtalk-Session-Id</code></td>
+<td>智能体 / 会话</td>
+</tr>
+<tr>
+<td><code>X-Dingtalk-User-Job-Number</code></td>
+<td>工号，<strong>实测可能为空，不要依赖</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42">4.2 飞书接入</h3>
+<blockquote>
+<p><strong>⚠️ 先确认飞书这侧开没开。</strong>
+截至 2026-11，飞书的 MCP 相关能力（智能伙伴、远程 MCP 配置平台、MCP 市场）处于<strong>灰度 / 内测</strong>阶段，不同企业、不同批次能看到的入口不一样，<strong>公开资料里没有稳定的自助入口</strong>。
+这和"企业认证"无关——飞书不要求认证才能用 MCP，是功能放量没到。<strong>入口进不去时，改 ET-AI 代码没有意义。</strong></p>
+</blockquote>
+<p><strong>① 确认入口对你是否开放</strong></p>
+<p>按顺序试，哪一步能打开就从哪继续：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>试什么</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>https://&lt;企业域名&gt;.feishu.cn/ai/mcpservers</code></td>
+<td>打不开多半是未放量或非管理员</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://open.feishu.cn/page/mcp">https://open.feishu.cn/page/mcp</a>（远程 MCP 配置平台）</td>
+<td>官方标注「内测中」，打不开属正常</td>
+</tr>
+<tr>
+<td>3</td>
+<td>飞书客户端 AI 对话输入框 →「+」→「工具」→「工具管理」</td>
+<td>新版入口，随版本变化</td>
+</tr>
+<tr>
+<td>4</td>
+<td>都不行</td>
+<td>找飞书销售 / 效能顾问确认灰度批次，或走开放平台文档页右下角「联系技术支持」</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><code>&lt;企业域名&gt;</code> 就是飞书地址栏里的那一段：<code>https://yourcompany.feishu.cn</code> → <code>yourcompany</code>。查看方式见 4.0。
+<code>aily.feishu.cn</code> 是<strong>帮助文档站</strong>，不是控制台，别在那儿找。
+产品几经改名（飞书 Aily → aily 工作助手 → 豆包工作伙伴 → 智能体平台），菜单位置随版本漂移。</p>
+</blockquote>
+<p><strong>② 注册自定义 MCP 服务</strong>（入口打通后再做）</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>请求地址</td>
+<td><code>https://&lt;你的域名&gt;/pm/mcp</code></td>
+</tr>
+<tr>
+<td>Endpoint 类型</td>
+<td><strong>Streamable HTTP</strong>（部分版本显示为 <code>HTTPStreaming</code>，选这个才连得上）</td>
+</tr>
+<tr>
+<td>请求头</td>
+<td><code>X-ET-AI-MCP: 1</code>、<code>ET-AI-IM-SECRET: &lt;派生值&gt;</code>（都选「固定值」）</td>
+</tr>
+<tr>
+<td>可用范围</td>
+<td>自己 / 指定成员 / 全员</td>
+</tr>
+</tbody>
+</table></div>
+<p>请求头 + 请求参数合计上限 100 个、总体积 64KB，我们只用两个，够。</p>
+<p><strong>③ 挂到智能体</strong></p>
+<p>在该智能体的 MCP 服务面板里「添加」刚注册的服务，然后发布/调试。</p>
+<p><strong>④ 应用凭证</strong></p>
+<p><a href="https://open.feishu.cn/app">https://open.feishu.cn/app</a> → 你的应用 → 凭证与基础信息，取 <strong>App Secret</strong> 用于派生连接密钥。</p>
+<p><strong>飞书自动注入的头</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>头</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x-aily-email</code></td>
+<td>当前用户邮箱（<strong>ET-AI 用它做映射</strong>）</td>
+</tr>
+<tr>
+<td><code>x-aily-user</code></td>
+<td>飞书 user_id（仅用于日志定位）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>这两个头由飞书自动注入，<strong>不要把它们配成本服务的固定值</strong>——那样就失去身份透传的意义了。</p>
+<p><strong>联调第一步先验证头</strong>：飞书不同版本注入的头可能不同。把 MCP 地址临时指向 <code>ppm2025/mcp-probe/</code>，让智能体调一次 <code>echo_probe</code>，看日志里到底有没有 <code>x-aily-email</code>。确认后再切回正式地址。</p>
+<p>官方建议单次对话启用的 MCP 服务不超过 5 个，避免调度不准。我们只挂一个，不受影响。</p>
+</blockquote>
+<h3 id="43">4.3 企业微信接入</h3>
+<blockquote>
+<p><strong>⚠️ 前置比前两个平台硬。</strong>
+企微只在插件 URL 属于<strong>企业域名（可信域名）</strong>时才注入 <code>X-WeCom-User-Id</code>。而可信域名要求：
+<strong>ICP 备案 + 备案主体与企业微信认证主体一致</strong>（个人备案无效），且<strong>未认证企业无法配置</strong>。
+两条不满足 → 拿不到用户身份 → 只能以单一身份运行，<strong>没有做的价值</strong>。</p>
+</blockquote>
+<p><strong>① 确认资质</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>不满足的后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>企业微信是否已<strong>认证</strong>？</td>
+<td>未认证 → 配不了可信域名 → 无身份头</td>
+</tr>
+<tr>
+<td>有没有<strong>企业主体备案</strong>的域名？</td>
+<td>个人备案或没域名 → 同上</td>
+</tr>
+</tbody>
+</table></div>
+<p>注意：域名<strong>必须是客户自己的</strong>，不能使用平台默认域名。</p>
+<p><strong>② 配置可信域名</strong></p>
+<p>企微后台 → 安全与管理 → 管理工具 → 智能机器人 → 管理 → API 模式管理 → 配置可信域名</p>
+<ul>
+<li>填<strong>根域名</strong>，不带协议头、不带路径，不支持 IP 和泛域名</li>
+<li>带端口则端口也要登记</li>
+<li>需在域名根目录放 <code>WW_verify_xxx.txt</code> 完成归属校验</li>
+</ul>
+<p><strong>③ 建插件</strong></p>
+<p>智能机器人 → 插件 → 类型选 <strong>MCP</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>插件 URL</td>
+<td><code>https://&lt;你的域名&gt;/pm/mcp</code>（须公网可达）</td>
+</tr>
+<tr>
+<td>传输协议</td>
+<td><strong>Streamable HTTP</strong></td>
+</tr>
+<tr>
+<td>授权方式</td>
+<td>API Key / Service Token（Header 或 Query）</td>
+</tr>
+<tr>
+<td>请求头</td>
+<td><code>X-ET-AI-MCP: 1</code>、<code>ET-AI-IM-SECRET: &lt;派生值&gt;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>配置后会<strong>自动拉取 tool list</strong>，无需手工逐个添加工具。</p>
+<p><strong>企微自动注入的头</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>头</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X-WeCom-User-Id</code></td>
+<td>通讯录「成员账号」（如 <code>E001827</code>），<strong>不是</strong> CorpId / 手机号 / UnionId</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>管理员配的 <code>Authorization</code> 是固定值；<code>X-WeCom-User-Id</code> 必须随成员变化，<strong>不能让人自己填</strong>。
+若链路中间有网关/代理，要确认这个头没被剥离。</p>
+</blockquote>
+<h3 id="44">4.4 映射差异（重要）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>钉钉</th>
+<th>飞书</th>
+<th>企业微信</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户标识</td>
+<td>userid（企业内唯一）</td>
+<td>邮箱</td>
+<td>成员账号（如 E001827）</td>
+</tr>
+<tr>
+<td>定位企业</td>
+<td><code>X-Dingtalk-Corp-Id</code> → 反查 <code>dingCompanyId</code></td>
+<td><strong>无租户标识</strong>，靠密钥</td>
+<td><strong>无租户标识</strong>，靠密钥</td>
+</tr>
+<tr>
+<td>映射路径</td>
+<td>userid → 通讯录 API → 手机号 → <code>pm_user.mobile</code></td>
+<td>邮箱 → <code>pm_user.email</code></td>
+<td>账号名 → 工号 → sourceID（与企微 SSO 同序）</td>
+</tr>
+<tr>
+<td>是否调外部 API</td>
+<td>是（<code>/user/get</code>）</td>
+<td>否</td>
+<td>否</td>
+</tr>
+<tr>
+<td>身份头前置条件</td>
+<td>无</td>
+<td>灰度放量</td>
+<td><strong>已认证企业 + 企业主体备案域名</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>飞书没有租户标识，所以是反过来做的：<strong>按邮箱查出全部候选用户，再逐个公司验证连接凭据——密钥同时承担了"是哪家企业"的判定</strong>。多公司部署时这也能正确区分。
+应用凭证（App ID / App Secret）在飞书开放平台开发者后台获取后填入系统集成。</p>
+<hr />
+<h2 id="et-ai">五、ET-AI 侧：无需新增配置</h2>
+<p>身份解析全部从现有配置推导，运维不用在 ET-AI 后台加任何字段：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>需要的</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>应用凭据</td>
+<td>系统集成 → 钉钉 / 飞书（<code>st_3partyinterface</code>，公司级）</td>
+</tr>
+<tr>
+<td>企业定位</td>
+<td>钉钉：corpId 反查；飞书：连接密钥反查</td>
+</tr>
+<tr>
+<td>用户映射</td>
+<td>钉钉走手机号，飞书走邮箱</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>行为说明</strong>：</p>
+<ul>
+<li><strong>握手阶段无身份要放行</strong>：<code>initialize</code> / <code>tools/list</code> 不带身份，<code>tools/call</code> 必须有。否则要么平台同步不到工具，要么匿名能调工具。</li>
+<li><strong>缓存 30 分钟</strong>：不缓存的话每次工具调用都要查人，钉钉还会撞通讯录限频。</li>
+<li><strong>负缓存 5 分钟</strong>：匹配不到企业的 corpId，避免被反复扫描时每次都遍历全部公司。</li>
+<li><strong>钉钉客户端不启 SSE 心跳</strong>：钉钉同步完工具列表就关流，心跳 30 秒后才第一次触发，必然写失败并产生 ERROR 噪音。其他客户端保持心跳。</li>
+</ul>
+<hr />
+<h2 id="_7">六、验证</h2>
+<h3 id="61">6.1 分两层验</h3>
+<p><strong>第一步：用户能不能被认出来</strong>（不依赖 IM 对话）</p>
+<p>用探针（钉钉）：</p>
+<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>mcp_probe_server.py<span class="w"> </span>--lookup-userid<span class="w"> </span>&lt;钉钉userid&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--ding-app-key<span class="w"> </span>&lt;appKey&gt;<span class="w"> </span>--ding-app-secret<span class="w"> </span>&lt;appSecret&gt;
+</code></pre></div>
+
+<ul>
+<li><code>✓ 查到用户</code> + 有手机号 → 映射链路通</li>
+<li><code>errcode=50002</code> → 可见范围没覆盖这个人</li>
+<li>手机号为空 → 该员工通讯录没填手机号，无法映射</li>
+</ul>
+<p><strong>第二步：整条链路</strong></p>
+<p>在 IM 里对智能体说一句话让它查数据，看 ET-AI 日志：</p>
+<div class="codehilite"><pre><span></span><code>[MCP] 匿名请求放行（握手阶段）                                    ← 握手通过
+[MCP] IM 身份认证成功 platform=dingtalk userId=1024 companyId=1000   ← 认证成功
+</code></pre></div>
+
+<h3 id="62">6.2 抓请求用探针</h3>
+<p>怀疑平台到底发了什么头时，把 MCP 配置的 URL 临时指向探针，看 <code>mcp_probe.log</code>。探针会记录全部请求头和 <code>tools/call</code> 的 <code>arguments</code>，并把疑似身份/凭据的头单独标出。</p>
+<hr />
+<h2 id="_8">七、排查手册</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象 / 日志</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Missing required header: X-ET-AI-MCP</code></td>
+<td>少配了标记头</td>
+<td>加 <code>X-ET-AI-MCP: 1</code></td>
+</tr>
+<tr>
+<td><code>[IM身份-钉钉] corpId=… 未匹配到任何企业的钉钉配置</code></td>
+<td>配置里的「企业 ID」与实际 corpId 不一致</td>
+<td>核对系统集成 → 钉钉</td>
+</tr>
+<tr>
+<td><code>[IM身份-飞书] 邮箱 … 没有一家企业的飞书密钥匹配</code></td>
+<td>App Secret 对不上，或该项目没配飞书</td>
+<td>重算密钥；检查系统集成 → 飞书</td>
+</tr>
+<tr>
+<td><strong>飞书后台找不到 MCP 入口</strong></td>
+<td>飞书该能力仍在灰度，未对贵司放量——<strong>与认证无关</strong></td>
+<td>按 4.2 ① 逐个试；都不行找飞书销售/效能顾问确认批次</td>
+</tr>
+<tr>
+<td><strong>企微请求里没有 <code>X-WeCom-User-Id</code></strong></td>
+<td>插件 URL 不在「企业可信域名」下：未认证，或域名未登记/备案主体不符</td>
+<td>见 4.3 ①；这通常不是代码问题</td>
+</tr>
+<tr>
+<td><code>校验未通过</code></td>
+<td>密钥不是按当前 Secret 算的</td>
+<td>按第三节重算并回填</td>
+</tr>
+<tr>
+<td><code>errcode=50002 请求的员工userid不在授权范围内</code></td>
+<td>应用通讯录可见范围没覆盖该员工</td>
+<td>调整可见范围</td>
+</tr>
+<tr>
+<td><code>钉钉用户 xxx 没有手机号</code></td>
+<td>员工通讯录未填手机号</td>
+<td>补录，或改用其他映射字段</td>
+</tr>
+<tr>
+<td><code>手机号 138**** 在企业 x 下没有对应用户</code></td>
+<td><code>pm_user.mobile</code> 对不上</td>
+<td>数据问题</td>
+</tr>
+<tr>
+<td><code>匿名 tools/call 被拒绝</code></td>
+<td>调工具时没带用户身份</td>
+<td>用探针抓，看平台有没有注入身份头</td>
+</tr>
+<tr>
+<td>调试页通、正式环境不通</td>
+<td>调试用的是开发者身份</td>
+<td>见 <code>50002</code></td>
+</tr>
+<tr>
+<td>创建 MCP 服务时后端 500</td>
+<td>平台侧异常，与 ET-AI 无关</td>
+<td>看响应头 traceid 提工单；换名称/补全必填项重试</td>
+</tr>
+<tr>
+<td>日志刷 <code>你的主机中的软件中止了一个已建立的连接</code></td>
+<td>SSE 心跳写已关闭的连接</td>
+<td>已对钉钉关闭心跳；若复现，检查 <code>isDingTalkClient</code> 判定</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>经反向代理后头名会被规范化（<code>X-DingTalk-UserId</code> → <code>X-Dingtalk-Userid</code>）。HTTP 头本身大小写不敏感，<code>request.getHeader()</code> 取值没问题；但<strong>别用字符串 <code>equals</code> 比对头名</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="_9">八、已知限制</h2>
+<ol>
+<li><strong>只在工具调用时传用户身份。</strong> 后台同步工具列表（<code>initialize</code> / <code>tools/list</code>）不带用户，属正常。</li>
+<li><strong>一个企业一份应用配置。</strong> 多公司部署时按连接密钥或 corpId 反查。</li>
+<li><strong>会话由 IM 平台维护。</strong> ET-AI 每次 <code>tools/call</code> 都是独立请求，不承担多轮对话状态。</li>
+<li><strong>钉钉工号可能为空</strong>，映射只走手机号；飞书同理只走邮箱。</li>
+<li><strong>一个企业只保留一条 MCP 配置</strong>，避免"改了配置但请求里还是旧值"这类排查陷阱。</li>
+<li><strong>钉钉只走 tools 通道。</strong> 不调 <code>resources/*</code>、<code>prompts/*</code>，所以通过 prompt 下发的完整用法说明（三层漏斗等）到不了模型，模型只能靠工具描述推断。简单查询无影响；复杂任务可能走弯路。改进方案待定（等微信接入后统一考虑）。</li>
+</ol>
+<hr />
+<h2 id="_10">九、变更记录</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>变更</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-11</td>
+<td>钉钉首次落地；身份走请求头，映射走手机号；握手放行 + <code>tools/call</code> 强校验；钉钉跳过 SSE 心跳</td>
+</tr>
+<tr>
+<td>2026-11</td>
+<td>新增飞书实现：邮箱映射，连接密钥兼作企业判定；连接密钥算法抽到 <code>ImConnectionSecret</code> 共用</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="_11">延伸阅读</h2>
+<p>接入做完之后，员工怎么用、能问哪些问题、支持哪些业务场景，见 <a href="./mcp-full.html">MCP 接入指南（完整版）</a>。</p>
+<p>本文不依赖它——先完成接入、再交付使用说明，两个阶段分开。</p>
+          </div>
+
+          <nav class="docs-pager-nav" aria-label="上下篇">
+            <a class="docs-pager prev" href="s3.html"><span>上一篇</span><strong>对象存储（S3 兼容）实施手册</strong></a>
+            <a class="docs-pager next" href="capability-import.html"><span>下一篇</span><strong>AI 能力包导入实施手册</strong></a>
+          </nav>
+        </article>
+
+      <aside class="docs-toc" aria-label="本页目录">
+        <div class="docs-toc-title">本页目录</div>
+        <ul class="docs-toc-list"><li><a href="#_1">零、前提条件</a></li><li><a href="#_2">一、先明确能力边界</a></li><li><a href="#_3">二、整体链路</a></li><li><a href="#_4">三、认证模型：两层</a><ul class="docs-toc-list"><li><a href="#_5">连接密钥怎么算</a></li></ul></li><li><a href="#_6">四、平台配置</a><ul class="docs-toc-list"><li><a href="#40">4.0 后台入口</a></li><li><a href="#41">4.1 钉钉接入</a></li><li><a href="#42">4.2 飞书接入</a></li><li><a href="#43">4.3 企业微信接入</a></li><li><a href="#44">4.4 映射差异（重要）</a></li></ul></li><li><a href="#et-ai">五、ET-AI 侧：无需新增配置</a></li><li><a href="#_7">六、验证</a><ul class="docs-toc-list"><li><a href="#61">6.1 分两层验</a></li><li><a href="#62">6.2 抓请求用探针</a></li></ul></li><li><a href="#_8">七、排查手册</a></li><li><a href="#_9">八、已知限制</a></li><li><a href="#_10">九、变更记录</a></li><li><a href="#_11">延伸阅读</a></li></ul>
+      </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="index.html">文档中心</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="docs.js?v=20261223c" defer></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>
