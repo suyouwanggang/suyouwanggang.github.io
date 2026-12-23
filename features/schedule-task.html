@@ -10,7 +10,7 @@
   <meta property="og:type" content="article">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../feature.css?v=20261223">
+  <link rel="stylesheet" href="../feature.css?v=20261223b">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -85,11 +85,12 @@
           
       <figure class="shot-card shot-carousel" data-shot-carousel tabindex="0" aria-label="特性截图轮播">
         <div class="shot-window">
-          <div class="shot-bar" aria-hidden="true">
+          <div class="shot-bar">
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
             <span class="shot-url" data-shot-url>灵犀 · 管理后台 / 定时任务</span>
             <span class="shot-tag" data-shot-tag>真实界面</span>
             <span class="shot-count" data-shot-count aria-hidden="true">1 / 4</span>
+            <button class="shot-zoom" type="button" data-shot-zoom aria-label="查看大图">查看大图</button>
           </div>
           <div class="shot-viewport">
             <div class="shot-slide is-active" data-shot-slide data-url="灵犀 · 管理后台 / 定时任务" data-tag="真实界面" data-title="定时任务列表" data-caption="列表展示任务名称、执行内容、执行周期、下次执行、上次执行与状态，支持搜索与新建定时任务。"><img src="../assets/screens/schedule-list.webp" width="1440" height="900" alt="灵犀管理后台定时任务列表：我的待办巡检、AI 报告、我的空间数据每日导出，展示执行内容、执行周期、下次执行与上次结果" loading="eager" decoding="async"></div>
@@ -108,6 +109,16 @@
             <button class="shot-thumb" type="button" data-shot-index="3" aria-label="查看第 4 张：AI 任务 · 自动化任务"><img src="../assets/screens/schedule-ai-tasks.webp" alt="" loading="lazy" decoding="async"></button>
         </div>
       </figure>
+    
+    <div class="shot-lightbox" data-shot-lightbox hidden role="dialog" aria-modal="true" aria-label="查看大图">
+      <button class="shot-lb-btn shot-lb-close" type="button" data-lb-close aria-label="关闭大图"><span aria-hidden="true">×</span></button>
+      <button class="shot-lb-btn shot-lb-arrow prev" type="button" data-lb-prev aria-label="上一张"><span aria-hidden="true">‹</span></button>
+      <button class="shot-lb-btn shot-lb-arrow next" type="button" data-lb-next aria-label="下一张"><span aria-hidden="true">›</span></button>
+      <figure class="shot-lb-figure">
+        <img class="shot-lb-img" data-lb-img src="../assets/screens/schedule-list.webp" alt="" decoding="async">
+        <figcaption class="shot-lb-cap"><strong data-lb-title></strong><span data-lb-caption></span><em data-lb-count></em></figcaption>
+      </figure>
+    </div>
     
           <div class="doc" id="doc">
             <section class="doc-section" id="use-case"><h2>适用场景</h2><ul class="doc-list"><li>每天或每周生成固定格式的日报、周报、汇总材料。</li><li>周期性巡检：检查项目风险、待办、数据异常或文件状态。</li><li>定期整理资料、归档文件、更新固定文档。</li><li>把已经跑通的 Skill 或流程变成稳定的周期任务。</li></ul></section><section class="doc-section" id="fields"><h2>任务列表里的信息</h2><dl class="doc-kv"><div><dt>任务名称</dt><dd>任务的短名称，便于在列表中识别。</dd></div><div><dt>执行内容</dt><dd>任务要做什么的一句话描述或具体指令。</dd></div><div><dt>执行周期</dt><dd>任务的触发周期，决定下次执行时间。</dd></div><div><dt>下次执行</dt><dd>按当前周期计算出的下一次触发时间。</dd></div><div><dt>上次执行</dt><dd>最近一次运行时间，用来判断是否按预期执行。</dd></div><div><dt>执行结果</dt><dd>最近一次运行的结果或状态摘要。</dd></div><div><dt>状态</dt><dd>任务当前是否启用。</dd></div></dl></section><section class="doc-section" id="how-to"><h2>新建定时任务</h2><ol class="doc-steps"><li><strong>进入页面</strong>打开「管理后台 → 定时任务」。</li><li><strong>新建任务</strong>点击「新建定时任务」，填写任务名称。</li><li><strong>描述任务</strong>写清执行内容：要处理什么、输出什么、有哪些限制。</li><li><strong>绑定能力</strong>选择或填写能力编码，让任务知道调用哪个已注册能力或 Skill。</li><li><strong>设置周期</strong>配置执行周期，保存后确认任务状态为启用。</li><li><strong>观察结果</strong>在列表中查看下次执行、上次执行与执行结果；异常时到监控与审计排查。</li></ol></section><section class="doc-section" id="notes"><h2>注意事项</h2><div class="doc-callout"><p><strong>先配好模型。</strong>定时任务依赖可用模型；没有配置模型时任务无法正常完成，请先在「模型接入」完成配置。</p><p><strong>本机需要运行。</strong>个人版是本地服务，进程退出或电脑休眠时任务不会触发；需要稳定运行请保持进程存活。</p><p><strong>授权要覆盖定时任务。</strong>随包试用授权包含 <code>schedule</code> 能力；替换授权时注意保留对应特性。</p></div><ul class="doc-list"><li>执行内容尽量写具体，避免依赖运行时的临时上下文。</li><li>有副作用的周期任务要确认影响范围，避免重复写入。</li><li>首次创建后先手动验证流程，再交给周期执行。</li></ul></section>
@@ -208,7 +219,8 @@
   <script>
   (function () {
     var root = document.querySelector("[data-shot-carousel]");
-    if (!root || !root.classList.contains("shot-carousel")) return;
+    if (!root) return;
+    var multi = root.classList.contains("shot-carousel");
     var slides = Array.prototype.slice.call(root.querySelectorAll("[data-shot-slide]"));
     var thumbs = Array.prototype.slice.call(root.querySelectorAll(".shot-thumb"));
     var urlEl = root.querySelector("[data-shot-url]");
@@ -220,6 +232,7 @@
     var viewport = root.querySelector(".shot-viewport");
     var cur = 0;
     function show(n) {
+      if (!multi || !slides.length) return;
       cur = (n + slides.length) % slides.length;
       slides.forEach(function (s, i) { s.classList.toggle("is-active", i === cur); });
       thumbs.forEach(function (t, i) {
@@ -241,28 +254,105 @@
         capEl.appendChild(sp);
       }
     }
-    if (prev) prev.addEventListener("click", function () { show(cur - 1); });
-    if (next) next.addEventListener("click", function () { show(cur + 1); });
-    thumbs.forEach(function (t) {
-      t.addEventListener("click", function () { show(Number(t.getAttribute("data-shot-index"))); });
+    if (multi) {
+      if (prev) prev.addEventListener("click", function () { show(cur - 1); });
+      if (next) next.addEventListener("click", function () { show(cur + 1); });
+      thumbs.forEach(function (t) {
+        t.addEventListener("click", function () { show(Number(t.getAttribute("data-shot-index"))); });
+      });
+      root.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+      });
+      var sx = null, sy = null;
+      if (viewport) {
+        viewport.addEventListener("touchstart", function (e) {
+          if (e.touches.length !== 1) return;
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+        }, { passive: true });
+        viewport.addEventListener("touchend", function (e) {
+          if (sx === null) return;
+          var dx = e.changedTouches[0].clientX - sx;
+          var dy = e.changedTouches[0].clientY - sy;
+          sx = null; sy = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+      }
+    }
+    var lb = document.querySelector("[data-shot-lightbox]");
+    if (!lb) return;
+    var lbImg = lb.querySelector("[data-lb-img]");
+    var lbTitle = lb.querySelector("[data-lb-title]");
+    var lbCaption = lb.querySelector("[data-lb-caption]");
+    var lbCount = lb.querySelector("[data-lb-count]");
+    var lbIndex = 0, lastFocus = null;
+    function renderLb() {
+      var s = slides[lbIndex];
+      if (!s) return;
+      var im = s.querySelector("img");
+      if (im) {
+        lbImg.src = im.getAttribute("src");
+        lbImg.alt = im.getAttribute("alt") || "";
+      }
+      if (lbTitle) lbTitle.textContent = s.getAttribute("data-title") || "";
+      if (lbCaption) lbCaption.textContent = s.getAttribute("data-caption") || "";
+      if (lbCount) lbCount.textContent = slides.length > 1 ? (lbIndex + 1) + " / " + slides.length : "";
+    }
+    function openLb() {
+      lbIndex = cur;
+      renderLb();
+      lastFocus = document.activeElement;
+      lb.hidden = false;
+      document.body.classList.add("shot-lb-open");
+      var cb = lb.querySelector("[data-lb-close]");
+      if (cb) cb.focus();
+    }
+    function closeLb() {
+      if (lb.hidden) return;
+      lb.hidden = true;
+      document.body.classList.remove("shot-lb-open");
+      if (multi) show(lbIndex);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function stepLb(d) {
+      if (slides.length < 2) return;
+      lbIndex = (lbIndex + d + slides.length) % slides.length;
+      renderLb();
+    }
+    var zoomBtn = root.querySelector("[data-shot-zoom]");
+    if (zoomBtn) zoomBtn.addEventListener("click", openLb);
+    slides.forEach(function (s) {
+      var im = s.querySelector("img");
+      if (im) im.addEventListener("click", function () { if (s.classList.contains("is-active")) openLb(); });
     });
-    root.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
-      else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+    var lbPrev = lb.querySelector("[data-lb-prev]");
+    var lbNext = lb.querySelector("[data-lb-next]");
+    if (lbPrev) lbPrev.addEventListener("click", function () { stepLb(-1); });
+    if (lbNext) lbNext.addEventListener("click", function () { stepLb(1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+    var closeBtn = lb.querySelector("[data-lb-close]");
+    if (closeBtn) closeBtn.addEventListener("click", closeLb);
+    document.addEventListener("keydown", function (e) {
+      if (lb.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); closeLb(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); stepLb(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); stepLb(1); }
     });
-    var sx = null, sy = null;
-    if (viewport) {
-      viewport.addEventListener("touchstart", function (e) {
+    var lx = null, ly = null;
+    var fig = lb.querySelector(".shot-lb-figure");
+    if (fig) {
+      fig.addEventListener("touchstart", function (e) {
         if (e.touches.length !== 1) return;
-        sx = e.touches[0].clientX;
-        sy = e.touches[0].clientY;
+        lx = e.touches[0].clientX;
+        ly = e.touches[0].clientY;
       }, { passive: true });
-      viewport.addEventListener("touchend", function (e) {
-        if (sx === null) return;
-        var dx = e.changedTouches[0].clientX - sx;
-        var dy = e.changedTouches[0].clientY - sy;
-        sx = null; sy = null;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+      fig.addEventListener("touchend", function (e) {
+        if (lx === null) return;
+        var dx = e.changedTouches[0].clientX - lx;
+        var dy = e.changedTouches[0].clientY - ly;
+        lx = null; ly = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) stepLb(dx < 0 ? 1 : -1);
       }, { passive: true });
     }
   })();
