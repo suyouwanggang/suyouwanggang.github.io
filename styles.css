@@ -2425,16 +2425,14 @@ ul, ol {
   gap: 16px;
 }
 
-.feed-card,
-.daily-how {
+.feed-card {
   padding: 22px 22px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background: rgba(13, 20, 38, 0.72);
 }
 
-.feed-card h3,
-.daily-how h3 {
+.feed-card h3 {
   font-size: 0.95rem;
   font-weight: 800;
   margin-bottom: 14px;
@@ -2501,30 +2499,6 @@ ul, ol {
   position: absolute;
   left: 0;
   color: var(--text-dim);
-}
-
-.daily-how ul {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.daily-how li {
-  position: relative;
-  padding-left: 15px;
-  font-size: 0.84rem;
-  color: var(--text-soft);
-}
-
-.daily-how li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--blue);
 }
 
 @media (max-width: 900px) {
