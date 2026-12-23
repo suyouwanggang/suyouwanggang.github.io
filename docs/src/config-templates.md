@@ -100,7 +100,7 @@
 | `ai.search.enabled` | `false`（独立版 `true`） | 联网搜索工具开关 | 通用 |
 | `ai.search.provider` | `tavily`（独立版发布包 `auto`） | 默认服务商编码；`auto` 自动聚合已配凭据的服务商 | 通用 |
 | `ai.search.default-max-results` / `timeout-ms` / `max-retries` | `5` / `15000` / `2` | 返回条数、超时与重试 | 通用 |
-| `ai.search.providers.<编码>.api-key` / `api-keys` / `base-url` / `auth-user` / `auth-password` | 空（独立版发布包全部留空） | 各服务商凭据（`tavily`、`bocha`、`exa`、`deepseek`、`tencent`、`baidu`、`tj`、`github`、`searxng`）；独立版客户在管理页配置 | 通用 |
+| `ai.search.providers.<编码>.api-key` / `api-keys` / `base-url` / `auth-user` / `auth-password` | 空（独立版发布包全部留空） | 各服务商凭据（`tavily`、`bocha`、`exa`、`deepseek`、`tencent`、`baidu`、`tj`、`github`、`searxng`） | 通用 |
 
 ### 4. 模型调用、上下文与快照
 
