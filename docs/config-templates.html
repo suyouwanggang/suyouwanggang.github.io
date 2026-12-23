@@ -532,7 +532,7 @@
 <tr>
 <td><code>ai.search.providers.&lt;编码&gt;.api-key</code> / <code>api-keys</code> / <code>base-url</code> / <code>auth-user</code> / <code>auth-password</code></td>
 <td>空（独立版发布包全部留空）</td>
-<td>各服务商凭据（<code>tavily</code>、<code>bocha</code>、<code>exa</code>、<code>deepseek</code>、<code>tencent</code>、<code>baidu</code>、<code>tj</code>、<code>github</code>、<code>searxng</code></td>
+<td>各服务商凭据（<code>tavily</code>、<code>bocha</code>、<code>exa</code>、<code>deepseek</code>、<code>tencent</code>、<code>baidu</code>、<code>tj</code>、<code>github</code>、<code>searxng</code>）；独立版客户在管理页配置</td>
 <td>通用</td>
 </tr>
 </tbody>
@@ -552,6 +552,12 @@
 <td><code>ai.chat.failover.enabled</code> / <code>max-attempts</code></td>
 <td><code>false</code> / <code>1</code>（独立版 <code>true</code>）</td>
 <td>模型故障转移：拿不到 200 时换同能力模型重试；流式开始后不再换</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.chat.max-tool-rounds</code></td>
+<td><code>80</code></td>
+<td>单次对话工具调用最大轮次（硬上限，范围 <code>1~500</code>，越界回退默认/钳制上限）；复杂工作流可适当调大</td>
 <td>通用</td>
 </tr>
 <tr>
