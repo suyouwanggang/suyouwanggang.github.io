@@ -9,9 +9,9 @@
   <meta property="og:description" content="用一个目录加 plugin.json 扩展工具、拦截器与 API 钩子，支持 Python、Node、Java 三种运行时。">
   <meta property="og:type" content="article">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=20261223f">
-  <link rel="stylesheet" href="pygments.css?v=20261223f">
-  <link rel="stylesheet" href="docs.css?v=20261223f">
+  <link rel="stylesheet" href="../styles.css?v=20261223g">
+  <link rel="stylesheet" href="pygments.css?v=20261223g">
+  <link rel="stylesheet" href="docs.css?v=20261223g">
 </head>
 <body class="docs-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -767,83 +767,13 @@ jar<span class="w"> </span>cf<span class="w"> </span>插件id.jar<span class="w"
 <li>方法必须是 public；参数名依赖 <code>-parameters</code>。</li>
 </ul>
 <h3 id="aichatinterceptor">对话拦截器：AiChatInterceptor</h3>
-<p>实现接口即自动装配（插件加载时注册，无需 @Component）。生命周期（时间序）：</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>阶段</th>
-<th>方法</th>
-<th>典型用途</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>请求开始</td>
-<td><code>onChatStart</code></td>
-<td>初始化、记录开始时间</td>
-</tr>
-<tr>
-<td>每轮开始</td>
-<td><code>onRoundStart</code></td>
-<td>改本轮 <code>AiRequestInput</code>（messages / tools / 模型参数）</td>
-</tr>
-<tr>
-<td>发送前</td>
-<td><code>onBeforeRequestSend</code></td>
-<td>原地改请求体/请求头（非标准鉴权）</td>
-</tr>
-<tr>
-<td>响应到达</td>
-<td><code>onResponseReceived</code></td>
-<td>状态码 / 耗时监控</td>
-</tr>
-<tr>
-<td>响应错误</td>
-<td><code>onResponseError</code> / <code>onRequestError</code></td>
-<td>采集错误码/错误体、告警</td>
-</tr>
-<tr>
-<td>流式帧</td>
-<td><code>onDelta</code></td>
-<td>改 content / thinking、干预工具调用累积（高频，保持轻量）</td>
-</tr>
-<tr>
-<td>工具调用前</td>
-<td><code>onToolCall</code></td>
-<td>改参数、拦截敏感调用</td>
-</tr>
-<tr>
-<td>工具执行后</td>
-<td><code>onToolCallResult</code></td>
-<td>改结果、失败重试、审计</td>
-</tr>
-<tr>
-<td>每轮结束</td>
-<td><code>onRoundEnd</code></td>
-<td>累计 token、提前终止</td>
-</tr>
-<tr>
-<td>结果返回前</td>
-<td><code>beforeResultReturn</code></td>
-<td>改最终答案 / 思考文本</td>
-</tr>
-<tr>
-<td>取消</td>
-<td><code>onCancel</code></td>
-<td>清理中间态</td>
-</tr>
-<tr>
-<td>请求结束</td>
-<td><code>onChatEnd</code></td>
-<td>清理、上报</td>
-</tr>
-</tbody>
-</table></div>
-<p>控制注解：</p>
+<p>实现 <code>AiChatInterceptor</code> 即自动装配（插件加载时注册，无需 <code>@Component</code>）。拦截器链的完整生命周期阶段、执行顺序、生效范围（<code>@Order</code> / <code>@MatchesToolInvocationSource</code> / <code>@ObservabilityOnly</code> / 简单链路）与内置拦截器清单属于引擎机制，见 <a href="./ai-engine.html">AI 引擎接入文档</a>「3. 引擎执行机制：拦截器链（AiChatInterceptor）」。</p>
+<p>在插件里编写拦截器时注意：</p>
 <ul>
-<li><code>@Order(n)</code>：越小越先进入、越后退出；</li>
-<li><code>@MatchesToolInvocationSource</code>：限定主流程 / MCP / CLI / A2A / 定时任务等来源；</li>
-<li><code>@ObservabilityOnly</code>：纯观测拦截器，简单链路也会装配。</li>
+<li>接口方法均为 <code>default</code> 空实现，只覆盖需要的阶段；</li>
+<li><code>@Order(n)</code> 越小越先进入、越后退出；</li>
+<li><code>@MatchesToolInvocationSource</code> 限定主流程 / MCP / CLI / A2A / 定时任务等来源，不标注时只在主流程生效；</li>
+<li><code>@ObservabilityOnly</code> 仅用于只读上下文、不修改模型输入的观测型拦截器，简单链路也会装配。</li>
 </ul>
 <p>示例：注入企业上下文（用 <code>SystemPromptUtil</code>，不要手拼 messages）：</p>
 <div class="codehilite"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">CompanyContextInterceptor</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">AiChatInterceptor</span><span class="w"> </span><span class="p">{</span>
@@ -1178,7 +1108,7 @@ jar<span class="w"> </span>cf<span class="w"> </span>插件id.jar<span class="w"
     </div>
   </footer>
 
-  <script src="docs.js?v=20261223f" defer></script>
+  <script src="docs.js?v=20261223g" defer></script>
   <script src="../app.js" defer></script>
 </body>
 </html>
