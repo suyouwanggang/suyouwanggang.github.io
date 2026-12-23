@@ -9,12 +9,12 @@
 |---|---|---|---|---|---|---|---|
 | ① 单机 | 开发 / 试点 / 小团队 | 1 | 本机 `{homedir}/ai-data-root` | 不需要 | 不需要 | 可选（生产建议开） | 无要求 |
 | ② 多节点 + 共享盘 | 2~5 节点，有 NFS/SMB 共享存储 | 2~5 | 共享挂载 | 不需要（`storage.type=local`） | 不需要（版本轮询兜底） | 每节点 / 独立沙箱宿主 | 按登录用户会话粘性 |
-| ③ 多节点 + 共享盘 + Redis | 2~N 节点，要求跨节点事件秒级生效 | 2~N | 共享挂载 | 不需要（`storage.type=local`） | 需要（`ai.cluster.redis.*`） | 每节点 / 独立沙箱宿主 | 按登录用户会话粘性 |
-| ④ 多节点无共享盘（S3 + Redis，典型 3 节点） | K8s / 弹性扩缩 / 多机房 | 3 起 | 各节点本地盘 | **必须**（`ai.storage.type=s3`） | 推荐启用 | 每节点 / 独立沙箱宿主 | 按登录用户会话粘性 |
+| ③ 多节点 + 共享盘 + Redis | 2~N 节点，要求跨节点事件秒级生效 | 2~N | 共享挂载 | 不需要（`storage.type=local`） | 需要（`ai.cluster.redis.*`） | 每节点 / 独立沙箱宿主 | 无要求（Redis 承载跨节点状态与锁） |
+| ④ 多节点无共享盘（S3 + Redis，典型 3 节点） | K8s / 弹性扩缩 / 多机房 | 3 起 | 各节点本地盘 | **必须**（`ai.storage.type=s3`） | 推荐启用 | 每节点 / 独立沙箱宿主 | 无要求（Redis 承载跨节点状态与锁） |
 
 多节点共性要求：
 - 除 `ai.config.server-url`（服务端本机可达地址，内网/回环优先）外，所有节点配置一致；
-- 网关按登录用户做会话粘性（工作区 `workspace/u{uid}_c{cid}` 无跨节点文件锁，文件缓存是 `move` 语义）：Nginx 开源版 `ip_hash`、OpenResty `sticky cookie`、七层 LB 开「会话保持」、自研网关按用户一致性哈希；
+- **网关**：有 Redis 的形态（③④）由 Redis 集群总线承载跨节点事件、状态与分布式锁，网关无需会话粘性；仅无 Redis 的形态 ② 需要按登录用户做会话粘性（Nginx 开源版 `ip_hash`、OpenResty `sticky cookie`、七层 LB 开「会话保持」、自研网关按用户一致性哈希）；
 - 节点时钟同步；
 - 数据库复用现有 EasyTrack 库，需含 AI 相关表（`ai_embedding`、`ai_file_cache`、`ai_file_object(_his)`、`ai_shared_file`、`ai_client_mcp_a2a_config` 等）。
 
@@ -202,7 +202,7 @@ ai:
 
 ### 5.3 边界与注意事项
 
-- 工作区 `workspace/` 不做对象存储化：Skill / 脚本按真实文件路径执行，工作区保留在各节点本地盘，靠网关会话粘性保证同一用户落到同一节点。
+- 工作区 `workspace/` 不做对象存储化：Skill / 脚本按真实文件路径执行，工作区保留在节点本地盘；启用 Redis 的形态（③④）跨节点状态与锁由 Redis 承载，网关无需会话粘性；仅无 Redis 的形态 ② 需靠网关会话粘性保证同一用户落到同一节点。
 - `storage.type=s3` 时：文件本体在对象存储（节点本地 `aiCache` 为缓存），列表 / 过期以 `ai_file_cache` 表为准；`local` 模式扫盘为准，不写表不跑清理。
 - 对象存储不可用时：上传 / 生成仍本地可用，本地命中下载不受影响，仅跨节点回源失败并告警。
 - 本地缓存 miss 后从 S3 回源到 `{dataRoot}/temp/` 再走 Range 下载，响应结束删除临时文件；本地 `temp` 盘需留有余量。
@@ -361,7 +361,7 @@ ai:
 2. **共享挂载硬校验**：`mountpoint -q` 不通过直接启动失败；NFS 参数含 `noac,hard`。
 3. **Redis（若启用）**：`/api/ai/metric/cluster-nodes` 可见全部节点且 `redisAvailable=true`；断开 Redis 后 30s 内降级正常、业务不中断。
 4. **S3（若启用）**：日志出现「S3 对象存储已启用」；生成产出物后 `ai_file_cache.object_key=artifact/{fileId}` 且 bucket 存在对象；删除本地文件后下载可回源（含 Range/206 视频拖动）。
-5. **粘性**：同一登录用户连续请求落到同一节点。
+5. **粘性（仅无 Redis 部署）**：同一登录用户连续请求落到同一节点；启用 Redis 时无需网关粘性。
 6. **Docker**：`/api/ai/metric/docker-hosts` 各副本 `configMatched=true`；镜像版本满足 Node ≥ 24.22.1、Bun ≥ 1.4.4；容器 `--restart always`。
 7. **定时任务**：集群同一时刻仅一个节点执行（无 Redis 时确保仅一个节点开启定时，或接受多节点执行风险）。
 8. **磁盘水位**：`ai-data-root`、Docker 数据目录、共享盘 / bucket 使用率监控与告警。
