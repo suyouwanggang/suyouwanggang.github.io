@@ -174,12 +174,12 @@
 <td>无要求（Redis 承载跨节点状态与锁）</td>
 </tr>
 <tr>
-<td>④ 多节点无共享盘（S3 + Redis，典型 3 节点）</td>
+<td>④ 多节点无共享盘（S3 + Redis）</td>
 <td>K8s / 弹性扩缩 / 多机房</td>
-<td>3 起</td>
+<td>2~N</td>
 <td>各节点本地盘</td>
 <td><strong>必须</strong>（<code>ai.storage.type=s3</code>）</td>
-<td>推荐启用</td>
+<td><strong>必须</strong>（<code>ai.cluster.redis.*</code>）</td>
 <td>每节点 / 独立沙箱宿主</td>
 <td>无要求（Redis 承载跨节点状态与锁）</td>
 </tr>
@@ -369,7 +369,7 @@
 <h3 id="42-redis">4.2 Redis 要求</h3>
 <p>见第 8 节。要点：单实例或主从 + Sentinel 即可，内存 256MB~1GB 足够；不需要分片集群。</p>
 <hr />
-<h2 id="5-4s3-redis-3">5. 形态 ④：多节点无共享盘（S3 + Redis，典型 3 节点）</h2>
+<h2 id="5-4s3-redis">5. 形态 ④：多节点无共享盘（S3 + Redis）</h2>
 <h3 id="51">5.1 推荐规格</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -397,7 +397,7 @@
 </tr>
 <tr>
 <td>节点数</td>
-<td>3 起（按副本数扩展）</td>
+<td>2 起，任意节点数（按副本数扩展）</td>
 </tr>
 </tbody>
 </table></div>
@@ -744,7 +744,7 @@
 <ol>
 <li><strong>数据同源</strong>：多节点任一节点写共享盘/S3 后，其他节点可见或可回源；各节点配置除 <code>server-url</code> 外一致。</li>
 <li><strong>共享挂载硬校验</strong>：<code>mountpoint -q</code> 不通过直接启动失败；NFS 参数含 <code>noac,hard</code>。</li>
-<li><strong>Redis（若启用）</strong>：<code>/api/ai/metric/cluster-nodes</code> 可见全部节点且 <code>redisAvailable=true</code>；断开 Redis 后 30s 内降级正常、业务不中断。</li>
+<li><strong>Redis（形态 ③④，④ 必须启用）</strong>：<code>/api/ai/metric/cluster-nodes</code> 可见全部节点且 <code>redisAvailable=true</code>；断开 Redis 后 30s 内降级正常、业务不中断。</li>
 <li><strong>S3（若启用）</strong>：日志出现「S3 对象存储已启用」；生成产出物后 <code>ai_file_cache.object_key=artifact/{fileId}</code> 且 bucket 存在对象；删除本地文件后下载可回源（含 Range/206 视频拖动）。</li>
 <li><strong>粘性（仅无 Redis 部署）</strong>：同一登录用户连续请求落到同一节点；启用 Redis 时无需网关粘性。</li>
 <li><strong>Docker</strong>：<code>/api/ai/metric/docker-hosts</code> 各副本 <code>configMatched=true</code>；镜像版本满足 Node ≥ 24.22.1、Bun ≥ 1.4.4；容器 <code>--restart always</code>。</li>
@@ -761,7 +761,7 @@
 
       <aside class="docs-toc" aria-label="本页目录">
         <div class="docs-toc-title">本页目录</div>
-        <ul class="docs-toc-list"><li><a href="#1">1. 部署形态一览</a></li><li><a href="#2-1">2. 形态 ①：单机部署</a><ul class="docs-toc-list"><li><a href="#21">2.1 推荐规格</a></li><li><a href="#22-300gb">2.2 磁盘划分（300GB 数据盘示例）</a></li><li><a href="#23-standaloneyml">2.3 关键配置（对应 standalone.yml）</a></li><li><a href="#24-redis-s3-docker">2.4 Redis / S3 / Docker</a></li></ul></li><li><a href="#3-2-redis">3. 形态 ②：多节点 + 共享盘（无 Redis）</a><ul class="docs-toc-list"><li><a href="#31">3.1 推荐规格</a></li><li><a href="#32">3.2 共享盘要求</a></li><li><a href="#33-shared-diskyml">3.3 关键配置（对应 shared-disk.yml）</a></li></ul></li><li><a href="#4-3-redis">4. 形态 ③：多节点 + 共享盘 + Redis</a><ul class="docs-toc-list"><li><a href="#41-shared-disk-redisyml">4.1 关键配置（对应 shared-disk-redis.yml）</a></li><li><a href="#42-redis">4.2 Redis 要求</a></li></ul></li><li><a href="#5-4s3-redis-3">5. 形态 ④：多节点无共享盘（S3 + Redis，典型 3 节点）</a><ul class="docs-toc-list"><li><a href="#51">5.1 推荐规格</a></li><li><a href="#52-s3-redisyml">5.2 关键配置（对应 s3-redis.yml）</a></li><li><a href="#53">5.3 边界与注意事项</a></li></ul></li><li><a href="#6">6. 磁盘容量规划</a><ul class="docs-toc-list"><li><a href="#61">6.1 各形态磁盘汇总</a></li><li><a href="#62">6.2 容量估算公式</a></li><li><a href="#63">6.3 各类目录的保留期（规划容量用）</a></li></ul></li><li><a href="#7-docker">7. Docker 沙箱配置</a></li><li><a href="#8-redis">8. Redis 配置</a><ul class="docs-toc-list"><li><a href="#81">8.1 用途与数据量</a></li><li><a href="#82">8.2 推荐配置</a></li><li><a href="#83">8.3 降级行为</a></li></ul></li><li><a href="#9-s3">9. S3 对象存储配置</a><ul class="docs-toc-list"><li><a href="#91">9.1 何时需要</a></li><li><a href="#92">9.2 部署步骤</a></li><li><a href="#93-bucket">9.3 bucket 容量与生命周期</a></li></ul></li><li><a href="#10">10. 配置模板对照</a></li><li><a href="#11">11. 上线验证清单</a></li></ul>
+        <ul class="docs-toc-list"><li><a href="#1">1. 部署形态一览</a></li><li><a href="#2-1">2. 形态 ①：单机部署</a><ul class="docs-toc-list"><li><a href="#21">2.1 推荐规格</a></li><li><a href="#22-300gb">2.2 磁盘划分（300GB 数据盘示例）</a></li><li><a href="#23-standaloneyml">2.3 关键配置（对应 standalone.yml）</a></li><li><a href="#24-redis-s3-docker">2.4 Redis / S3 / Docker</a></li></ul></li><li><a href="#3-2-redis">3. 形态 ②：多节点 + 共享盘（无 Redis）</a><ul class="docs-toc-list"><li><a href="#31">3.1 推荐规格</a></li><li><a href="#32">3.2 共享盘要求</a></li><li><a href="#33-shared-diskyml">3.3 关键配置（对应 shared-disk.yml）</a></li></ul></li><li><a href="#4-3-redis">4. 形态 ③：多节点 + 共享盘 + Redis</a><ul class="docs-toc-list"><li><a href="#41-shared-disk-redisyml">4.1 关键配置（对应 shared-disk-redis.yml）</a></li><li><a href="#42-redis">4.2 Redis 要求</a></li></ul></li><li><a href="#5-4s3-redis">5. 形态 ④：多节点无共享盘（S3 + Redis）</a><ul class="docs-toc-list"><li><a href="#51">5.1 推荐规格</a></li><li><a href="#52-s3-redisyml">5.2 关键配置（对应 s3-redis.yml）</a></li><li><a href="#53">5.3 边界与注意事项</a></li></ul></li><li><a href="#6">6. 磁盘容量规划</a><ul class="docs-toc-list"><li><a href="#61">6.1 各形态磁盘汇总</a></li><li><a href="#62">6.2 容量估算公式</a></li><li><a href="#63">6.3 各类目录的保留期（规划容量用）</a></li></ul></li><li><a href="#7-docker">7. Docker 沙箱配置</a></li><li><a href="#8-redis">8. Redis 配置</a><ul class="docs-toc-list"><li><a href="#81">8.1 用途与数据量</a></li><li><a href="#82">8.2 推荐配置</a></li><li><a href="#83">8.3 降级行为</a></li></ul></li><li><a href="#9-s3">9. S3 对象存储配置</a><ul class="docs-toc-list"><li><a href="#91">9.1 何时需要</a></li><li><a href="#92">9.2 部署步骤</a></li><li><a href="#93-bucket">9.3 bucket 容量与生命周期</a></li></ul></li><li><a href="#10">10. 配置模板对照</a></li><li><a href="#11">11. 上线验证清单</a></li></ul>
       </aside>
       </div>
     </div>
