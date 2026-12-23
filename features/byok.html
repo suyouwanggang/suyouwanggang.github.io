@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>模型自由接入，不绑供应商 — 易趋灵犀 EasyTrack Mind</title>
-  <meta name="description" content="在「管理后台 → 模型接入」配置自己的模型接口地址与 API Key。">
+  <meta name="description" content="在「管理后台 → 模型接入」配置自己的模型接口形式、接口地址、模型代码与 API Key。">
   <meta property="og:title" content="模型自由接入，不绑供应商 — 易趋灵犀 EasyTrack Mind">
-  <meta property="og:description" content="在「管理后台 → 模型接入」配置自己的模型接口地址与 API Key。">
+  <meta property="og:description" content="在「管理后台 → 模型接入」配置自己的模型接口形式、接口地址、模型代码与 API Key。">
   <meta property="og:type" content="article">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
@@ -63,7 +63,7 @@
               <span class="f-issue">每日灵犀 · 第 11 期</span>
             </div>
             <h1>模型自由接入，不绑供应商</h1>
-            <p class="feature-lead">在「管理后台 → 模型接入」配置自己的模型接口地址与 API Key。</p>
+            <p class="feature-lead">在「管理后台 → 模型接入」配置自己的模型接口形式、接口地址、模型代码与 API Key。</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#doc">阅读完整文档</a>
               <a class="btn btn-ghost" href="../index.html#download">下载体验</a>
@@ -90,13 +90,13 @@
             <span class="shot-url">127.0.0.1:8000/pm/</span>
             <span class="shot-tag">真实界面</span>
           </div>
-          <img src="../assets/screens/model-config.webp" width="1440" height="900" alt="易趋灵犀模型接入页：注册模型、填写名称、模型代码、模型能力、用途与 API Key" loading="eager">
+          <img src="../assets/screens/model-config.webp" width="1440" height="900" alt="易趋灵犀模型接入页：模型列表包含名称、模型代码、模型能力、用途与 API 标准等列" loading="eager">
         </div>
-        <figcaption><strong>模型接入页</strong><span>在模型接入页注册模型，填写名称、模型代码、模型能力、用途、接口地址与 API Key；未配置模型时对话页会引导到这里。</span></figcaption>
+        <figcaption><strong>模型接入页</strong><span>在模型接入页注册模型，填写名称、模型能力、用途、接口形式（API 标准）、接口地址、模型代码与 API Key；未配置模型时对话页会引导到这里。</span></figcaption>
       </figure>
     
           <div class="doc" id="doc">
-            <section class="doc-section" id="use-case"><h2>适用场景</h2><ul class="doc-list"><li>已有自己的模型服务或 API Key，不希望被单一供应商锁定。</li><li>想在内网或私有化环境里接入自建模型接口。</li><li>需要在不同模型之间切换，用于不同任务。</li><li>希望随包不带任何密钥，由使用者自行决定模型来源。</li></ul></section><section class="doc-section" id="fields"><h2>模型配置字段</h2><dl class="doc-kv"><div><dt>名称</dt><dd>便于识别的展示名称。</dd></div><div><dt>模型代码</dt><dd>模型的实际调用标识，需与服务端一致。</dd></div><div><dt>模型能力</dt><dd>该模型支持的能力，例如对话、工具调用等。</dd></div><div><dt>用途</dt><dd>模型的使用场景或分组，便于在对话中选择。</dd></div><div><dt>接口地址</dt><dd>模型服务的兼容接口地址。</dd></div><div><dt>API Key</dt><dd>访问模型服务的密钥，由使用者自行提供。</dd></div></dl><p>随包不携带任何供应商密钥。没有配置模型时，仍可启动、登录和浏览管理后台，但对话页会提示先到「管理后台 → 模型接入」添加模型。</p></section><section class="doc-section" id="how-to"><h2>接入步骤</h2><ol class="doc-steps"><li><strong>准备凭据</strong>从模型服务商处获取可用的接口地址、模型代码与 API Key。</li><li><strong>进入页面</strong>登录后打开「管理后台 → 模型接入」。</li><li><strong>注册模型</strong>点击注册，填写名称、模型代码、模型能力、用途、接口地址与 API Key 并保存。</li><li><strong>验证对话</strong>返回前端对话页，发送一条简单消息，确认模型可正常返回。</li><li><strong>按需管理</strong>需要更换或清理模型时，在模型接入页新增或删除对应配置。</li></ol></section><section class="doc-section" id="notes"><h2>注意事项</h2><div class="doc-callout"><p><strong>密钥只留在本地。</strong>API Key 保存在本机配置中，不会随安装包分发，也不要在对话、截图或仓库里公开。</p><p><strong>模型能力要如实选择。</strong>如果模型本身不支持工具调用，依赖工具与 Skill 的任务可能无法正常完成。</p></div><ul class="doc-list"><li>使用兼容模型服务时，确认接口地址、模型代码与鉴权方式匹配。</li><li>不同模型的价格不同，可在监控大盘观察 Token 与成本变化。</li><li>删除正在使用的模型前，先确认没有定时任务或对话依赖它。</li></ul></section>
+            <section class="doc-section" id="use-case"><h2>适用场景</h2><ul class="doc-list"><li>已有自己的模型服务或 API Key，不希望被单一供应商锁定。</li><li>想在内网或私有化环境里接入自建模型接口。</li><li>需要在不同模型之间切换，用于不同任务。</li><li>希望随包不带任何密钥，由使用者自行决定模型来源。</li></ul></section><section class="doc-section" id="fields"><h2>模型配置字段</h2><dl class="doc-kv"><div><dt>名称</dt><dd>便于识别的展示名称。</dd></div><div><dt>模型能力</dt><dd>决定该模型被哪个功能使用：文本（通用）、图片/视觉、图片生成、图片编辑、音频、视频、文档。</dd></div><div><dt>用途</dt><dd>决定后台任务使用哪个模型：子任务、摘要、低成本、对话；不选不影响主对话。</dd></div><div><dt>接口形式（API 标准）</dt><dd>对话与视觉模型的接口协议，可选 chat_completions、responses、anthropic，默认 chat_completions；图片生成、图片编辑、语音合成的端点由接口地址推导，保持默认即可。</dd></div><div><dt>接口地址</dt><dd>优先填厂商的 baseUrl（如 https://dashscope.aliyuncs.com/compatible-mode/v1），系统自动补全接口路径；填完整接口地址时原样使用。Anthropic 官方地址不要带 /v1。</dd></div><div><dt>模型代码</dt><dd>请求里携带的模型名，例如 qwen-image-3.0，需与服务端一致。</dd></div><div><dt>API Key</dt><dd>访问模型服务的密钥，由使用者自行提供。</dd></div><div><dt>上下文窗口</dt><dd>模型实际上下文窗口，单位 K；本地部署模型（llama.cpp / vLLM / Ollama）必须填，留空按默认 256K。</dd></div><div><dt>全局角色设定提示词</dt><dd>可选，追加在引擎指令之后的稳定要求。</dd></div><div><dt>描述</dt><dd>可选，便于管理员识别的说明。</dd></div><div><dt>自定义请求头</dt><dd>可选，按需补充模型服务要求的额外 HTTP 请求头。</dd></div></dl><p>随包不携带任何供应商密钥。没有配置模型时，仍可启动、登录和浏览管理后台，但对话页会提示先到「管理后台 → 模型接入」添加模型。</p></section><section class="doc-section" id="how-to"><h2>接入步骤</h2><ol class="doc-steps"><li><strong>准备凭据</strong>从模型服务商处获取接口形式（API 标准）、接口地址、模型代码与 API Key；不确定时可打开页面上的「接入参考」查看厂商地址、接口格式与模型。</li><li><strong>进入页面</strong>登录后打开「管理后台 → 模型接入」。</li><li><strong>注册模型</strong>点击注册，填写名称、模型能力、用途、接口形式（API 标准）、接口地址、模型代码与 API Key 并保存。</li><li><strong>测试模型</strong>保存后在模型配置页点击「测试一下」，系统按模型声明的能力逐项实际调用验证（如文本对话、看图、生成图片等），并在「模型能力测试结果」抽屉中显示每项是否通过；图片、语音等能力会产生少量调用费用，未通过时按结果检查接口形式、接口地址、模型代码与 API Key。</li><li><strong>验证对话</strong>测试通过后，返回前端对话页发送一条简单消息，确认模型可正常返回。</li><li><strong>按需管理</strong>需要更换或清理模型时，在模型接入页新增或删除对应配置。</li></ol></section><section class="doc-section" id="notes"><h2>注意事项</h2><div class="doc-callout"><p><strong>密钥只留在本地。</strong>API Key 保存在本机配置中，不会随安装包分发，也不要在对话、截图或仓库里公开。</p><p><strong>模型能力要如实选择。</strong>如果模型本身不支持工具调用，依赖工具与 Skill 的任务可能无法正常完成。</p></div><ul class="doc-list"><li>使用兼容模型服务时，确认接口地址、模型代码与鉴权方式匹配。</li><li>不同模型的价格不同，可在监控大盘观察 Token 与成本变化。</li><li>删除正在使用的模型前，先确认没有定时任务或对话依赖它。</li></ul></section>
           </div>
           <nav class="feature-pager" aria-label="上一篇与下一篇">
             <a class="pager-link prev" href="local-data.html">
