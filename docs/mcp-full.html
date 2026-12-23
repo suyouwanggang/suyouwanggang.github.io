@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP 接入指南（完整版） — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="完整版 MCP 服务端与客户端双向接入：认证方式、协议与配置。">
+  <meta property="og:title" content="MCP 接入指南（完整版） — 文档中心 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="完整版 MCP 服务端与客户端双向接入：认证方式、协议与配置。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+  <link rel="stylesheet" href="pygments.css?v=20261223c">
+  <link rel="stylesheet" href="docs.css?v=20261223c">
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="index.html" class="active" aria-current="page">文档</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container docs-container">
+      <nav class="breadcrumb docs-crumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+        <a href="index.html">文档中心</a><span aria-hidden="true">/</span>
+        <a href="index.html#cat-integration">集成与 API</a><span aria-hidden="true">/</span>
+        <span>MCP 接入指南（完整版）</span>
+      </nav>
+
+      <div class="docs-layout">
+        <aside class="docs-sidebar" id="docsSidebar" aria-label="文档导航">
+          <div class="docs-sidebar-head">
+            <span>文档目录</span>
+            <button class="docs-sidebar-close" type="button" id="docsSidebarClose" aria-label="关闭文档目录">×</button>
+          </div>
+      <nav class="docs-nav" aria-label="文档目录">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">快速上手</div>
+          <ul>
+            <li><a href="quick-start.html">快速开始</a></li>
+            <li><a href="model-config.html">模型接入</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">扩展开发</div>
+          <ul>
+            <li><a href="plugin-guide.html">插件开发指南</a></li>
+            <li><a href="plugin-python.html">Python 插件示例</a></li>
+            <li><a href="plugin-node.html">Node 插件示例</a></li>
+            <li><a href="plugin-java.html">Java 插件示例</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">集成与 API</div>
+          <ul>
+            <li><a href="mcp.html">MCP 接入指南（独立版）</a></li>
+            <li><a class="is-active" aria-current="page" href="mcp-full.html">MCP 接入指南（完整版）</a></li>
+            <li><a href="oauth.html">MCP OAuth 2.1 接入说明</a></li>
+            <li><a href="cli.html">CLI 接入指南</a></li>
+            <li><a href="chat-event.html">ChatEvent 事件契约</a></li>
+            <li><a href="custom-api.html">自定义 API 工作流程</a></li>
+            <li><a href="ai-engine.html">AI 引擎接入文档</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">部署实施</div>
+          <ul>
+            <li><a href="ollama.html">Ollama 本地模型实施手册</a></li>
+            <li><a href="docker.html">Docker 服务实施手册</a></li>
+            <li><a href="deploy-config.html">部署推荐配置</a></li>
+            <li><a href="s3.html">对象存储（S3 兼容）实施手册</a></li>
+            <li><a href="im.html">IM 接入手册（钉钉 / 飞书）</a></li>
+            <li><a href="capability-import.html">AI 能力包导入实施手册</a></li>
+            <li><a href="config-templates.html">部署配置模板</a></li>
+          </ul>
+        </div>
+      </nav>
+        </aside>
+        <div class="docs-backdrop" id="docsBackdrop"></div>
+
+        <article class="docs-article">
+          <header class="docs-article-head">
+            <div class="docs-article-meta">
+              <span class="doc-badge ed-enterprise">企业版</span>
+              <span class="docs-cat-pill">集成与 API</span>
+            </div>
+            <h1>MCP 接入指南（完整版）</h1>
+            <p class="docs-article-desc">完整版 MCP 服务端与客户端双向接入：认证方式、协议与配置。</p>
+            <div class="docs-article-actions">
+              <button class="docs-menu-btn" type="button" id="docsMenuToggle" aria-controls="docsSidebar" aria-expanded="false">☰ 文档目录</button>
+              <a class="docs-dl" href="src/mcp-full.md" download>下载 Markdown</a>
+            </div>
+          </header>
+
+          <div class="docs-content">
+<blockquote>
+<p>版本：2026-12-07
+适用：完整版（多公司 / 云端部署）
+读者：客户 IT、实施、售前
+相关文档：<a href="./oauth.html">MCP OAuth 2.1 接入说明</a></p>
+</blockquote>
+<p>本文覆盖两个方向，不要混用：</p>
+<ul>
+<li><strong>方向 A：外部客户端调用 ET-AI 的 MCP 服务</strong>（我们是服务端）</li>
+<li><strong>方向 B：ET-AI 调用外部 MCP 服务器</strong>（我们是客户端）</li>
+</ul>
+<hr />
+<h2 id="a-et-ai">方向 A：外部客户端连接 ET-AI</h2>
+<h3 id="a1">A1. 服务地址</h3>
+<div class="codehilite"><pre><span></span><code>https://&lt;ET域名&gt;/pm/mcp
+</code></pre></div>
+
+<p>上下文路径为 <code>/pm</code>。反向代理后请确认外部地址可直达该路径。</p>
+<h3 id="a2">A2. 认证方式</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>适用客户端</th>
+<th>客户端需要做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OAuth 2.1</strong></td>
+<td>实现了标准 MCP 授权流程的客户端（Claude Desktop、Cursor、IDEA、各类 Agent 平台）</td>
+<td>只填服务器地址，授权由客户端自动触发</td>
+</tr>
+<tr>
+<td><strong>ET 用户令牌</strong></td>
+<td>服务间调用、能自定义请求头的客户端</td>
+<td><code>X-ET-AI-MCP: 1</code> + <code>X-ET-MCP-TOKEN: &lt;令牌&gt;</code>，或 <code>X-ET-AI-MCP: 1</code> + <code>Authorization: Bearer &lt;令牌&gt;</code></td>
+</tr>
+<tr>
+<td><strong>IM 平台身份</strong></td>
+<td>钉钉 / 飞书 / 企业微信机器人</td>
+<td><code>X-ET-AI-MCP: 1</code> + 平台身份头，由 ET 解析</td>
+</tr>
+<tr>
+<td><strong>已登录会话（同源）</strong></td>
+<td>同域页面、同域网关转发</td>
+<td><code>X-ET-AI-MCP: 1</code>，复用现有 ET 登录态</td>
+</tr>
+<tr>
+<td><strong>私有认证协议</strong></td>
+<td>双方约定头名与签名规则的企业对接</td>
+<td>需实现身份解析扩展（见 A2.2）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>各方式可同时存在。IM 平台继续使用 <code>X-ET-AI-MCP: 1</code> + 身份头，不受 OAuth 影响。
+Bearer 与 <code>X-ET-MCP-TOKEN</code> 等价，都是传 ET 用户令牌；<code>X-ET-AI-MCP</code> 标记头仍必须携带。
+OAuth 模式下 <code>Authorization: Bearer</code> 必须是授权服务器签发的 access token，不能再放 ET 用户令牌。</p>
+</blockquote>
+<h4 id="a21">A2.1 怎么选</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>建议</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对方已有 ET 用户，服务端到服务端调用</td>
+<td><strong>ET 用户令牌</strong></td>
+<td>无需交互，按用户注入即可</td>
+</tr>
+<tr>
+<td>双方用户已同步，希望复用对方身份体系</td>
+<td><strong>私有认证协议</strong></td>
+<td>把对方身份映射成 ET 用户，避免二次授权</td>
+</tr>
+<tr>
+<td>标准 MCP 客户端、个人/团队使用</td>
+<td><strong>OAuth 2.1</strong></td>
+<td>一次授权，自动刷新</td>
+</tr>
+<tr>
+<td>IM 机器人</td>
+<td><strong>IM 平台身份</strong></td>
+<td>平台已提供当前用户身份</td>
+</tr>
+<tr>
+<td>同域页面内嵌</td>
+<td><strong>已登录会话</strong></td>
+<td>无需额外凭据</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="a22">A2.2 私有认证协议</h4>
+<p>系统的入站身份解析是插件化的：实现 <code>ImIdentityResolver</code>（Spring Bean）即可接入任意私有协议。</p>
+<div class="codehilite"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">ImIdentityResolver</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="nf">platform</span><span class="p">();</span><span class="w">                                  </span><span class="c1">// 平台标识，仅用于日志</span>
+<span class="w">    </span><span class="n">User</span><span class="w"> </span><span class="nf">resolve</span><span class="p">(</span><span class="n">HttpServletRequest</span><span class="w"> </span><span class="n">request</span><span class="p">);</span><span class="w">           </span><span class="c1">// 校验连接凭据 + 解析用户；失败返回 null</span>
+<span class="w">    </span><span class="k">default</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">claimsIdentity</span><span class="p">(</span><span class="n">HttpServletRequest</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="c1">// 是否声称了本平台身份</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>安全要求</strong>：实现方必须自己校验连接级凭据（预共享密钥、HMAC 签名、mTLS 等）。
+只认用户标识头等于允许任何知道端点的人冒充任意用户。</p>
+<p>典型约定：</p>
+<div class="codehilite"><pre><span></span><code>X-PARTNER-APP-KEY: &lt;预共享密钥&gt;
+X-PARTNER-USER:    &lt;对方用户标识&gt;
+→ 校验 APP-KEY → 按用户映射规则转成 ET 用户
+</code></pre></div>
+
+<p>用户同步场景下，映射规则通常就是「对方用户 ID = ET 用户外部编码」，不需要额外授权交互。</p>
+<h4 id="a23">A2.3 授权频率与运维注意</h4>
+<p>授权一次后自动续期，不需要每次调用都重新授权。以下情况需要用户重新授权：</p>
+<ul>
+<li>服务重启（refresh token 存进程内存）；</li>
+<li>refresh token 过期或被吊销。</li>
+</ul>
+<p>多实例部署要求 authorize 与 token 请求落到同一实例；否则授权流程会失败。
+服务间调用如果不希望承担重复授权成本，建议选 ET 用户令牌或私有认证协议。</p>
+<h3 id="a3-oauth-21">A3. OAuth 2.1 接入流程</h3>
+<p>ET 自身同时充当授权服务器（AS）和资源服务器（RS）：</p>
+<div class="codehilite"><pre><span></span><code>POST /mcp（无 token）
+  → 401 + WWW-Authenticate: Bearer resource_metadata=".../.well-known/oauth-protected-resource"
+  → GET /.well-known/oauth-protected-resource
+  → GET /.well-known/oauth-authorization-server
+  → POST /oauth/register（动态客户端注册，RFC 7591）
+  → 浏览器打开 /oauth/authorize（授权码 + PKCE S256）
+  → POST /oauth/token
+  → 带 Authorization: Bearer &lt;token&gt; 重放 initialize / tools/list / tools/call
+  → 过期前用 refresh_token 轮换
+</code></pre></div>
+
+<p>客户端配置只需要：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MCP 服务器地址</td>
+<td><code>https://&lt;ET域名&gt;/pm/mcp</code></td>
+</tr>
+<tr>
+<td>认证方式</td>
+<td>OAuth 2.1（由客户端自动触发）</td>
+</tr>
+<tr>
+<td>可选标记头</td>
+<td><code>X-ET-AI-MCP-MODE: oauth</code>（声明后连接阶段就弹授权）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>注意事项：</strong></p>
+<ol>
+<li>这是 <strong>OAuth 2.1 授权码 + PKCE</strong>，不是 OIDC：没有 id_token、userinfo、登出，不能当第三方系统登录使用。</li>
+<li>授权需要<strong>能打开浏览器</strong>的客户端；纯无头服务请改用用户令牌方式。</li>
+<li>scope 固定为 <code>mcp</code>，不参与工具过滤。</li>
+<li>多实例部署：authorize 与 token 请求须落到同一实例，并配置一致的
+   <code>ai.mcp.oauth.signing-secret</code>；服务重启后用户需重新授权。</li>
+</ol>
+<h3 id="a4">A4. 客户端配置示例</h3>
+<p>OAuth 客户端（以通用 <code>mcp.json</code> 形状为例，具体字段名以客户端为准）：</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"easytrack"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://&lt;ET域名&gt;/pm/mcp"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>令牌方式：</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"easytrack"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://&lt;ET域名&gt;/pm/mcp"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"headers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"X-ET-AI-MCP"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"X-ET-MCP-TOKEN"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;用户令牌&gt;"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="a5">A5. 排障</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因与处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户端不弹授权</td>
+<td>确认它支持标准 MCP OAuth；可加 <code>X-ET-AI-MCP-MODE: oauth</code> 让连接阶段就 401</td>
+</tr>
+<tr>
+<td>401 但无 <code>WWW-Authenticate</code></td>
+<td>检查反向代理是否转发响应头</td>
+</tr>
+<tr>
+<td>授权回调 404 / 地址不匹配</td>
+<td>回调地址必须是 <code>https://&lt;ET域名&gt;/pm/oauth/...</code>；确认外部域名与代理配置一致</td>
+</tr>
+<tr>
+<td>重启后要求重新授权</td>
+<td>当前授权数据存内存，属已知行为；多实例需改用共享存储</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="bet-ai-mcp">方向 B：ET-AI 连接外部 MCP 服务器</h2>
+<h3 id="b1">B1. 入口</h3>
+<p>「能力列表」→ 左栏「服务器」→「管理」→ 新建。</p>
+<h3 id="b2">B2. 认证方式怎么选</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>外部服务器情况</th>
+<th>选择</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>给静态 token / 自定义头</td>
+<td>认证方式 <code>none</code>，在「请求头」里填凭据</td>
+</tr>
+<tr>
+<td>本地 npx / node 启的服务器</td>
+<td>传输 <code>stdio</code>，在「环境变量」里填凭据</td>
+</tr>
+<tr>
+<td>只接受 OAuth，且公布标准元数据</td>
+<td><code>oauth2</code> + 授权类型 <code>auto</code></td>
+</tr>
+<tr>
+<td>只接受 OAuth，但要求预注册 client</td>
+<td><code>oauth2</code> + <code>authorization_code</code>，手工填端点与 client</td>
+</tr>
+<tr>
+<td>对方给应用级凭据（client_credentials）</td>
+<td><code>oauth2</code> + <code>client_credentials</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="b3-auto">B3. auto：自动发现授权服务器</h3>
+<ol>
+<li>认证方式选 <code>OAuth2</code>；</li>
+<li>授权类型选 <code>auto</code>；</li>
+<li>填 MCP 端点地址；</li>
+<li>点「探测授权服务器」（可选，用来提前确认端点）；</li>
+<li>保存后，首次调用会触发用户授权。</li>
+</ol>
+<p>系统按标准 MCP 发现链获取授权端点、令牌端点；对方支持动态注册时自动注册 client，不支持时提示预注册。发现结果不会覆盖你手工填写的值。</p>
+<h3 id="b4-authorization_code-client">B4. authorization_code：预注册 client</h3>
+<p>适合 GitHub、Slack、Asana、HubSpot、Entra ID、Google 等不支持动态注册的平台：</p>
+<ol>
+<li>在对方平台创建 OAuth 应用；</li>
+<li>回调地址填：<code>https://&lt;ET域名&gt;/pm/api/ai/mcp-oauth/callback</code></li>
+<li>把 clientId / clientSecret / 授权端点 / 令牌端点填入 ET；</li>
+<li>保存后，用户在对话里点击授权卡片完成登录。</li>
+</ol>
+<p>如果 ET 部署在内网、外部平台无法回调，用户级授权走不通——只能改用静态令牌，或把 ET 暴露到公网 HTTPS 地址。</p>
+<h3 id="b5">B5. 常见服务器速查</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>服务器</th>
+<th>认证方式</th>
+<th>关键配置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Notion、Linear、Sentry、Atlassian</td>
+<td>OAuth + 动态注册/元数据</td>
+<td><code>auto</code>，通常零配置</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>OAuth，必须预注册</td>
+<td>建 GitHub OAuth App；回调填 <code>{ET基地址}/api/ai/mcp-oauth/callback</code>；scope 加 <code>offline_access</code>；<strong>不支持 client_credentials</strong></td>
+</tr>
+<tr>
+<td>Slack、Asana、HubSpot</td>
+<td>OAuth，必须预注册</td>
+<td>填 clientId / clientSecret / 端点</td>
+</tr>
+<tr>
+<td>Microsoft Entra ID、Google、AWS</td>
+<td>OAuth，必须预注册</td>
+<td>无动态注册端点；按平台文档填端点</td>
+</tr>
+<tr>
+<td>企业内部 MCP</td>
+<td>静态 header / stdio</td>
+<td>请求头或环境变量</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>动态注册（DCR）在 MCP 2026-07-28 规范中已被 CIMD 取代，仅作为兼容保留。遇到新平台优先看它是否公布 <code>/.well-known/oauth-protected-resource</code>。</p>
+</blockquote>
+<h3 id="b6">B6. 失败处置</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>无法读取 MCP 资源元数据</code></td>
+<td>检查端点可达、对方是否发布 well-known；必要时手工填写端点</td>
+</tr>
+<tr>
+<td><code>未提供动态注册端点，需先预注册</code></td>
+<td>到对方平台建 OAuth 应用，填 clientId / clientSecret</td>
+</tr>
+<tr>
+<td><code>尚无用户授权</code></td>
+<td>在对话里触发一次工具调用，点授权卡片；或从服务器列表取授权链接</td>
+</tr>
+<tr>
+<td>401 反复出现</td>
+<td>检查 refresh token 是否被吊销；重新授权</td>
+</tr>
+<tr>
+<td>GitHub 报 <code>bad_verification_code</code></td>
+<td>误用了 client_credentials；改用 authorization_code</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="_1">管理页的「接入指南」</h2>
+<p>MCP 服务器管理列表的「接入指南」按钮打开的是一个<strong>随前端一起发布的抽屉文档</strong>，不依赖外网帮助站点：</p>
+<ul>
+<li>完整版构建显示完整版指南（本文的精简版），独立版构建显示独立版指南；</li>
+<li>内容覆盖「如何连接我们」和「如何连接外部常见服务器」；</li>
+<li>抽屉右上角可下载当前版本的 Markdown。</li>
+</ul>
+<p>本文是更完整的实施手册；页面内抽屉面向操作者，两处内容应保持一致。</p>
+<hr />
+<h2 id="_2">附：与独立版的差异</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>完整版</th>
+<th>独立版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作为 MCP 服务端</td>
+<td>支持</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>服务端 OAuth 2.1</td>
+<td>支持</td>
+<td><strong>不支持</strong></td>
+</tr>
+<tr>
+<td>服务端认证</td>
+<td>OAuth / 用户令牌 / IM / 同源会话 / 私有解析</td>
+<td>必须 <code>X-ET-AI-MCP</code> + 令牌、IM 或同源会话；私有解析可扩展</td>
+</tr>
+<tr>
+<td>作为 MCP 客户端 OAuth</td>
+<td>支持（含 auto 发现）</td>
+<td><strong>不支持</strong>，仅静态 header / stdio</td>
+</tr>
+<tr>
+<td>多公司隔离</td>
+<td>支持</td>
+<td>单部署，无公司段</td>
+</tr>
+</tbody>
+</table></div>
+<p>独立版的具体写法见 <a href="./mcp.html">MCP 接入指南（独立版）</a>。</p>
+          </div>
+
+          <nav class="docs-pager-nav" aria-label="上下篇">
+            <a class="docs-pager prev" href="mcp.html"><span>上一篇</span><strong>MCP 接入指南（独立版）</strong></a>
+            <a class="docs-pager next" href="oauth.html"><span>下一篇</span><strong>MCP OAuth 2.1 接入说明</strong></a>
+          </nav>
+        </article>
+
+      <aside class="docs-toc" aria-label="本页目录">
+        <div class="docs-toc-title">本页目录</div>
+        <ul class="docs-toc-list"><li><a href="#a-et-ai">方向 A：外部客户端连接 ET-AI</a><ul class="docs-toc-list"><li><a href="#a1">A1. 服务地址</a></li><li><a href="#a2">A2. 认证方式</a></li><li><a href="#a3-oauth-21">A3. OAuth 2.1 接入流程</a></li><li><a href="#a4">A4. 客户端配置示例</a></li><li><a href="#a5">A5. 排障</a></li></ul></li><li><a href="#bet-ai-mcp">方向 B：ET-AI 连接外部 MCP 服务器</a><ul class="docs-toc-list"><li><a href="#b1">B1. 入口</a></li><li><a href="#b2">B2. 认证方式怎么选</a></li><li><a href="#b3-auto">B3. auto：自动发现授权服务器</a></li><li><a href="#b4-authorization_code-client">B4. authorization_code：预注册 client</a></li><li><a href="#b5">B5. 常见服务器速查</a></li><li><a href="#b6">B6. 失败处置</a></li></ul></li><li><a href="#_1">管理页的「接入指南」</a></li><li><a href="#_2">附：与独立版的差异</a></li></ul>
+      </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="index.html">文档中心</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="docs.js?v=20261223c" defer></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>
