@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>部署推荐配置 — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="单机、多节点共享盘、Redis 与 S3 等部署形态的配置建议。">
+  <meta property="og:title" content="部署推荐配置 — 文档中心 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="单机、多节点共享盘、Redis 与 S3 等部署形态的配置建议。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+  <link rel="stylesheet" href="pygments.css?v=20261223c">
+  <link rel="stylesheet" href="docs.css?v=20261223c">
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="index.html" class="active" aria-current="page">文档</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container docs-container">
+      <nav class="breadcrumb docs-crumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+        <a href="index.html">文档中心</a><span aria-hidden="true">/</span>
+        <a href="index.html#cat-deploy">部署实施</a><span aria-hidden="true">/</span>
+        <span>部署推荐配置</span>
+      </nav>
+
+      <div class="docs-layout">
+        <aside class="docs-sidebar" id="docsSidebar" aria-label="文档导航">
+          <div class="docs-sidebar-head">
+            <span>文档目录</span>
+            <button class="docs-sidebar-close" type="button" id="docsSidebarClose" aria-label="关闭文档目录">×</button>
+          </div>
+      <nav class="docs-nav" aria-label="文档目录">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">快速上手</div>
+          <ul>
+            <li><a href="quick-start.html">快速开始</a></li>
+            <li><a href="model-config.html">模型接入</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">扩展开发</div>
+          <ul>
+            <li><a href="plugin-guide.html">插件开发指南</a></li>
+            <li><a href="plugin-python.html">Python 插件示例</a></li>
+            <li><a href="plugin-node.html">Node 插件示例</a></li>
+            <li><a href="plugin-java.html">Java 插件示例</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">集成与 API</div>
+          <ul>
+            <li><a href="mcp.html">MCP 接入指南（独立版）</a></li>
+            <li><a href="mcp-full.html">MCP 接入指南（完整版）</a></li>
+            <li><a href="oauth.html">MCP OAuth 2.1 接入说明</a></li>
+            <li><a href="cli.html">CLI 接入指南</a></li>
+            <li><a href="chat-event.html">ChatEvent 事件契约</a></li>
+            <li><a href="custom-api.html">自定义 API 工作流程</a></li>
+            <li><a href="ai-engine.html">AI 引擎接入文档</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">部署实施</div>
+          <ul>
+            <li><a href="ollama.html">Ollama 本地模型实施手册</a></li>
+            <li><a href="docker.html">Docker 服务实施手册</a></li>
+            <li><a class="is-active" aria-current="page" href="deploy-config.html">部署推荐配置</a></li>
+            <li><a href="s3.html">对象存储（S3 兼容）实施手册</a></li>
+            <li><a href="im.html">IM 接入手册（钉钉 / 飞书）</a></li>
+            <li><a href="capability-import.html">AI 能力包导入实施手册</a></li>
+            <li><a href="config-templates.html">部署配置模板</a></li>
+          </ul>
+        </div>
+      </nav>
+        </aside>
+        <div class="docs-backdrop" id="docsBackdrop"></div>
+
+        <article class="docs-article">
+          <header class="docs-article-head">
+            <div class="docs-article-meta">
+              <span class="doc-badge ed-enterprise">企业版</span>
+              <span class="docs-cat-pill">部署实施</span>
+            </div>
+            <h1>部署推荐配置</h1>
+            <p class="docs-article-desc">单机、多节点共享盘、Redis 与 S3 等部署形态的配置建议。</p>
+            <div class="docs-article-actions">
+              <button class="docs-menu-btn" type="button" id="docsMenuToggle" aria-controls="docsSidebar" aria-expanded="false">☰ 文档目录</button>
+              <a class="docs-dl" href="src/deploy-config.md" download>下载 Markdown</a>
+            </div>
+          </header>
+
+          <div class="docs-content">
+<blockquote>
+<p>本文给出 ET-AI（EasyTrack 智能体平台）在不同部署形态下的推荐配置，覆盖<strong>磁盘规划、Docker 沙箱、Redis、S3 对象存储</strong>。
+配套的最小差异配置模板见<a href="./config-templates.html">部署配置模板</a>，模板只含差异键，需合并到各节点 <code>homedir/config/config.yml</code>（同名键覆盖）。</p>
+</blockquote>
+<hr />
+<h2 id="1">1. 部署形态一览</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>形态</th>
+<th>适用场景</th>
+<th>节点数</th>
+<th>数据根</th>
+<th>对象存储</th>
+<th>Redis</th>
+<th>Docker 沙箱</th>
+<th>网关</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 单机</td>
+<td>开发 / 试点 / 小团队</td>
+<td>1</td>
+<td>本机 <code>{homedir}/ai-data-root</code></td>
+<td>不需要</td>
+<td>不需要</td>
+<td>可选（生产建议开）</td>
+<td>无要求</td>
+</tr>
+<tr>
+<td>② 多节点 + 共享盘</td>
+<td>2~5 节点，有 NFS/SMB 共享存储</td>
+<td>2~5</td>
+<td>共享挂载</td>
+<td>不需要（<code>storage.type=local</code>）</td>
+<td>不需要（版本轮询兜底）</td>
+<td>每节点 / 独立沙箱宿主</td>
+<td>按登录用户会话粘性</td>
+</tr>
+<tr>
+<td>③ 多节点 + 共享盘 + Redis</td>
+<td>2~N 节点，要求跨节点事件秒级生效</td>
+<td>2~N</td>
+<td>共享挂载</td>
+<td>不需要（<code>storage.type=local</code>）</td>
+<td>需要（<code>ai.cluster.redis.*</code>）</td>
+<td>每节点 / 独立沙箱宿主</td>
+<td>按登录用户会话粘性</td>
+</tr>
+<tr>
+<td>④ 多节点无共享盘（S3 + Redis，典型 3 节点）</td>
+<td>K8s / 弹性扩缩 / 多机房</td>
+<td>3 起</td>
+<td>各节点本地盘</td>
+<td><strong>必须</strong>（<code>ai.storage.type=s3</code>）</td>
+<td>推荐启用</td>
+<td>每节点 / 独立沙箱宿主</td>
+<td>按登录用户会话粘性</td>
+</tr>
+</tbody>
+</table></div>
+<p>多节点共性要求：
+- 除 <code>ai.config.server-url</code>（服务端本机可达地址，内网/回环优先）外，所有节点配置一致；
+- 网关按登录用户做会话粘性（工作区 <code>workspace/u{uid}_c{cid}</code> 无跨节点文件锁，文件缓存是 <code>move</code> 语义）：Nginx 开源版 <code>ip_hash</code>、OpenResty <code>sticky cookie</code>、七层 LB 开「会话保持」、自研网关按用户一致性哈希；
+- 节点时钟同步；
+- 数据库复用现有 EasyTrack 库，需含 AI 相关表（<code>ai_embedding</code>、<code>ai_file_cache</code>、<code>ai_file_object(_his)</code>、<code>ai_shared_file</code>、<code>ai_client_mcp_a2a_config</code> 等）。</p>
+<hr />
+<h2 id="2-1">2. 形态 ①：单机部署</h2>
+<h3 id="21">2.1 推荐规格</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>最低</th>
+<th>推荐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU / 内存</td>
+<td>4C / 8G</td>
+<td>8C / 16G（跑 Docker 沙箱时建议 ≥ 8C/16G）</td>
+</tr>
+<tr>
+<td>系统盘</td>
+<td>60GB</td>
+<td>60GB</td>
+</tr>
+<tr>
+<td>数据盘</td>
+<td>200GB</td>
+<td>300GB 起，可在线扩容</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-300gb">2.2 磁盘划分（300GB 数据盘示例）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>建议</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{homedir}/ai-data-root</code></td>
+<td>180GB</td>
+<td><code>skill/</code>、<code>workspace/</code>、<code>shared/</code>、<code>bootstrap/</code>、<code>apps/</code>、<code>materialized/</code>、<code>aiCache/</code>、<code>upload/</code>、<code>ttsCache/</code>、<code>docAnalysisCache/</code>、<code>summaries/</code>、<code>memory/</code>、<code>embedding/</code>、<code>weight/</code>、<code>job-status/</code>、<code>.backup/</code></td>
+</tr>
+<tr>
+<td>Docker 数据目录</td>
+<td>80GB</td>
+<td>沙箱镜像展开 ~6GB + Pandoc 镜像展开 ~8GB + 持久容器写层/用户工作区/已装依赖（增长最快）</td>
+</tr>
+<tr>
+<td>日志 / 临时文件 / 备份</td>
+<td>20GB</td>
+<td>AI 日志 20MB×7 滚动；<code>homedir/temp</code>、<code>zip_cache/temp</code></td>
+</tr>
+<tr>
+<td>余量</td>
+<td>20GB</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>不开 Docker 沙箱可省 80GB；纯聊天 + 轻量工具场景 200GB 数据盘足够。</p>
+<h3 id="23-standaloneyml">2.3 关键配置（对应 <code>standalone.yml</code>）</h3>
+<div class="codehilite"><pre><span></span><code><span class="nt">com.easytrack.pm.config.xml</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">url</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">home-temp</span><span class="p">:</span><span class="w"> </span><span class="s">"https://ai.example.com/pm"</span>
+
+<span class="nt">ai</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">config.disable-ai</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">        </span><span class="c1"># 企业版必须显式 false，否则默认 true 退化为纯聊天</span>
+<span class="w">  </span><span class="nt">config.name</span><span class="p">:</span><span class="w"> </span><span class="s">'et'</span>
+<span class="w">  </span><span class="c1"># config.data-dir: ''           # 留空 = {homedir}/ai-data-root</span>
+<span class="w">  </span><span class="c1"># config.embedding-store: file  # 单机默认 file（数据根 JSON）</span>
+<span class="w">  </span><span class="nt">client-config</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">store</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">file</span><span class="w">                   </span><span class="c1"># MCP/A2A 配置：单机 file</span>
+<span class="w">  </span><span class="nt">storage</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local</span>
+<span class="w">  </span><span class="c1"># 不配置 Redis：集群总线为 Noop</span>
+<span class="w">  </span><span class="c1"># skill:</span>
+<span class="w">  </span><span class="c1">#   security:</span>
+<span class="w">  </span><span class="c1">#     sandbox-mode: docker      # 生产建议 docker</span>
+</code></pre></div>
+
+<h3 id="24-redis-s3-docker">2.4 Redis / S3 / Docker</h3>
+<ul>
+<li><strong>Redis</strong>：不需要。未配置 <code>ai.cluster.redis.host</code> 时使用 Noop 总线。</li>
+<li><strong>S3</strong>：不需要。<code>storage.type: local</code>，文件落 <code>aiCache/files</code>，扫盘为准。</li>
+<li><strong>Docker 沙箱</strong>：可选，生产建议开启（<code>ai.skill.security.sandbox-mode: docker</code>），见第 7 节。</li>
+</ul>
+<hr />
+<h2 id="3-2-redis">3. 形态 ②：多节点 + 共享盘（无 Redis）</h2>
+<h3 id="31">3.1 推荐规格</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>每节点推荐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU / 内存</td>
+<td>8C / 16G 起（同机跑 Docker 沙箱按每容器 4g/4c 叠加）</td>
+</tr>
+<tr>
+<td>本地磁盘</td>
+<td>100~200GB（系统 40 + 应用/日志 30 + 本地临时/Docker 30~80）</td>
+</tr>
+<tr>
+<td>共享盘（NFS/SMB）</td>
+<td>1TB 起；100 活跃用户约 500GB~1TB，按 0.5~2GB/活跃用户 + 30% 余量规划</td>
+</tr>
+<tr>
+<td>节点数</td>
+<td>2~5</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32">3.2 共享盘要求</h3>
+<ul>
+<li>NFS4 推荐挂载参数：<code>rw,hard,timeo=600,retrans=2,noac</code>（代码大量依赖 <code>lastModified()</code> 判断 Skill / MCP / A2A 配置与向量库变化；<code>noac</code> 关闭属性缓存，压力大时可退化 <code>actimeo=5</code>）。</li>
+<li>Windows 共享盘：优先在配置中直接写 UNC 路径（服务账号看不到其他用户的映射盘符），或用同一服务账号 <code>net use</code> 持久映射。</li>
+<li>启动前做挂载点硬校验（<code>mountpoint -q</code> / <code>if not exist</code>），避免挂载失败时静默写本地目录。</li>
+<li>写权限覆盖 <code>skill/</code>、<code>workspace/</code>、<code>shared/</code>、<code>upload/</code>、<code>apps/</code>、<code>bootstrap/</code>、<code>materialized/</code>。</li>
+</ul>
+<h3 id="33-shared-diskyml">3.3 关键配置（对应 <code>shared-disk.yml</code>）</h3>
+<div class="codehilite"><pre><span></span><code><span class="nt">com.easytrack.pm.config.xml</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">url</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">home-temp</span><span class="p">:</span><span class="w"> </span><span class="s">"https://ai.example.com/pm"</span>
+
+<span class="nt">ai</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">config.disable-ai</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">config.name</span><span class="p">:</span><span class="w"> </span><span class="s">'et'</span>
+<span class="w">  </span><span class="nt">config.data-dir</span><span class="p">:</span><span class="w"> </span><span class="s">'/mnt/ai-data-root'</span><span class="w">   </span><span class="c1"># 所有节点挂同一共享挂载；多节点不可留空</span>
+<span class="w">  </span><span class="c1"># config.server-url: 'http://127.0.0.1:5000/pm'</span>
+<span class="w">  </span><span class="nt">config.embedding-store</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">db</span><span class="w">             </span><span class="c1"># 多节点必须 db（ai_embedding 表）</span>
+<span class="w">  </span><span class="nt">client-config</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">store</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">db</span><span class="w">                            </span><span class="c1"># MCP/A2A 配置存 DB（ai_client_mcp_a2a_config）</span>
+<span class="w">    </span><span class="nt">import-from-file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">              </span><span class="c1"># 升级迁移时一次性 true，完成后改回 false</span>
+<span class="w">  </span><span class="nt">storage</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local</span><span class="w">                          </span><span class="c1"># 共享盘模式保持 local</span>
+<span class="w">  </span><span class="c1"># 无 Redis：能力/模型配置刷新走版本轮询（默认 30s）</span>
+<span class="w">  </span><span class="c1"># capability-version-poll-delay: 30s</span>
+<span class="w">  </span><span class="c1"># model-config:</span>
+<span class="w">  </span><span class="c1">#   poll-delay: 30s</span>
+<span class="w">  </span><span class="c1"># skill:</span>
+<span class="w">  </span><span class="c1">#   security:</span>
+<span class="w">  </span><span class="c1">#     sandbox-mode: docker</span>
+</code></pre></div>
+
+<hr />
+<h2 id="4-3-redis">4. 形态 ③：多节点 + 共享盘 + Redis</h2>
+<p>在形态 ② 基础上增加 AI 集群总线配置，跨节点能力刷新 / 取消 / 文件变更等事件由 30s 轮询变为秒级通知。</p>
+<h3 id="41-shared-disk-redisyml">4.1 关键配置（对应 <code>shared-disk-redis.yml</code>）</h3>
+<div class="codehilite"><pre><span></span><code><span class="nt">ai</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">config.disable-ai</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">config.name</span><span class="p">:</span><span class="w"> </span><span class="s">'et'</span>
+<span class="w">  </span><span class="nt">config.data-dir</span><span class="p">:</span><span class="w"> </span><span class="s">'/mnt/ai-data-root'</span>
+<span class="w">  </span><span class="nt">config.embedding-store</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">db</span>
+<span class="w">  </span><span class="nt">client-config</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">store</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">db</span>
+<span class="w">    </span><span class="nt">import-from-file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">storage</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local</span>
+<span class="w">  </span><span class="nt">cluster</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">redis</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">host</span><span class="p">:</span><span class="w"> </span><span class="s">'&lt;REDIS_HOST&gt;'</span><span class="w">              </span><span class="c1"># 留空可回退平台 Redis（需平台已启用 Redis）</span>
+<span class="w">      </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6379</span>
+<span class="w">      </span><span class="nt">database</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span><span class="w">                       </span><span class="c1"># 独立连接建议单独 database</span>
+<span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3s</span>
+<span class="w">      </span><span class="c1"># username: ''</span>
+<span class="w">      </span><span class="c1"># password: ''</span>
+<span class="w">  </span><span class="nt">capability-version-poll-delay</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5m</span><span class="w">     </span><span class="c1"># 有 Redis 时轮询只做低频兜底</span>
+<span class="w">  </span><span class="c1"># model-config:</span>
+<span class="w">  </span><span class="c1">#   poll-delay: 5m</span>
+</code></pre></div>
+
+<h3 id="42-redis">4.2 Redis 要求</h3>
+<p>见第 8 节。要点：单实例或主从 + Sentinel 即可，内存 256MB~1GB 足够；不需要分片集群。</p>
+<hr />
+<h2 id="5-4s3-redis-3">5. 形态 ④：多节点无共享盘（S3 + Redis，典型 3 节点）</h2>
+<h3 id="51">5.1 推荐规格</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>每节点推荐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU / 内存</td>
+<td>8C / 16G（同机跑 Docker 沙箱另加 4g/4c 每容器）</td>
+</tr>
+<tr>
+<td>本地磁盘</td>
+<td>200GB 起：系统/应用/日志 50GB + 本地 <code>ai-data-root</code> 100GB（<code>workspace</code>、<code>aiCache</code> 本地缓存、<code>materialized</code> 懒拉取、<code>temp</code> 回源临时文件）+ Docker 50GB（若同机）</td>
+</tr>
+<tr>
+<td>对象存储（S3 兼容）</td>
+<td>bucket 起步 1TB 配额，按量扩容；所有节点可达</td>
+</tr>
+<tr>
+<td>Redis</td>
+<td>单实例或主从 + Sentinel（典型 1 主 2 从 / 3 Sentinel）</td>
+</tr>
+<tr>
+<td>节点数</td>
+<td>3 起（按副本数扩展）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="52-s3-redisyml">5.2 关键配置（对应 <code>s3-redis.yml</code>）</h3>
+<div class="codehilite"><pre><span></span><code><span class="nt">com.easytrack.pm.config.xml</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">url</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">home-temp</span><span class="p">:</span><span class="w"> </span><span class="s">"https://ai.example.com/pm"</span>
+
+<span class="nt">ai</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">config.disable-ai</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">config.name</span><span class="p">:</span><span class="w"> </span><span class="s">'et'</span>
+<span class="w">  </span><span class="c1"># config.data-dir 留空 = 各节点 {homedir}/ai-data-root（本地）</span>
+<span class="w">  </span><span class="nt">config.embedding-store</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">db</span>
+<span class="w">  </span><span class="nt">client-config</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">store</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">db</span>
+<span class="w">    </span><span class="nt">import-from-file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">storage</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3</span><span class="w">                            </span><span class="c1"># 无共享盘必须 s3（另需部署 et-ai-s3 扩展）</span>
+<span class="w">    </span><span class="nt">backfill-on-startup</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">          </span><span class="c1"># 仅从 local 迁移时一次性 true，完成后改回 false</span>
+<span class="w">    </span><span class="nt">backfill-delay-seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300</span>
+<span class="w">    </span><span class="nt">s3</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">endpoint</span><span class="p">:</span><span class="w"> </span><span class="s">'http://&lt;S3_HOST&gt;:8333'</span>
+<span class="w">      </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="s">'et-ai'</span><span class="w">                   </span><span class="c1"># 不存在会自动创建</span>
+<span class="w">      </span><span class="nt">access-key</span><span class="p">:</span><span class="w"> </span><span class="s">'&lt;S3_ACCESS_KEY&gt;'</span>
+<span class="w">      </span><span class="nt">secret-key</span><span class="p">:</span><span class="w"> </span><span class="s">'&lt;S3_SECRET_KEY&gt;'</span>
+<span class="w">      </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="s">'us-east-1'</span>
+<span class="w">  </span><span class="nt">cluster</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">redis</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">host</span><span class="p">:</span><span class="w"> </span><span class="s">'&lt;REDIS_HOST&gt;'</span>
+<span class="w">      </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6379</span>
+<span class="w">      </span><span class="nt">database</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3s</span>
+<span class="w">  </span><span class="nt">capability-version-poll-delay</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5m</span>
+</code></pre></div>
+
+<h3 id="53">5.3 边界与注意事项</h3>
+<ul>
+<li>工作区 <code>workspace/</code> 不做对象存储化：Skill / 脚本按真实文件路径执行，工作区保留在各节点本地盘，靠网关会话粘性保证同一用户落到同一节点。</li>
+<li><code>storage.type=s3</code> 时：文件本体在对象存储（节点本地 <code>aiCache</code> 为缓存），列表 / 过期以 <code>ai_file_cache</code> 表为准；<code>local</code> 模式扫盘为准，不写表不跑清理。</li>
+<li>对象存储不可用时：上传 / 生成仍本地可用，本地命中下载不受影响，仅跨节点回源失败并告警。</li>
+<li>本地缓存 miss 后从 S3 回源到 <code>{dataRoot}/temp/</code> 再走 Range 下载，响应结束删除临时文件；本地 <code>temp</code> 盘需留有余量。</li>
+</ul>
+<hr />
+<h2 id="6">6. 磁盘容量规划</h2>
+<h3 id="61">6.1 各形态磁盘汇总</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>形态</th>
+<th>每节点系统盘</th>
+<th>每节点数据盘</th>
+<th>共享存储 / S3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 单机</td>
+<td>60GB</td>
+<td>300GB（ai-data-root 180 + Docker 80 + 日志/备份 20 + 余量 20）</td>
+<td>无</td>
+</tr>
+<tr>
+<td>② 多节点共享盘</td>
+<td>60GB</td>
+<td>100~200GB（本地临时 + Docker）</td>
+<td>NFS/SMB 1TB 起</td>
+</tr>
+<tr>
+<td>③ 多节点共享盘 + Redis</td>
+<td>同上</td>
+<td>同上</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>④ 多节点 S3 + Redis</td>
+<td>60GB</td>
+<td>200GB（本地 ai-data-root 100 + 系统/日志 50 + Docker 50）</td>
+<td>S3 bucket 1TB 配额起</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="62">6.2 容量估算公式</h3>
+<ul>
+<li><strong>ai-data-root</strong>：<code>活跃用户数 × 每用户工作区(0.5~2GB) + 30 天产出物(日均生成量×30) + 备份(.backup 保留 30 天，约占 Skill/App 源体积 30%~50%) + 20% 余量</code></li>
+<li><strong>Docker</strong>：<code>镜像展开 14GB + 容器数 × 容器写层(每容器 10~30GB)</code>；容器写层随装包/工作区增长，需定期清理并监控</li>
+<li><strong>S3 bucket</strong>：<code>日均新增大文件(附件+产物+导出) × 保留天数 + 小文件(快照/摘要/临时) × 对应 TTL</code>，再按云厂商服务端冗余计费</li>
+<li><strong>Redis</strong>：<code>在线会话数 × 小 KV 平均 30KB + 锁/事件零星</code>，256MB~1GB 足够</li>
+<li><strong>数据库增量</strong>：AI 元数据/索引/向量表体积小，复用现有 PPM 库容量即可</li>
+</ul>
+<h3 id="63">6.3 各类目录的保留期（规划容量用）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>数据</th>
+<th>保留 / 清理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 产出物 <code>aiCache/files</code>（<code>artifact</code>）</td>
+<td>30 天（<code>AiFileCacheCleaner</code> 每天 4:10 按公司清理）</td>
+</tr>
+<tr>
+<td>临时中转（<code>temp</code>）</td>
+<td>2 小时</td>
+</tr>
+<tr>
+<td>请求快照</td>
+<td>默认 30 天（<code>ai.request-snapshot.ttl-days</code>）</td>
+</tr>
+<tr>
+<td>请求体 dump</td>
+<td>默认 3 天（<code>ai.chat.request-dump-ttl-days</code>）</td>
+</tr>
+<tr>
+<td>对话摘要</td>
+<td>默认 5 天</td>
+</tr>
+<tr>
+<td>Skill/App 删除备份 <code>.backup</code></td>
+<td>30 天（<code>ai.file-store.backup-retain-days</code>）</td>
+</tr>
+<tr>
+<td>文件历史 zip / 软删墓碑</td>
+<td>7 天 / 90 天（<code>ai.file-store.history-retain-days</code> / <code>tombstone-retain-days</code>）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="7-docker">7. Docker 沙箱配置</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>推荐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>所需镜像</td>
+<td><code>ppm2025:latest</code>（Shell 安全沙箱，tar ~1.5GB，导入后约 6GB）；<code>pandoc-mermaid-server:latest</code>（文档转换，tar ~1.9GB，导入后约 8GB）</td>
+</tr>
+<tr>
+<td>镜像磁盘预留</td>
+<td>≥ 20GB 起步（展开 ~14GB + 容器写层）；单机按 60~80GB 预留</td>
+</tr>
+<tr>
+<td>持久容器</td>
+<td>见下方命令，容器必须常驻（ET-AI 通过 <code>docker exec</code> 执行脚本、<code>docker cp</code> 推拉文件，零挂载）</td>
+</tr>
+<tr>
+<td>安全版本基线</td>
+<td>Node.js ≥ 24.22.1、Bun ≥ 1.4.4（CVE-2026-111497 修复线）</td>
+</tr>
+<tr>
+<td>启动模式</td>
+<td><code>ai.skill.security.sandbox-mode: docker</code>（生产）；<code>none</code> 仅开发</td>
+</tr>
+<tr>
+<td>容器运行时</td>
+<td><code>ai.skill.security.container-runtime: docker</code>（可选 podman / nerdctl）</td>
+</tr>
+</tbody>
+</table></div>
+<div class="codehilite"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--name<span class="w"> </span>et-skill-sandbox<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--memory<span class="w"> </span>4g<span class="w"> </span>--cpus<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--restart<span class="w"> </span>always<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ppm2025:latest<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>sleep<span class="w"> </span>infinity
+</code></pre></div>
+
+<ul>
+<li><code>--restart always</code>：机器/Docker 重启后自动拉起；不要用 <code>unless-stopped</code>。</li>
+<li><code>--memory</code> / <code>--cpus</code> 在创建容器时设置，代码通过 <code>docker exec</code> 执行时不传限制，直接继承。建议每容器 ≥ 2g/2cpus，生产 4g/4c；宿主机按「并发会话数 × 容器上限 + 应用本身」规划。</li>
+<li>多宿主池：<code>ai.skill.security.docker-hosts</code> 列出各宿主（<code>host</code> 必填，<code>container-name</code> / <code>workspace-path</code> 缺省继承全局），<strong>所有 ET 节点配置必须完全一致</strong>；默认 <code>docker-host-route-key: user</code>（按 <code>(companyId,userId)</code> 哈希路由，不需要网关粘性）；远程宿主使用 <code>ssh://user@ip</code>，禁止明文 <code>tcp://ip:2375</code>。</li>
+<li>多实例共用同一容器时，<code>docker-workspace-path</code> 按实例配置不同子路径（如 <code>/instance-a</code>）；发版前先清理容器工作区（容器写层会被 commit 进镜像）。</li>
+<li>容器访问域名不通时配置 <code>ai.skill.security.host-map</code>（容器可达 IPv4 → 域名列表），注入 Chrome <code>--host-resolver-rules</code>。</li>
+</ul>
+<hr />
+<h2 id="8-redis">8. Redis 配置</h2>
+<h3 id="81">8.1 用途与数据量</h3>
+<p>ET_AI 的 Redis 是控制面：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>集群事件总线</td>
+<td>频道 <code>et-ai:{实例}:events</code>，能力变更、记忆变更、请求取消、异步任务完成等事件，低频小 JSON</td>
+</tr>
+<tr>
+<td>分布式锁</td>
+<td>定时任务互斥、Skill 物化互斥（<code>SET NX EX</code> + watchdog 续期 + Lua 释放）</td>
+</tr>
+<tr>
+<td>小 KV</td>
+<td>上下文快照、结果缓存、开始提示、OAuth state/pending、待确认动作等，全部带 TTL</td>
+</tr>
+<tr>
+<td>节点心跳</td>
+<td><strong>不走 Redis</strong>，写数据库 <code>ai_runtime_state</code>（30s 续期、90s 过期）</td>
+</tr>
+</tbody>
+</table></div>
+<p>数据量小、key 数随在线用户/会话数波动、全部带 TTL，数据大头在共享盘/对象存储/数据库。</p>
+<h3 id="82">8.2 推荐配置</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>推荐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>部署形态</td>
+<td>单实例 或 主从 + Sentinel（如 1 主 2 从 + 3 Sentinel）；<strong>不需要 Redis Cluster 分片集群</strong></td>
+</tr>
+<tr>
+<td>内存</td>
+<td>256MB ~ 1GB 起步即可；有富文本/上下文快照等场景按在线用户数上调</td>
+</tr>
+<tr>
+<td>database</td>
+<td>独立连接建议 <code>database: 1</code>（与平台缓存 db 0 隔离）；不配 <code>ai.cluster.redis.host</code> 时可复用平台 Redis 连接工厂</td>
+</tr>
+<tr>
+<td>超时</td>
+<td><code>ai.cluster.redis.timeout: 3s</code></td>
+</tr>
+<tr>
+<td>持久化</td>
+<td>可选；不可用时总线有 30s 降级窗口回退到数据库，不影响业务主流程</td>
+</tr>
+<tr>
+<td>版本</td>
+<td>Redis 5.0 及以上（代码兼容 5.0；部分命令注释说明 GETEX 需 6.2 但未使用）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="83">8.3 降级行为</h3>
+<ul>
+<li>未配置 Redis：装配 <code>NoopAiClusterBus</code>，跨节点刷新靠版本轮询（默认 30s），定时/物化锁退化为数据库锁。</li>
+<li>Redis 故障：<code>RedisAiClusterBus</code> 进入 30s 降级窗口，<code>publish</code> 失败只记录降级（事件由轮询兜底），锁/KV 抛异常由调用方降级数据库。</li>
+</ul>
+<hr />
+<h2 id="9-s3">9. S3 对象存储配置</h2>
+<h3 id="91">9.1 何时需要</h3>
+<ul>
+<li>需要：无共享盘部署（K8s、弹性扩缩、多机房）、希望去掉共享盘单点。</li>
+<li>不需要：单机、多节点 + 共享盘（保持 <code>storage.type: local</code>）。</li>
+</ul>
+<h3 id="92">9.2 部署步骤</h3>
+<ol>
+<li>准备 S3 兼容服务（SeaweedFS / Ceph RGW / Garage / 云 OSS/S3；MinIO 开源版已归档，仅建议存量环境），bucket 所有 ET 节点可达。</li>
+<li>构建并部署 S3 扩展：thin jar <code>et-ai-s3-*.jar</code> + <code>target/lib/</code> 依赖（仅主产品缺失的 minio/okhttp/kotlin 等 jar）整目录复制到部署目录 <code>lib/</code>。</li>
+<li>启动参数追加 <code>-Dloader.path=lib</code>（主产品为 <code>layout=ZIP</code> / PropertiesLauncher）。</li>
+<li><code>homedir/config/config.yml</code> 配置：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="nt">ai</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">storage</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3</span>
+<span class="w">    </span><span class="nt">backfill-on-startup</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">       </span><span class="c1"># 仅迁移时一次性 true</span>
+<span class="w">    </span><span class="nt">backfill-delay-seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300</span>
+<span class="w">    </span><span class="nt">s3</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">endpoint</span><span class="p">:</span><span class="w"> </span><span class="s">'http://&lt;S3_HOST&gt;:8333'</span>
+<span class="w">      </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="s">'et-ai'</span><span class="w">                </span><span class="c1"># 不存在会自动创建</span>
+<span class="w">      </span><span class="nt">access-key</span><span class="p">:</span><span class="w"> </span><span class="s">'&lt;S3_ACCESS_KEY&gt;'</span>
+<span class="w">      </span><span class="nt">secret-key</span><span class="p">:</span><span class="w"> </span><span class="s">'&lt;S3_SECRET_KEY&gt;'</span>
+<span class="w">      </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="s">'us-east-1'</span>
+</code></pre></div>
+
+<h3 id="93-bucket">9.3 bucket 容量与生命周期</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>前缀</th>
+<th>内容</th>
+<th>建议生命周期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>temp/</code></td>
+<td>临时中转文件</td>
+<td>2 小时 ~ 1 天</td>
+</tr>
+<tr>
+<td><code>artifact/</code></td>
+<td>AI 产出物（导出、生成文件等）</td>
+<td>30 天（与 <code>AiFileCacheCleaner</code> 对齐）</td>
+</tr>
+<tr>
+<td><code>upload/</code></td>
+<td>聊天附件</td>
+<td>按业务保留策略</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>起步 1TB 配额，按公式（第 6.2 节）扩容。</li>
+<li>从 local 迁移到 s3：设置 <code>backfill-on-startup: true</code> 执行一次历史文件补索引与上传，完成后改回 <code>false</code>；回滚即移除扩展 jar 并改回 <code>storage.type: local</code>。</li>
+</ul>
+<hr />
+<h2 id="10">10. 配置模板对照</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模板文件</th>
+<th>形态</th>
+<th>关键差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>standalone.yml</code></td>
+<td>单机</td>
+<td>data-dir 本地；storage=local；embedding-store=file；client-config.store=file；无 Redis</td>
+</tr>
+<tr>
+<td><code>shared-disk.yml</code></td>
+<td>多机 + 共享盘（无 Redis）</td>
+<td>data-dir 共享挂载；embedding-store=db；client-config.store=db；storage=local</td>
+</tr>
+<tr>
+<td><code>shared-disk-redis.yml</code></td>
+<td>多机 + 共享盘 + Redis</td>
+<td>在上一档基础上配 <code>ai.cluster.redis.*</code>，版本轮询放宽到 5m</td>
+</tr>
+<tr>
+<td><code>s3-redis.yml</code></td>
+<td>多机 + S3 + Redis（无共享盘）</td>
+<td>data-dir 各节点本地；storage=s3 + <code>ai.storage.s3.*</code>；需 et-ai-s3 扩展与 <code>-Dloader.path=lib</code>；embedding-store / client-config=db；Redis</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="11">11. 上线验证清单</h2>
+<ol>
+<li><strong>数据同源</strong>：多节点任一节点写共享盘/S3 后，其他节点可见或可回源；各节点配置除 <code>server-url</code> 外一致。</li>
+<li><strong>共享挂载硬校验</strong>：<code>mountpoint -q</code> 不通过直接启动失败；NFS 参数含 <code>noac,hard</code>。</li>
+<li><strong>Redis（若启用）</strong>：<code>/api/ai/metric/cluster-nodes</code> 可见全部节点且 <code>redisAvailable=true</code>；断开 Redis 后 30s 内降级正常、业务不中断。</li>
+<li><strong>S3（若启用）</strong>：日志出现「S3 对象存储已启用」；生成产出物后 <code>ai_file_cache.object_key=artifact/{fileId}</code> 且 bucket 存在对象；删除本地文件后下载可回源（含 Range/206 视频拖动）。</li>
+<li><strong>粘性</strong>：同一登录用户连续请求落到同一节点。</li>
+<li><strong>Docker</strong>：<code>/api/ai/metric/docker-hosts</code> 各副本 <code>configMatched=true</code>；镜像版本满足 Node ≥ 24.22.1、Bun ≥ 1.4.4；容器 <code>--restart always</code>。</li>
+<li><strong>定时任务</strong>：集群同一时刻仅一个节点执行（无 Redis 时确保仅一个节点开启定时，或接受多节点执行风险）。</li>
+<li><strong>磁盘水位</strong>：<code>ai-data-root</code>、Docker 数据目录、共享盘 / bucket 使用率监控与告警。</li>
+</ol>
+          </div>
+
+          <nav class="docs-pager-nav" aria-label="上下篇">
+            <a class="docs-pager prev" href="docker.html"><span>上一篇</span><strong>Docker 服务实施手册</strong></a>
+            <a class="docs-pager next" href="s3.html"><span>下一篇</span><strong>对象存储（S3 兼容）实施手册</strong></a>
+          </nav>
+        </article>
+
+      <aside class="docs-toc" aria-label="本页目录">
+        <div class="docs-toc-title">本页目录</div>
+        <ul class="docs-toc-list"><li><a href="#1">1. 部署形态一览</a></li><li><a href="#2-1">2. 形态 ①：单机部署</a><ul class="docs-toc-list"><li><a href="#21">2.1 推荐规格</a></li><li><a href="#22-300gb">2.2 磁盘划分（300GB 数据盘示例）</a></li><li><a href="#23-standaloneyml">2.3 关键配置（对应 standalone.yml）</a></li><li><a href="#24-redis-s3-docker">2.4 Redis / S3 / Docker</a></li></ul></li><li><a href="#3-2-redis">3. 形态 ②：多节点 + 共享盘（无 Redis）</a><ul class="docs-toc-list"><li><a href="#31">3.1 推荐规格</a></li><li><a href="#32">3.2 共享盘要求</a></li><li><a href="#33-shared-diskyml">3.3 关键配置（对应 shared-disk.yml）</a></li></ul></li><li><a href="#4-3-redis">4. 形态 ③：多节点 + 共享盘 + Redis</a><ul class="docs-toc-list"><li><a href="#41-shared-disk-redisyml">4.1 关键配置（对应 shared-disk-redis.yml）</a></li><li><a href="#42-redis">4.2 Redis 要求</a></li></ul></li><li><a href="#5-4s3-redis-3">5. 形态 ④：多节点无共享盘（S3 + Redis，典型 3 节点）</a><ul class="docs-toc-list"><li><a href="#51">5.1 推荐规格</a></li><li><a href="#52-s3-redisyml">5.2 关键配置（对应 s3-redis.yml）</a></li><li><a href="#53">5.3 边界与注意事项</a></li></ul></li><li><a href="#6">6. 磁盘容量规划</a><ul class="docs-toc-list"><li><a href="#61">6.1 各形态磁盘汇总</a></li><li><a href="#62">6.2 容量估算公式</a></li><li><a href="#63">6.3 各类目录的保留期（规划容量用）</a></li></ul></li><li><a href="#7-docker">7. Docker 沙箱配置</a></li><li><a href="#8-redis">8. Redis 配置</a><ul class="docs-toc-list"><li><a href="#81">8.1 用途与数据量</a></li><li><a href="#82">8.2 推荐配置</a></li><li><a href="#83">8.3 降级行为</a></li></ul></li><li><a href="#9-s3">9. S3 对象存储配置</a><ul class="docs-toc-list"><li><a href="#91">9.1 何时需要</a></li><li><a href="#92">9.2 部署步骤</a></li><li><a href="#93-bucket">9.3 bucket 容量与生命周期</a></li></ul></li><li><a href="#10">10. 配置模板对照</a></li><li><a href="#11">11. 上线验证清单</a></li></ul>
+      </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="index.html">文档中心</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="docs.js?v=20261223c" defer></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>
