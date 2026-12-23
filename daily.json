@@ -1,0 +1,197 @@
+{
+  "startDate": "2026-12-23",
+  "timezone": "Asia/Shanghai",
+  "version": "v1.0.0",
+  "items": [
+    {
+      "id": "tool-annotation",
+      "category": "Tool",
+      "tag": "开发扩展",
+      "title": "用 @Tool 把一个动作注册成工具",
+      "summary": "给方法加上 @Tool 与 @ToolParam，启动后自动进入工具注册表，模型按意图检索后调用。",
+      "detail": "description 写清楚「做什么、什么时候用」；@ToolParam 描述参数含义、是否必填与别名。引擎负责路由与执行，模型不需要关心调用细节。",
+      "code": "@Tool(name = \"et_demo_echo\", description = \"回显输入文本。\")\npublic String echo(@ToolParam(description = \"要回显的文本\") String text) {\n    return text;\n}",
+      "codeLang": "Java · 简化示例",
+      "link": "#engine",
+      "linkText": "查看开发扩展点"
+    },
+    {
+      "id": "skill-flow",
+      "category": "Skill",
+      "tag": "流程复用",
+      "title": "把多步流程沉淀成一个 Skill",
+      "summary": "用目录、说明与脚本把固定做法沉淀下来，注册后在对话里被检索和复用。",
+      "detail": "适合 PPT 生成、PDF 处理、Mermaid 图表这类多步骤任务。相比每次重新描述步骤，Skill 让做法可复用、可维护。",
+      "code": null,
+      "codeLang": "",
+      "link": "#features",
+      "linkText": "查看产品特性"
+    },
+    {
+      "id": "script-api",
+      "category": "脚本",
+      "tag": "脚本型 API",
+      "title": "把 Python 脚本封装成可检索的 API",
+      "summary": "脚本注册后与内置能力同等参与检索与调度，例如网页抓取、语音合成、网页拍摄。",
+      "detail": "全新实例内置 3 个脚本型 API：抓取网页正文、本地语音合成、网页拍摄。把一次性脚本变成对话里可复用的能力。",
+      "code": null,
+      "codeLang": "",
+      "link": "#screens",
+      "linkText": "看脚本型 API 界面"
+    },
+    {
+      "id": "api-reuse",
+      "category": "API",
+      "tag": "一次封装多处复用",
+      "title": "一个 apiCode，对话和外部系统共用",
+      "summary": "通过 @AiApiFunction 或自定义 API 配置注册 apiCode，既服务对话，也可被脚本或外部系统调用。",
+      "detail": "API 能力与 Tool、Skill、MCP、A2A、脚本一起注册到能力注册中心，统一检索、统一调度，避免为每个入口重复实现同一件事。",
+      "code": null,
+      "codeLang": "",
+      "link": "#engine",
+      "linkText": "查看七类能力定义"
+    },
+    {
+      "id": "mcp-client",
+      "category": "MCP",
+      "tag": "接入外部工具",
+      "title": "把外部 MCP 服务器的工具接进来",
+      "summary": "在管理后台配置 MCP 服务器，发现并调用其工具，纳入统一的能力检索与调度。",
+      "detail": "这是作为 MCP 客户端接入外部工具。注意它和「对外提供 MCP Server 服务端能力」不是同一件事，后者依授权范围开放。",
+      "code": null,
+      "codeLang": "",
+      "link": "#faq",
+      "linkText": "查看 FAQ 说明"
+    },
+    {
+      "id": "a2a-client",
+      "category": "A2A",
+      "tag": "远程智能体",
+      "title": "把任务委派给远程 A2A 智能体",
+      "summary": "通过 Agent-to-Agent 协议连接远程智能体，把合适的子任务交给外部 Agent 执行。",
+      "detail": "和 MCP 接入工具不同，A2A 对接的是有自身任务边界的智能体。配置后同样进入统一的能力链路。",
+      "code": null,
+      "codeLang": "",
+      "link": "#faq",
+      "linkText": "查看 FAQ 说明"
+    },
+    {
+      "id": "confirm-card",
+      "category": "确认",
+      "tag": "先确认再执行",
+      "title": "有副作用的动作，先发一张确认卡片",
+      "summary": "在真正执行前把动作交给用户确认，确认后由分派器路由到对应执行器。",
+      "detail": "这是引擎拦截器链的一环：理解、检索、确认、执行、观测各司其职，减少误操作，也让每一步可追溯。",
+      "code": null,
+      "codeLang": "",
+      "link": "#engine",
+      "linkText": "查看执行流程"
+    },
+    {
+      "id": "schedule-task",
+      "category": "定时任务",
+      "tag": "按周期自动跑",
+      "title": "让重复工作按周期自动执行",
+      "summary": "把固定任务放进定时任务，按周期自动运行，不必每次手动触发。",
+      "detail": "适合日报汇总、定期巡检、周期性整理等场景。配合 Skill 与工具，让重复流程稳定复现。",
+      "code": null,
+      "codeLang": "",
+      "link": "#features",
+      "linkText": "查看产品特性"
+    },
+    {
+      "id": "monitor",
+      "category": "监控",
+      "tag": "运行结果看得见",
+      "title": "请求、Token、成本与能力总数，一屏看清",
+      "summary": "监控大盘集中呈现请求数、成功率、Token、成本、缓存命中率与能力总数。",
+      "detail": "支持按时间范围切换与审计，观察 AI 实际跑了什么、花了多少、哪些能力被调用。",
+      "code": null,
+      "codeLang": "",
+      "link": "#screens",
+      "linkText": "看运行监控界面"
+    },
+    {
+      "id": "local-data",
+      "category": "本地优先",
+      "tag": "数据在自己电脑",
+      "title": "SQLite 与数据目录，备份迁移都看得见",
+      "summary": "会话、记忆、文件与配置存放在本地 data/ppm_ai.db 与 ai-data-root/ 目录。",
+      "detail": "不依赖外部数据库，服务仅监听本机。升级时可保留数据目录，迁移时把目录一起带走即可。",
+      "code": "data/ppm_ai.db\nai-data-root/",
+      "codeLang": "数据位置",
+      "link": "#download",
+      "linkText": "查看下载与启动说明"
+    },
+    {
+      "id": "byok",
+      "category": "模型接入",
+      "tag": "自带 API Key",
+      "title": "模型自由接入，不绑供应商",
+      "summary": "在「管理后台 → 模型接入」配置自己的模型接口地址与 API Key。",
+      "detail": "随包不携带任何供应商密钥；没有配置模型时可以启动、登录和浏览管理后台，配置后即可开始对话。",
+      "code": null,
+      "codeLang": "",
+      "link": "#download",
+      "linkText": "查看首次启动说明"
+    },
+    {
+      "id": "sub-agent",
+      "category": "Agent",
+      "tag": "复杂任务拆解",
+      "title": "把复杂任务拆给子 Agent",
+      "summary": "Agent 带有角色与任务边界；复杂任务可以拆给子 Agent，支持后台运行与结果回传。",
+      "detail": "主对话不必被长任务阻塞，子 Agent 在后台执行后把结果交回来，由主流程继续整理与交付。",
+      "code": null,
+      "codeLang": "",
+      "link": "#engine",
+      "linkText": "查看 Agent 定义"
+    },
+    {
+      "id": "single-binary",
+      "category": "交付",
+      "tag": "单文件运行",
+      "title": "一个原生可执行文件，解压就能启动",
+      "summary": "GraalVM Native Image 编译，前端资源内嵌；不需要安装 JVM、Docker 或外部数据库。",
+      "detail": "Windows 下是 pm-ai.exe，Linux 下是一个二进制文件。公开包内置前端与运行时，首次启动会生成初始管理员。",
+      "code": "Windows: 解压后运行 run.bat\nLinux:   tar -xzf pm-ai-linux-x64.tar.gz && ./run.sh",
+      "codeLang": "启动方式",
+      "link": "#download",
+      "linkText": "前往下载"
+    },
+    {
+      "id": "gpg-verify",
+      "category": "安全",
+      "tag": "先验签再安装",
+      "title": "下载前先校验 SHA-256 与 GPG 签名",
+      "summary": "每次发布同时提供 SHA256SUMS.txt、SHA256SUMS.txt.asc 与发布公钥。",
+      "detail": "导入公钥并核对指纹后，先验证校验文件的签名，再验证下载包的 SHA-256，确认包未被篡改。",
+      "code": "gpg --import pm-ai-release-key.asc\ngpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt\nsha256sum -c SHA256SUMS.txt",
+      "codeLang": "Shell",
+      "link": "#verify",
+      "linkText": "查看校验步骤"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-23",
+      "version": "v1.0.0",
+      "title": "易趋灵犀首个公开版本",
+      "notes": [
+        "Windows / Linux 原生可执行文件与公开发布包",
+        "内嵌前端与个人版路径适配",
+        "随包内置 60 天通用试用 License",
+        "GPG 签名与 SHA-256 发布校验"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "version": "site",
+      "title": "推广站上线「每日灵犀」",
+      "notes": [
+        "每天自动轮换一个具体能力与用法",
+        "新增真实界面实录、引擎流程与七类能力定义"
+      ]
+    }
+  ]
+}
