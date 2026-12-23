@@ -83,16 +83,28 @@
       <div class="container feature-layout">
         <article class="feature-main">
           
-      <figure class="shot-card">
+      <figure class="shot-card shot-carousel" data-shot-carousel tabindex="0" aria-label="特性截图轮播">
         <div class="shot-window">
           <div class="shot-bar" aria-hidden="true">
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            <span class="shot-url">127.0.0.1:8000/pm/</span>
-            <span class="shot-tag">真实界面</span>
+            <span class="shot-url" data-shot-url>灵犀 · 管理后台 / 大模型接入</span>
+            <span class="shot-tag" data-shot-tag>真实界面</span>
+            <span class="shot-count" data-shot-count aria-hidden="true">1 / 3</span>
           </div>
-          <img src="../assets/screens/model-config.webp" width="1440" height="900" alt="易趋灵犀模型接入页：模型列表包含名称、模型代码、模型能力、用途与 API 标准等列" loading="eager">
+          <div class="shot-viewport">
+            <div class="shot-slide is-active" data-shot-slide data-url="灵犀 · 管理后台 / 大模型接入" data-tag="真实界面" data-title="大模型接入列表" data-caption="所有已注册的模型集中展示，支持注册新模型、删除与查看接入参考。"><img src="../assets/screens/byok-list.webp" width="1440" height="900" alt="灵犀管理后台大模型接入列表：DeepSeek-Response、DeepSeek-ChatCompletion、免-Qwen、免-GLM 等 16 条模型，带注册、删除与接入参考按钮" loading="eager" decoding="async"></div>
+            <div class="shot-slide" data-shot-slide data-url="灵犀 · 管理后台 / 大模型接入" data-tag="真实界面" data-title="注册模型" data-caption="注册模型时填写接口地址、API Key、模型代码与上下文窗口，并按能力勾选用途；接口地址填厂商 baseUrl 即可自动补全路径。"><img src="../assets/screens/byok-register.webp" width="1440" height="900" alt="注册模型表单：标题、启用状态、模型能力多选、用途、API 标准、接口地址、API-KEY、模型代码、上下文窗口、角色设定、描述与自定义请求头" loading="lazy" decoding="async"></div>
+            <div class="shot-slide" data-shot-slide data-url="灵犀 · 管理后台 / 大模型接入" data-tag="真实界面" data-title="大模型接入参考" data-caption="接入参考列清了每种能力对应的功能与请求形态，以及 baseUrl 与完整接口地址的填写规则。"><img src="../assets/screens/byok-reference.webp" width="1440" height="900" alt="大模型接入参考抽屉：能力分配表（文本、图片/视觉、图片生成、图片编辑、音频、视频、文档）与地址填写规则" loading="lazy" decoding="async"></div>
+          </div>
+            <button class="shot-arrow prev" type="button" data-shot-prev aria-label="上一张"><span aria-hidden="true">‹</span></button>
+            <button class="shot-arrow next" type="button" data-shot-next aria-label="下一张"><span aria-hidden="true">›</span></button>
         </div>
-        <figcaption><strong>模型接入页</strong><span>在模型接入页注册模型，填写名称、模型能力、用途、接口形式（API 标准）、接口地址、模型代码与 API Key；未配置模型时对话页会引导到这里。</span></figcaption>
+        <figcaption data-shot-caption><strong>大模型接入列表</strong><span>所有已注册的模型集中展示，支持注册新模型、删除与查看接入参考。</span></figcaption>
+        <div class="shot-thumbs" role="group" aria-label="截图缩略图">
+            <button class="shot-thumb is-active" type="button" data-shot-index="0" aria-label="查看第 1 张：大模型接入列表" aria-current="true"><img src="../assets/screens/byok-list.webp" alt="" loading="lazy" decoding="async"></button>
+            <button class="shot-thumb" type="button" data-shot-index="1" aria-label="查看第 2 张：注册模型"><img src="../assets/screens/byok-register.webp" alt="" loading="lazy" decoding="async"></button>
+            <button class="shot-thumb" type="button" data-shot-index="2" aria-label="查看第 3 张：大模型接入参考"><img src="../assets/screens/byok-reference.webp" alt="" loading="lazy" decoding="async"></button>
+        </div>
       </figure>
     
           <div class="doc" id="doc">
@@ -189,6 +201,70 @@
       <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
     </div>
   </footer>
+
+  
+  <script>
+  (function () {
+    var root = document.querySelector("[data-shot-carousel]");
+    if (!root || !root.classList.contains("shot-carousel")) return;
+    var slides = Array.prototype.slice.call(root.querySelectorAll("[data-shot-slide]"));
+    var thumbs = Array.prototype.slice.call(root.querySelectorAll(".shot-thumb"));
+    var urlEl = root.querySelector("[data-shot-url]");
+    var tagEl = root.querySelector("[data-shot-tag]");
+    var countEl = root.querySelector("[data-shot-count]");
+    var capEl = root.querySelector("[data-shot-caption]");
+    var prev = root.querySelector("[data-shot-prev]");
+    var next = root.querySelector("[data-shot-next]");
+    var viewport = root.querySelector(".shot-viewport");
+    var cur = 0;
+    function show(n) {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle("is-active", i === cur); });
+      thumbs.forEach(function (t, i) {
+        var on = i === cur;
+        t.classList.toggle("is-active", on);
+        if (on) { t.setAttribute("aria-current", "true"); } else { t.removeAttribute("aria-current"); }
+      });
+      var s = slides[cur];
+      if (urlEl) urlEl.textContent = s.getAttribute("data-url") || "";
+      if (tagEl) tagEl.textContent = s.getAttribute("data-tag") || "";
+      if (countEl) countEl.textContent = (cur + 1) + " / " + slides.length;
+      if (capEl) {
+        capEl.textContent = "";
+        var st = document.createElement("strong");
+        st.textContent = s.getAttribute("data-title") || "";
+        var sp = document.createElement("span");
+        sp.textContent = s.getAttribute("data-caption") || "";
+        capEl.appendChild(st);
+        capEl.appendChild(sp);
+      }
+    }
+    if (prev) prev.addEventListener("click", function () { show(cur - 1); });
+    if (next) next.addEventListener("click", function () { show(cur + 1); });
+    thumbs.forEach(function (t) {
+      t.addEventListener("click", function () { show(Number(t.getAttribute("data-shot-index"))); });
+    });
+    root.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+    });
+    var sx = null, sy = null;
+    if (viewport) {
+      viewport.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      }, { passive: true });
+      viewport.addEventListener("touchend", function (e) {
+        if (sx === null) return;
+        var dx = e.changedTouches[0].clientX - sx;
+        var dy = e.changedTouches[0].clientY - sy;
+        sx = null; sy = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    }
+  })();
+  </script>
 
   <script src="../app.js" defer></script>
 </body>
