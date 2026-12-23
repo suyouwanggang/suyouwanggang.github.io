@@ -1,7 +1,7 @@
 /* Documentation center — shares tokens and shell styles with styles.css */
 
 .container.docs-container {
-  width: min(1280px, calc(100% - 48px));
+  width: min(1600px, calc(100% - 48px));
 }
 
 /* Hero */
@@ -741,7 +741,7 @@
   color: var(--cyan);
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1340px) {
   .docs-layout,
   .docs-layout.no-toc {
     grid-template-columns: 228px minmax(0, 1fr);
