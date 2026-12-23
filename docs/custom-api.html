@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>自定义 API 接入指南 — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
-  <meta name="description" content="把已有 HTTP 接口配置成 AI 能力：API 项目、认证、参数、发布与验证。">
+  <meta name="description" content="把已有 HTTP 接口配置成 AI 能力：AI 对话创建或手工配置、认证、参数、发布与验证。">
   <meta property="og:title" content="自定义 API 接入指南 — 文档中心 — 易趋灵犀 EasyTrack Mind">
-  <meta property="og:description" content="把已有 HTTP 接口配置成 AI 能力：API 项目、认证、参数、发布与验证。">
+  <meta property="og:description" content="把已有 HTTP 接口配置成 AI 能力：AI 对话创建或手工配置、认证、参数、发布与验证。">
   <meta property="og:type" content="article">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=20261223d">
@@ -115,7 +115,7 @@
               <span class="docs-cat-pill">集成与 API</span>
             </div>
             <h1>自定义 API 接入指南</h1>
-            <p class="docs-article-desc">把已有 HTTP 接口配置成 AI 能力：API 项目、认证、参数、发布与验证。</p>
+            <p class="docs-article-desc">把已有 HTTP 接口配置成 AI 能力：AI 对话创建或手工配置、认证、参数、发布与验证。</p>
             <div class="docs-article-actions">
               <button class="docs-menu-btn" type="button" id="docsMenuToggle" aria-controls="docsSidebar" aria-expanded="false">☰ 文档目录</button>
               <a class="docs-dl" href="src/custom-api.md" download>下载 Markdown</a>
@@ -128,10 +128,27 @@
 <p>自定义 API 面向的是<strong>已有 HTTP 接口</strong>：既可以是外部系统的接口，也可以是本系统内部的接口（填相对路径，自动带当前调用者登录态）。不需要写代码，由管理员在页面上把接口的地址、方法、参数和请求头配置进来，系统按配置代为发起请求。</p>
 <ul>
 <li>入口：管理后台 →「扩展」（自定义 API 能力列表）。</li>
+<li>创建方式：优先用 <strong>AI 对话创建</strong>（见第二节），也可以按后续章节在页面上手工配置；两种方式读写同一份配置，可随时互相补充。</li>
 <li>能力编码（apiCode）自动生成，形式为 <code>ext.{实例名}.{编码}</code>，其中「编码」是你在表单里填写的值。</li>
 <li>中文名、编码保存后都可以修改；但编码已被智能体或脚本 API 引用后，修改需同步更新引用方。</li>
 </ul>
-<h2 id="api">二、先建 API 项目（公共地址与公共请求头）</h2>
+<h2 id="ai">二、创建方式：优先用 AI 对话创建</h2>
+<p>自定义 API 的配置接口已开放给 AI：描述接口地址、鉴权方式和参数，由 AI 调用管理接口完成创建，不必手工逐项填表。适合接口多、参数多，或先把接口跑通再细调的场景。</p>
+<p><strong>怎么做</strong></p>
+<ol>
+<li>在对话里说明要接的接口与用途，例如：「把 <code>https://api.example.com</code> 的 <code>GET /v1/orders/{id}</code> 接进来，用 <code>Authorization: Bearer xxx</code> 鉴权，功能是查询订单详情」。</li>
+<li>AI 会先确认再调用 <code>custom.api.project.save</code> 创建 API 项目（公共地址与公共请求头）、调用 <code>custom.api.save</code> 创建接口定义与参数。</li>
+<li>AI 保存后是<strong>草稿</strong>，需要发布才对对话可用：发布用 <code>custom.api.publish</code>，停用用 <code>custom.api.disable</code>；查询用 <code>custom.api.list</code> / <code>custom.api.info</code>。项目发布（<code>custom.api.project.publish</code>）会级联发布组内草稿接口。</li>
+<li>发布后让 AI 用真实参数试跑一次：成功与失败都记在「日志」页签，也可打开该接口用右侧 AI 助手核对或修改。</li>
+</ol>
+<p><strong>注意</strong></p>
+<ul>
+<li><strong>权限</strong>：这些管理接口要求<strong>公司管理员</strong>，普通用户让 AI 创建或发布会失败。</li>
+<li><strong>表单内 AI 助手</strong>：打开某个自定义 API 后，右侧助手可以继续按对话修改当前配置（如「把方法改成 POST」「加 pageNo / pageSize 两个查询参数」），改动即时落库并刷新表单；删除、停用、发布这类操作会先说明影响。</li>
+<li><strong>录入后核对</strong>：AI 写进去的定义建议回表单看一遍——请求路径与参数名是否与接口一致、请求头凭据是否齐全、状态是否已发布。</li>
+<li>手工配置的完整字段说明见后续章节；AI 创建后同样可以用表单继续编辑。</li>
+</ul>
+<h2 id="api">三、手工创建：先建 API 项目（公共地址与公共请求头）</h2>
 <p>同一系统的接口通常共用一个域名和一套鉴权。把这些公共部分放到 API 项目里，组内接口不必重复填写。</p>
 <p>入口：左栏「API 项目」→「管理」→「新建项目」。</p>
 <div class="table-wrap"><table>
@@ -166,7 +183,7 @@
 <li>删除项目不会删除接口，组内接口回到「未分组」。</li>
 <li>不建项目也可以：新建接口时地址直接填完整的 <code>http(s)://</code> 地址即可。</li>
 </ul>
-<h2 id="_2">三、身份认证</h2>
+<h2 id="_2">四、身份认证</h2>
 <p>外部 HTTP 接口不会自动带本系统的登录态，按场景选择认证方式：</p>
 <div class="table-wrap"><table>
 <thead>
@@ -282,7 +299,7 @@
 <li>已配置的请求头在拦截器之前写入 <code>builder</code>，拦截器里可用 <code>builder.setHeader(...)</code> 覆盖同名头；</li>
 <li>当前用户通过 <code>AiChatContext.getCurrentContext().getUser()</code> 获取，可取 <code>getId()</code> / <code>getName()</code> / <code>getDisplayName()</code> / <code>getCompanyID()</code> / <code>getJobNumber()</code>。</li>
 </ul>
-<h2 id="api_1">四、新建 API</h2>
+<h2 id="api_1">五、手工新建 API</h2>
 <p>入口：管理后台 →「扩展」→「新建」。保存后可在表单里继续编辑，或发布上线。</p>
 <div class="table-wrap"><table>
 <thead>
@@ -358,16 +375,7 @@
 </tbody>
 </table></div>
 <p>各子表每列填说明、类型、是否必填、示例。</p>
-<h3 id="ai">也可以直接用 AI 对话录入</h3>
-<p>自定义 API 的管理接口已开放给 AI，不必手工逐项填表：</p>
-<ul>
-<li><strong>对话创建 / 修改</strong>：直接告诉 AI 要接哪个接口，例如「把 <code>https://api.example.com</code> 的 <code>GET /v1/orders/{id}</code> 接进来，用 <code>Authorization: Bearer xxx</code> 鉴权」。AI 会先确认再调用 <code>custom.api.project.save</code> / <code>custom.api.save</code> 创建 API 项目和 API 定义，发布用 <code>custom.api.publish</code>，停用用 <code>custom.api.disable</code>；查询用 <code>custom.api.list</code> / <code>custom.api.info</code>。</li>
-<li><strong>权限</strong>：这些管理接口要求<strong>公司管理员</strong>，普通用户让 AI 创建或发布会失败。</li>
-<li><strong>状态</strong>：AI 保存后同样是草稿，仍需发布才对 AI 可用；项目发布（<code>custom.api.project.publish</code>）会级联发布组内草稿接口。</li>
-<li><strong>表单内 AI 助手</strong>：打开某个自定义 API 后，右侧助手可以直接按对话修改当前配置（如「把方法改成 POST」「加 pageNo / pageSize 两个查询参数」），改动即时落库并刷新表单；删除、停用、发布这类操作会先说明影响。</li>
-<li><strong>录入后核对</strong>：AI 写进去的定义建议回表单核对一遍——请求路径与参数名是否与接口一致、请求头凭据是否齐全、状态是否已发布；再用日志页签或右侧助手实际试跑一次确认。</li>
-</ul>
-<h2 id="_3">五、状态、发布与验证</h2>
+<h2 id="_3">六、状态、发布与验证</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -427,7 +435,7 @@
 </li>
 <li>设置后可继续用 AI 修改或关闭；改动会记录在「配置变更」审计里，可核对 <code>confirmRequired</code>、<code>confirmTitle</code>、<code>confirmContent</code>、<code>confirmType</code>、<code>requireAdmin</code> 的变更。</li>
 </ul>
-<h2 id="_5">六、排障</h2>
+<h2 id="_5">七、排障</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -472,7 +480,7 @@
 
       <aside class="docs-toc" aria-label="本页目录">
         <div class="docs-toc-title">本页目录</div>
-        <ul class="docs-toc-list"><li><a href="#_1">一、定位与入口</a></li><li><a href="#api">二、先建 API 项目（公共地址与公共请求头）</a></li><li><a href="#_2">三、身份认证</a><ul class="docs-toc-list"><li><a href="#hmac-et">请求拦截器示例：HMAC 签名 + 传递 ET 用户身份</a></li></ul></li><li><a href="#api_1">四、新建 API</a><ul class="docs-toc-list"><li><a href="#ai">也可以直接用 AI 对话录入</a></li></ul></li><li><a href="#_3">五、状态、发布与验证</a><ul class="docs-toc-list"><li><a href="#_4">仅管理员执行与敏感操作确认</a></li></ul></li><li><a href="#_5">六、排障</a></li></ul>
+        <ul class="docs-toc-list"><li><a href="#_1">一、定位与入口</a></li><li><a href="#ai">二、创建方式：优先用 AI 对话创建</a></li><li><a href="#api">三、手工创建：先建 API 项目（公共地址与公共请求头）</a></li><li><a href="#_2">四、身份认证</a><ul class="docs-toc-list"><li><a href="#hmac-et">请求拦截器示例：HMAC 签名 + 传递 ET 用户身份</a></li></ul></li><li><a href="#api_1">五、手工新建 API</a></li><li><a href="#_3">六、状态、发布与验证</a><ul class="docs-toc-list"><li><a href="#_4">仅管理员执行与敏感操作确认</a></li></ul></li><li><a href="#_5">七、排障</a></li></ul>
       </aside>
       </div>
     </div>
