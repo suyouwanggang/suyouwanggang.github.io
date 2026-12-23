@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>让重复工作按周期自动执行 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="把固定任务放进定时任务，按周期自动运行，不必每次手动触发。">
+  <meta property="og:title" content="让重复工作按周期自动执行 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="把固定任务放进定时任务，按周期自动运行，不必每次手动触发。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../feature.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="../index.html#verify">校验</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="feature-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="../index.html">首页</a><span>/</span>
+          <a href="../index.html#daily">每日灵犀</a><span>/</span>
+          <span aria-current="page">让重复工作按周期自动执行</span>
+        </nav>
+        <div class="feature-hero-grid">
+          <div class="feature-hero-copy">
+            <div class="feature-badges">
+              <span class="f-badge">定时任务</span>
+              <span class="f-badge tag">按周期自动跑</span>
+              <span class="f-issue">每日灵犀 · 第 08 期</span>
+            </div>
+            <h1>让重复工作按周期自动执行</h1>
+            <p class="feature-lead">把固定任务放进定时任务，按周期自动运行，不必每次手动触发。</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#doc">阅读完整文档</a>
+              <a class="btn btn-ghost" href="../index.html#download">下载体验</a>
+            </div>
+          </div>
+          <aside class="feature-facts" aria-label="特性信息">
+            <div><span>分类</span><strong>定时任务</strong></div>
+            <div><span>标签</span><strong>按周期自动跑</strong></div>
+            <div><span>阅读</span><strong>3 分钟</strong></div>
+            <div><span>版本</span><strong>v1.0.0</strong></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-body">
+      <div class="container feature-layout">
+        <article class="feature-main">
+          
+      <figure class="shot-card">
+        <div class="shot-window">
+          <div class="shot-bar" aria-hidden="true">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="shot-url">127.0.0.1:8000/pm/</span>
+            <span class="shot-tag">真实界面</span>
+          </div>
+          <img src="../assets/screens/schedule.webp" width="1440" height="900" alt="易趋灵犀定时任务页：任务列表与新建定时任务入口" loading="eager">
+        </div>
+        <figcaption><strong>定时任务页</strong><span>列表展示任务名称、执行内容、执行周期、下次执行、上次执行、执行结果与状态，支持新建定时任务。</span></figcaption>
+      </figure>
+    
+          <div class="doc" id="doc">
+            <section class="doc-section" id="use-case"><h2>适用场景</h2><ul class="doc-list"><li>每天或每周生成固定格式的日报、周报、汇总材料。</li><li>周期性巡检：检查项目风险、待办、数据异常或文件状态。</li><li>定期整理资料、归档文件、更新固定文档。</li><li>把已经跑通的 Skill 或流程变成稳定的周期任务。</li></ul></section><section class="doc-section" id="fields"><h2>任务列表里的信息</h2><dl class="doc-kv"><div><dt>任务名称</dt><dd>任务的短名称，便于在列表中识别。</dd></div><div><dt>执行内容</dt><dd>任务要做什么的一句话描述或具体指令。</dd></div><div><dt>执行周期</dt><dd>任务的触发周期，决定下次执行时间。</dd></div><div><dt>下次执行</dt><dd>按当前周期计算出的下一次触发时间。</dd></div><div><dt>上次执行</dt><dd>最近一次运行时间，用来判断是否按预期执行。</dd></div><div><dt>执行结果</dt><dd>最近一次运行的结果或状态摘要。</dd></div><div><dt>状态</dt><dd>任务当前是否启用。</dd></div></dl></section><section class="doc-section" id="how-to"><h2>新建定时任务</h2><ol class="doc-steps"><li><strong>进入页面</strong>打开「管理后台 → 定时任务」。</li><li><strong>新建任务</strong>点击「新建定时任务」，填写任务名称。</li><li><strong>描述任务</strong>写清执行内容：要处理什么、输出什么、有哪些限制。</li><li><strong>绑定能力</strong>选择或填写能力编码，让任务知道调用哪个已注册能力或 Skill。</li><li><strong>设置周期</strong>配置执行周期，保存后确认任务状态为启用。</li><li><strong>观察结果</strong>在列表中查看下次执行、上次执行与执行结果；异常时到监控与审计排查。</li></ol></section><section class="doc-section" id="notes"><h2>注意事项</h2><div class="doc-callout"><p><strong>先配好模型。</strong>定时任务依赖可用模型；没有配置模型时任务无法正常完成，请先在「模型接入」完成配置。</p><p><strong>本机需要运行。</strong>个人版是本地服务，进程退出或电脑休眠时任务不会触发；需要稳定运行请保持进程存活。</p><p><strong>授权要覆盖定时任务。</strong>随包试用授权包含 <code>schedule</code> 能力；替换授权时注意保留对应特性。</p></div><ul class="doc-list"><li>执行内容尽量写具体，避免依赖运行时的临时上下文。</li><li>有副作用的周期任务要确认影响范围，避免重复写入。</li><li>首次创建后先手动验证流程，再交给周期执行。</li></ul></section>
+          </div>
+          <nav class="feature-pager" aria-label="上一篇与下一篇">
+            <a class="pager-link prev" href="confirm-card.html">
+              <span>← 上一篇 · 确认</span>
+              <strong>有副作用的动作，先发一张确认卡片</strong>
+            </a>
+            <a class="pager-link next" href="monitor.html">
+              <span>下一篇 · 监控 →</span>
+              <strong>请求、Token、成本与能力总数，一屏看清</strong>
+            </a>
+          </nav>
+        </article>
+
+        <aside class="feature-side">
+          <div class="side-card toc-card">
+            <h3>本页目录</h3>
+            <ol><li><a href="#use-case">适用场景</a></li><li><a href="#fields">任务列表里的信息</a></li><li><a href="#how-to">新建定时任务</a></li><li><a href="#notes">注意事项</a></li></ol>
+          </div>
+          <div class="side-card">
+            <h3>相关特性</h3>
+            <div class="related-list"><a href="skill-flow.html">把多步流程沉淀成一个 Skill</a><a href="monitor.html">请求、Token、成本与能力总数，一屏看清</a><a href="tool-annotation.html">用 @Tool 把一个动作注册成工具</a></div>
+          </div>
+          <div class="side-card side-cta">
+            <h3>想亲手试试？</h3>
+            <p>下载 v1.0.0，本地几分钟内跑起来。</p>
+            <a class="btn btn-primary btn-block" href="../index.html#download">下载易趋灵犀</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="feature-cta">
+      <div class="container">
+        <div class="feature-cta-inner">
+          <div>
+            <h2>每天认识一个具体特性</h2>
+            <p>回到「每日灵犀」看看今天的内容，或继续浏览全部特性文档。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="../index.html#daily">回到每日灵犀</a>
+            <a class="btn btn-ghost" href="../index.html#features">全部特性</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>
