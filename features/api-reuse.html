@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一个 apiCode，对话和外部系统共用 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="通过 @AiApiFunction 或自定义 API 配置注册 apiCode，既服务对话，也可被脚本或外部系统调用。">
+  <meta property="og:title" content="一个 apiCode，对话和外部系统共用 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="通过 @AiApiFunction 或自定义 API 配置注册 apiCode，既服务对话，也可被脚本或外部系统调用。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../feature.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="../index.html#verify">校验</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="feature-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="../index.html">首页</a><span>/</span>
+          <a href="../index.html#daily">每日灵犀</a><span>/</span>
+          <span aria-current="page">一个 apiCode，对话和外部系统共用</span>
+        </nav>
+        <div class="feature-hero-grid">
+          <div class="feature-hero-copy">
+            <div class="feature-badges">
+              <span class="f-badge">API</span>
+              <span class="f-badge tag">一次封装多处复用</span>
+              <span class="f-issue">每日灵犀 · 第 04 期</span>
+            </div>
+            <h1>一个 apiCode，对话和外部系统共用</h1>
+            <p class="feature-lead">通过 @AiApiFunction 或自定义 API 配置注册 apiCode，既服务对话，也可被脚本或外部系统调用。</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#doc">阅读完整文档</a>
+              <a class="btn btn-ghost" href="../index.html#download">下载体验</a>
+            </div>
+          </div>
+          <aside class="feature-facts" aria-label="特性信息">
+            <div><span>分类</span><strong>API</strong></div>
+            <div><span>标签</span><strong>一次封装多处复用</strong></div>
+            <div><span>阅读</span><strong>3 分钟</strong></div>
+            <div><span>版本</span><strong>v1.0.0</strong></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-body">
+      <div class="container feature-layout">
+        <article class="feature-main">
+          
+      <figure class="shot-card">
+        <div class="shot-window">
+          <div class="shot-bar" aria-hidden="true">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="shot-url">127.0.0.1:8000/pm/</span>
+            <span class="shot-tag">真实界面</span>
+          </div>
+          <img src="../assets/screens/api-ext.webp" width="1440" height="900" alt="易趋灵犀扩展与 API 项目页：新建自定义 API、管理 API 项目、接入指南" loading="eager">
+        </div>
+        <figcaption><strong>扩展 / API 项目页</strong><span>在扩展页可以新建自定义 API、管理 API 项目，并查看接入指南。</span></figcaption>
+      </figure>
+    
+          <div class="doc" id="doc">
+            <section class="doc-section" id="use-case"><h2>适用场景</h2><ul class="doc-list"><li>已有业务接口，不想为对话再实现一遍，希望对话直接复用。</li><li>需要暴露一个自定义 HTTP 接口给模型调用或给脚本编排。</li><li>同一能力既要服务对话，也要被脚本、子 Agent 或外部系统按 apiCode 调用。</li><li>希望所有调用走同一条调度链路，统一出现在监控与审计里。</li></ul></section><section class="doc-section" id="how-register"><h2>两种接入方式</h2><dl class="doc-kv"><div><dt><code>@AiApiFunction</code></dt><dd>在平台代码中用注解声明 AI 可调用的接口方法，注册为 apiCode。</dd></div><div><dt>自定义 API</dt><dd>在「管理后台 → 扩展 / API 项目」中新建自定义 API，配置接口信息并纳入统一检索。</dd></div><div><dt><code>apiCode</code></dt><dd>能力的唯一调用标识，对话、脚本与外部入口都按它定位到同一个能力。</dd></div></dl><p>注册完成后，API 与 Tool、Skill、MCP、A2A、脚本一起进入能力注册中心，统一检索、统一调度，避免为每个入口重复实现同一件事。</p></section><section class="doc-section" id="how-it-works"><h2>工作原理</h2><ol class="doc-steps"><li><strong>注册</strong>声明 apiCode、功能说明与参数，进入能力注册中心。</li><li><strong>检索</strong>对话或脚本按意图或 apiCode 找到对应接口。</li><li><strong>调用</strong>按接口约定传入参数，由平台统一调度执行。</li><li><strong>记录</strong>调用过程与结果进入监控、审计，便于观察与排障。</li><li><strong>复用</strong>同一 apiCode 可同时被对话、脚本、子 Agent 或外部系统使用。</li></ol></section><section class="doc-section" id="compare"><h2>和 Tool 怎么选</h2><dl class="doc-kv"><div><dt>Tool</dt><dd>面向模型的动作封装，重点是让模型容易选对、填对参数。</dd></div><div><dt>API</dt><dd>面向接口复用，重点是已有能力或自定义 HTTP 接口的统一接入。</dd></div><div><dt>共同点</dt><dd>两者都注册到统一能力链路，都能被检索、调度与记录。</dd></div><div><dt>选型建议</dt><dd>单一动作优先 Tool；已有接口或需要跨入口复用优先 API。</dd></div></dl></section><section class="doc-section" id="notes"><h2>注意事项</h2><div class="doc-callout"><p><strong>说明决定检索质量。</strong>apiCode 名称稳定、说明准确，模型才容易在正确时机选中它。</p><p><strong>接口参数要可校验。</strong>明确必填项、类型与范围，避免把错误参数直接传给下游。</p></div><ul class="doc-list"><li>面向外部系统的接口要单独评估鉴权与访问范围，不要把内部管理接口直接暴露。</li><li>有副作用的 API 调用应走确认流程，并在说明中写清影响。</li><li>接口升级时保持兼容，避免破坏已有对话与脚本的调用。</li></ul></section>
+          </div>
+          <nav class="feature-pager" aria-label="上一篇与下一篇">
+            <a class="pager-link prev" href="script-api.html">
+              <span>← 上一篇 · 脚本</span>
+              <strong>把脚本封装成可检索的 API</strong>
+            </a>
+            <a class="pager-link next" href="mcp-client.html">
+              <span>下一篇 · MCP →</span>
+              <strong>把外部 MCP 服务器的工具接进来</strong>
+            </a>
+          </nav>
+        </article>
+
+        <aside class="feature-side">
+          <div class="side-card toc-card">
+            <h3>本页目录</h3>
+            <ol><li><a href="#use-case">适用场景</a></li><li><a href="#how-register">两种接入方式</a></li><li><a href="#how-it-works">工作原理</a></li><li><a href="#compare">和 Tool 怎么选</a></li><li><a href="#notes">注意事项</a></li></ol>
+          </div>
+          <div class="side-card">
+            <h3>相关特性</h3>
+            <div class="related-list"><a href="tool-annotation.html">用 @Tool 把一个动作注册成工具</a><a href="script-api.html">把脚本封装成可检索的 API</a><a href="mcp-client.html">把外部 MCP 服务器的工具接进来</a></div>
+          </div>
+          <div class="side-card side-cta">
+            <h3>想亲手试试？</h3>
+            <p>下载 v1.0.0，本地几分钟内跑起来。</p>
+            <a class="btn btn-primary btn-block" href="../index.html#download">下载易趋灵犀</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="feature-cta">
+      <div class="container">
+        <div class="feature-cta-inner">
+          <div>
+            <h2>每天认识一个具体特性</h2>
+            <p>回到「每日灵犀」看看今天的内容，或继续浏览全部特性文档。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="../index.html#daily">回到每日灵犀</a>
+            <a class="btn btn-ghost" href="../index.html#features">全部特性</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>
