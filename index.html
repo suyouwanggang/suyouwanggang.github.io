@@ -273,7 +273,7 @@
           <article class="feature-card reveal" style="--d:.06s">
             <div class="feature-icon">05</div>
             <h3>Skill 与脚本沉淀流程</h3>
-            <p>把多步操作写成 Skill 或脚本型 API，注册后即可在对话里被检索和复用，例如 PPT 生成、PDF 处理、网页抓取。</p>
+            <p>把多步操作写成 Skill 或脚本型 API，发布后即可在对话里被检索和复用，例如 PPT 生成、PDF 处理、网页抓取。</p>
           </article>
           <article class="feature-card reveal" style="--d:.12s">
             <div class="feature-icon">06</div>
@@ -404,7 +404,7 @@
             <article class="def-card reveal"><h4><span>API</span>平台接口能力</h4><p>以 <code>apiCode</code> 标识的可调用接口，既服务对话，也可被外部系统或脚本复用。</p></article>
             <article class="def-card reveal" style="--d:.04s"><h4><span>Tool</span>原子工具</h4><p>封装单一动作的本地工具，覆盖读写文件、检索、生成内容、处理数据等。</p></article>
             <article class="def-card reveal" style="--d:.08s"><h4><span>Agent</span>智能体</h4><p>带角色与任务边界的执行单元；复杂任务可拆给子 Agent，支持后台运行与结果回传。</p></article>
-            <article class="def-card reveal" style="--d:.12s"><h4><span>Skill</span>技能</h4><p>用目录、说明与脚本沉淀的可复用流程，例如 PPT 生成、PDF 处理、Mermaid 图表。</p></article>
+            <article class="def-card reveal" style="--d:.12s"><h4><span>Skill</span>技能</h4><p>把说明、参考文档与脚本沉淀为可复用流程，发布后在对话中按需调用，例如 PPT 生成、PDF 处理、Mermaid 图表。</p></article>
             <article class="def-card reveal" style="--d:.16s"><h4><span>MCP</span>外部工具协议</h4><p>通过 Model Context Protocol 接入外部工具服务器，发现并调用其工具。</p></article>
             <article class="def-card reveal" style="--d:.2s"><h4><span>A2A</span>远程智能体协议</h4><p>通过 Agent-to-Agent 协议连接远程智能体，把任务委派给外部 Agent。</p></article>
             <article class="def-card reveal" style="--d:.24s"><h4><span>脚本</span>脚本型能力</h4><p>把 Python 等脚本封装为 API，注册后与内置能力同等参与检索与调度。</p></article>
@@ -415,11 +415,11 @@
           <div class="dev-copy reveal">
             <p class="kicker">Development · 开发与扩展点</p>
             <h3>从哪里接入你的能力？</h3>
-            <p>引擎通过注解、目录与标准协议发现能力，无需改动主循环。下面是几个典型扩展点：</p>
+            <p>引擎通过注解、配置与标准协议发现能力，无需改动主循环。下面是几个典型扩展点：</p>
             <ul class="dev-list">
               <li><b>声明工具</b>：用 <code>@Tool</code> 声明工具名与用途，用 <code>@ToolParam</code> 描述参数、必填与别名，启动后进入工具注册表。</li>
               <li><b>暴露平台 API</b>：通过 <code>@AiApiFunction</code> 或自定义 API 配置注册 <code>apiCode</code>，供对话与外部调用共享。</li>
-              <li><b>编写 Skill</b>：在技能目录中放置说明与脚本，启动扫描后注册为可复用流程。</li>
+              <li><b>沉淀 Skill</b>：在智能体页让 AI 创建、从技能市场导入或导入压缩包，补充说明与脚本后发布即可复用。</li>
               <li><b>接入协议生态</b>：在管理页配置 MCP 服务器或 A2A 远程智能体，将外部能力纳入同一检索与调度链路。</li>
             </ul>
           </div>
