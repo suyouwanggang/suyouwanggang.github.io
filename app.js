@@ -332,6 +332,190 @@
     });
   });
 
+  // 每日灵犀：按北京时间从 daily.json 轮换能力条目
+  var dailyCard = document.getElementById("dailyCard");
+  if (dailyCard) {
+    var dailyEls = {
+      date: document.getElementById("dailyDate"),
+      day: document.getElementById("dailyDay"),
+      cat: document.getElementById("dailyCat"),
+      tag: document.getElementById("dailyTag"),
+      title: document.getElementById("dailyTitle"),
+      summary: document.getElementById("dailySummary"),
+      detail: document.getElementById("dailyDetail"),
+      code: document.getElementById("dailyCode"),
+      codeText: document.getElementById("dailyCodeText"),
+      codeLang: document.getElementById("dailyCodeLang"),
+      link: document.getElementById("dailyLink"),
+      pos: document.getElementById("dailyPos"),
+      prev: document.getElementById("dailyPrev"),
+      next: document.getElementById("dailyNext"),
+      today: document.getElementById("dailyToday"),
+      changelog: document.getElementById("dailyChangelog")
+    };
+
+    var pad2 = function (n) {
+      return n < 10 ? "0" + n : String(n);
+    };
+
+    var timeZone = "Asia/Shanghai";
+    var getDateParts = function (date) {
+      var parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: timeZone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(date);
+      var out = {};
+      parts.forEach(function (part) {
+        if (part.type !== "literal") {
+          out[part.type] = parseInt(part.value, 10);
+        }
+      });
+      return out;
+    };
+
+    var dayNumberFromParts = function (p) {
+      return Math.floor(Date.UTC(p.year, p.month - 1, p.day) / 86400000);
+    };
+
+    var partsFromDayNumber = function (num) {
+      var d = new Date(num * 86400000);
+      return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() };
+    };
+
+    var formatCNDate = function (p) {
+      return p.year + "年" + p.month + "月" + p.day + "日";
+    };
+
+    fetch("daily.json", { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) {
+          throw new Error("HTTP " + res.status);
+        }
+        return res.json();
+      })
+      .then(function (data) {
+        var items = Array.isArray(data.items) ? data.items : [];
+        if (!items.length) {
+          throw new Error("empty daily items");
+        }
+        if (data.timezone) {
+          timeZone = data.timezone;
+        }
+        var startParts = data.startDate ? data.startDate.split("-").map(Number) : null;
+        var startNum = startParts && startParts.length === 3
+          ? Math.floor(Date.UTC(startParts[0], startParts[1] - 1, startParts[2]) / 86400000)
+          : dayNumberFromParts(getDateParts(new Date()));
+
+        var todayNum = dayNumberFromParts(getDateParts(new Date()));
+        var offset = 0;
+
+        var renderDaily = function () {
+          var targetNum = todayNum + offset;
+          var dayIndex = Math.max(0, targetNum - startNum);
+          var item = items[dayIndex % items.length];
+          var dateParts = partsFromDayNumber(targetNum);
+          var prefix = offset === 0 ? "今日" : (offset === -1 ? "昨天" : (offset === 1 ? "明天" : (offset < 0 ? "回顾" : "预告")));
+
+          dailyEls.date.textContent = prefix + " · " + formatCNDate(dateParts);
+          dailyEls.day.textContent = "Day " + (dayIndex + 1);
+          dailyEls.cat.textContent = item.category || "";
+          dailyEls.tag.textContent = item.tag || "";
+          dailyEls.tag.hidden = !item.tag;
+          dailyEls.title.textContent = item.title || "";
+          dailyEls.summary.textContent = item.summary || "";
+          dailyEls.detail.textContent = item.detail || "";
+
+          if (item.code) {
+            dailyEls.code.hidden = false;
+            dailyEls.codeText.textContent = item.code;
+            dailyEls.codeLang.hidden = !item.codeLang;
+            dailyEls.codeLang.textContent = item.codeLang || "";
+          } else {
+            dailyEls.code.hidden = true;
+            dailyEls.codeLang.hidden = true;
+          }
+
+          dailyEls.link.setAttribute("href", item.link || "#engine");
+          dailyEls.link.textContent = (item.linkText || "查看详情") + " ↗";
+          dailyEls.pos.textContent = pad2((dayIndex % items.length) + 1) + " / " + pad2(items.length);
+          dailyEls.today.hidden = offset === 0;
+
+          if (!reduceMotion) {
+            dailyCard.classList.remove("swap");
+            void dailyCard.offsetWidth;
+            dailyCard.classList.add("swap");
+          }
+        };
+
+        var syncToday = function () {
+          var nowNum = dayNumberFromParts(getDateParts(new Date()));
+          if (nowNum !== todayNum) {
+            todayNum = nowNum;
+            offset = 0;
+            renderDaily();
+          }
+        };
+
+        dailyEls.prev.addEventListener("click", function () {
+          offset -= 1;
+          renderDaily();
+        });
+        dailyEls.next.addEventListener("click", function () {
+          offset += 1;
+          renderDaily();
+        });
+        dailyEls.today.addEventListener("click", function () {
+          offset = 0;
+          renderDaily();
+        });
+
+        // 产品动态
+        if (dailyEls.changelog && Array.isArray(data.changelog) && data.changelog.length) {
+          dailyEls.changelog.textContent = "";
+          data.changelog.forEach(function (entry) {
+            var li = document.createElement("li");
+            li.className = "feed-item";
+            var date = document.createElement("span");
+            date.className = "feed-date";
+            date.textContent = entry.date || "";
+            var ver = document.createElement("b");
+            ver.textContent = entry.version ? entry.version + " · " + (entry.title || "") : (entry.title || "");
+            li.appendChild(date);
+            li.appendChild(ver);
+            if (Array.isArray(entry.notes) && entry.notes.length) {
+              var ul = document.createElement("ul");
+              ul.className = "feed-notes";
+              entry.notes.forEach(function (note) {
+                var noteLi = document.createElement("li");
+                noteLi.textContent = note;
+                ul.appendChild(noteLi);
+              });
+              li.appendChild(ul);
+            } else if (entry.title) {
+              var p = document.createElement("p");
+              p.textContent = entry.title;
+              li.appendChild(p);
+            }
+            dailyEls.changelog.appendChild(li);
+          });
+        }
+
+        renderDaily();
+        window.setInterval(syncToday, 60000);
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) {
+            syncToday();
+          }
+        });
+      })
+      .catch(function () {
+        dailyEls.title.textContent = "今日内容暂时没有加载出来";
+        dailyEls.summary.textContent = "请刷新页面重试，或直接查看引擎架构与产品特性。";
+      });
+  }
+
   // 年份
   var year = document.getElementById("year");
   if (year) {
