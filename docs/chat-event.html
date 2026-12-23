@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatEvent 事件契约 — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="把 AI 行为实时外送到合规审计、风控或自建监控：事件结构、订阅与 HMAC 签名。">
+  <meta property="og:title" content="ChatEvent 事件契约 — 文档中心 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="把 AI 行为实时外送到合规审计、风控或自建监控：事件结构、订阅与 HMAC 签名。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+  <link rel="stylesheet" href="pygments.css?v=20261223c">
+  <link rel="stylesheet" href="docs.css?v=20261223c">
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="index.html" class="active" aria-current="page">文档</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container docs-container">
+      <nav class="breadcrumb docs-crumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+        <a href="index.html">文档中心</a><span aria-hidden="true">/</span>
+        <a href="index.html#cat-integration">集成与 API</a><span aria-hidden="true">/</span>
+        <span>ChatEvent 事件契约</span>
+      </nav>
+
+      <div class="docs-layout">
+        <aside class="docs-sidebar" id="docsSidebar" aria-label="文档导航">
+          <div class="docs-sidebar-head">
+            <span>文档目录</span>
+            <button class="docs-sidebar-close" type="button" id="docsSidebarClose" aria-label="关闭文档目录">×</button>
+          </div>
+      <nav class="docs-nav" aria-label="文档目录">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">快速上手</div>
+          <ul>
+            <li><a href="quick-start.html">快速开始</a></li>
+            <li><a href="model-config.html">模型接入</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">扩展开发</div>
+          <ul>
+            <li><a href="plugin-guide.html">插件开发指南</a></li>
+            <li><a href="plugin-python.html">Python 插件示例</a></li>
+            <li><a href="plugin-node.html">Node 插件示例</a></li>
+            <li><a href="plugin-java.html">Java 插件示例</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">集成与 API</div>
+          <ul>
+            <li><a href="mcp.html">MCP 接入指南（独立版）</a></li>
+            <li><a href="mcp-full.html">MCP 接入指南（完整版）</a></li>
+            <li><a href="oauth.html">MCP OAuth 2.1 接入说明</a></li>
+            <li><a href="cli.html">CLI 接入指南</a></li>
+            <li><a class="is-active" aria-current="page" href="chat-event.html">ChatEvent 事件契约</a></li>
+            <li><a href="custom-api.html">自定义 API 工作流程</a></li>
+            <li><a href="ai-engine.html">AI 引擎接入文档</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">部署实施</div>
+          <ul>
+            <li><a href="ollama.html">Ollama 本地模型实施手册</a></li>
+            <li><a href="docker.html">Docker 服务实施手册</a></li>
+            <li><a href="deploy-config.html">部署推荐配置</a></li>
+            <li><a href="s3.html">对象存储（S3 兼容）实施手册</a></li>
+            <li><a href="im.html">IM 接入手册（钉钉 / 飞书）</a></li>
+            <li><a href="capability-import.html">AI 能力包导入实施手册</a></li>
+            <li><a href="config-templates.html">部署配置模板</a></li>
+          </ul>
+        </div>
+      </nav>
+        </aside>
+        <div class="docs-backdrop" id="docsBackdrop"></div>
+
+        <article class="docs-article">
+          <header class="docs-article-head">
+            <div class="docs-article-meta">
+              <span class="doc-badge ed-enterprise">企业版</span>
+              <span class="docs-cat-pill">集成与 API</span>
+            </div>
+            <h1>ChatEvent 事件契约</h1>
+            <p class="docs-article-desc">把 AI 行为实时外送到合规审计、风控或自建监控：事件结构、订阅与 HMAC 签名。</p>
+            <div class="docs-article-actions">
+              <button class="docs-menu-btn" type="button" id="docsMenuToggle" aria-controls="docsSidebar" aria-expanded="false">☰ 文档目录</button>
+              <a class="docs-dl" href="src/chat-event.md" download>下载 Markdown</a>
+            </div>
+          </header>
+
+          <div class="docs-content">
+<blockquote>
+<p>版本：<code>specVersion = 1.0</code>　更新：2026-12-20</p>
+<p>面向集成方：把「AI 行为实时外送」（合规审计 / 实时风控 / SIEM / 自建监控）接到 ET-AI 输出侧事件流。</p>
+</blockquote>
+<h2 id="1">1. 数据链路</h2>
+<div class="codehilite"><pre><span></span><code>事件产生
+  ├─ AiChatSseWriter.emit(...)（引擎写帧；生命周期事件由拦截器/特殊路径调用）
+  │    ├─ 写前端 SSE（受 shouldPushSse 控制；内部静默、EVENT_ONLY 类型不写前端）
+  │    ├─ ChatEventBus.publish(event)
+  │    │    ├─ subscribe(listener)       同步，引擎内部机制专用（子会话转发/A2A 桥接/镜像）
+  │    │    └─ subscribeAsync(listener)  异步有序，第三方 Java 扩展用
+  │    └─ ChatEventExportService.emit(context, event)
+  │         └─ 匹配订阅方 → 有界队列 → 独立线程池 POST Webhook（可选 HMAC 签名）
+  └─ 生命周期事件：ChatLifecycleEventInterceptor（onChatStart/onChatEnd/onCancel）
+       / SupplementDeliveryInterceptor.register（user_supplement）
+       / ETOpenAiChatClient（缓存回放、镜像，不走拦截器链）
+       → 仍经 AiChatSseWriter.emit（EVENT_ONLY 跳过 SSE）→ 事件总线/对外导出
+</code></pre></div>
+
+<p><strong>同源</strong>：发给前端的事件与程序消费的事件是同一条 <code>ChatEvent(type, data, flag)</code>——前端看到的帧和外部收到的事件 data 结构一致。</p>
+<h2 id="2-envelope">2. 对外事件封装（Envelope）</h2>
+<p>Webhook 收到的请求体：</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"specVersion"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"eventId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"a1b2c3d4e5f60718293a4b5c6d7e8f90"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"occurredAt"</span><span class="p">:</span><span class="w"> </span><span class="mi">1797734878593</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"companyId"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"userId"</span><span class="p">:</span><span class="w"> </span><span class="mi">1008</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"requestId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3f2a...32位hex"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"rootRequestId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3f2a...32位hex"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"sessionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sess-xxx"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"round"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tool_result"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"flag"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AiResponse"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>specVersion</code></td>
+<td>string</td>
+<td>契约版本，当前 <code>1.0</code>。新增事件类型/新增字段向后兼容；破坏性变更才升版本</td>
+</tr>
+<tr>
+<td><code>eventId</code></td>
+<td>string</td>
+<td>事件唯一 ID（32 位 hex）；接收方按它去重（at-most-once 投递，见 §5）</td>
+</tr>
+<tr>
+<td><code>occurredAt</code></td>
+<td>long</td>
+<td>产生时间（epoch ms）</td>
+</tr>
+<tr>
+<td><code>companyId</code> / <code>userId</code></td>
+<td>int</td>
+<td>归属公司/用户（Context 无用户时省略）</td>
+</tr>
+<tr>
+<td><code>requestId</code></td>
+<td>string</td>
+<td>本次 AI 请求追踪 ID（= <code>AiChatContext.contextUniqueId</code>，与 <code>ai_chat_request_snapshot</code> / <code>ai_tool_call_metric</code> 同源）</td>
+</tr>
+<tr>
+<td><code>rootRequestId</code></td>
+<td>string</td>
+<td>仅子会话事件出现：所属根请求 ID</td>
+</tr>
+<tr>
+<td><code>sessionId</code></td>
+<td>string</td>
+<td>会话 ID（<code>AiRequestParam.sessionId</code>，可空）</td>
+</tr>
+<tr>
+<td><code>round</code></td>
+<td>int</td>
+<td>当前轮次（子会话事件取根请求当前轮次）</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>string</td>
+<td>事件类型（见 §3）</td>
+</tr>
+<tr>
+<td><code>flag</code></td>
+<td>string</td>
+<td>引擎标准帧为 <code>AiResponse</code>；自定义事件省略</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>any</td>
+<td>事件载荷：string / object / array，结构随 <code>type</code>；超过 <code>max-data-bytes</code> 时替换为 <code>{"truncated":true,"originalBytes":N,"preview":"..."}</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_1">请求头</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>头</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Content-Type: application/json; charset=utf-8</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>User-Agent: et-ai-chat-event/1.0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>X-ETAI-Event</code></td>
+<td>事件类型（同 <code>type</code>）</td>
+</tr>
+<tr>
+<td><code>X-ETAI-Request-Id</code></td>
+<td>请求追踪 ID（同 <code>requestId</code>）</td>
+</tr>
+<tr>
+<td><code>X-ETAI-Timestamp</code></td>
+<td>发送时间（epoch ms）</td>
+</tr>
+<tr>
+<td><code>X-ETAI-Signature</code></td>
+<td>仅配置了 <code>secret</code> 时：<code>sha256=&lt;Hex(HMAC-SHA256(secret, timestamp + "." + body))&gt;</code></td>
+</tr>
+<tr>
+<td><code>subscriber.headers.*</code></td>
+<td>配置的附加头（如 <code>Authorization</code>）原样发送</td>
+</tr>
+</tbody>
+</table></div>
+<p>签名校验（接收方伪代码）：</p>
+<div class="codehilite"><pre><span></span><code><span class="n">ts</span> <span class="o">=</span> <span class="n">headers</span><span class="p">[</span><span class="s2">"X-ETAI-Timestamp"</span><span class="p">]</span>
+<span class="n">expected</span> <span class="o">=</span> <span class="s2">"sha256="</span> <span class="o">+</span> <span class="n">hmac</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">secret</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="p">(</span><span class="n">ts</span> <span class="o">+</span> <span class="s2">"."</span> <span class="o">+</span> <span class="n">raw_body</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">hmac</span><span class="o">.</span><span class="n">compare_digest</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">headers</span><span class="p">[</span><span class="s2">"X-ETAI-Signature"</span><span class="p">])</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">now_ms</span> <span class="o">-</span> <span class="nb">int</span><span class="p">(</span><span class="n">ts</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mi">5</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">1000</span>   <span class="c1"># 建议校验时间窗</span>
+</code></pre></div>
+
+<h2 id="3">3. 事件类型清单</h2>
+<h3 id="31-sseframetypeflagairesponse">3.1 引擎标准帧（<code>SseFrameType</code>，<code>flag=AiResponse</code>）</h3>
+<blockquote>
+<p>下表的 data 是帧 <code>content</code>（即对外事件 envelope 的 <code>data</code>）。<code>think</code> / <code>answer_delta</code> 的 <code>delta=true</code> 表示追加到该轮对应文本，<code>false</code> 表示用 <code>data</code> 覆盖该轮文本；<code>round</code> 为轮次槽位。除 §3.3 的 EVENT_ONLY 类型外这些帧同时写前端 SSE；SSE 侧 <code>server_error</code> / <code>error_over_times</code> 的事件名映射为 <code>error</code>，其余走默认 message，对外 <code>type</code> 始终是枚举名。</p>
+<p><strong>Webhook 投递</strong>：下表所有类型都走 <code>AiChatSseWriter.emit → ChatEventBus → ChatEventExportService</code> 对外导出通道。默认仅 <code>answer_delta</code> / <code>think</code> / <code>arguments_progress</code> 会被 <code>include-delta=false</code> 过滤（配置 <code>include-delta: true</code> 后也会推送），其余默认投递；最终是否投递到某个订阅方还受其 <code>events</code> 白名单与 <code>company-id</code> 过滤。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>type</th>
+<th>含义 / 触发时机</th>
+<th>data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>think</code></td>
+<td>思考/过程增量：模型 reasoning 流、plan_execute 步骤进度旁白、大参数生成摘要、子会话（子 Agent/视觉）增量转发等</td>
+<td><code>{"data":string,"delta":bool,"round":int}</code></td>
+</tr>
+<tr>
+<td><code>answer_delta</code></td>
+<td>回答正文增量 ⚠️ 高频（默认不外送）；也用于补充输入的提示文案、A2A 远端增量、PPT 生成旧路径</td>
+<td><code>{"data":string,"delta":bool,"round":int}</code>；例外：PPT 生成旧路径 <code>writeSSEContent</code> 的 data 为 <code>{pptx_url:string}</code> 或 <code>{type:"ppt_generation", page_count:int, status:string, pptx_url?:string}</code>（非 delta 结构）</td>
+</tr>
+<tr>
+<td><code>tool_calls</code></td>
+<td>模型发起工具调用；<strong>每个工具一帧</strong></td>
+<td><code>{"data":{"id":string,"type":"function","function":{"name":string,"arguments":string}},"round":int}</code></td>
+</tr>
+<tr>
+<td><code>tool_result</code></td>
+<td>工具执行结果；<strong>每个工具一帧</strong>（<code>success</code> 在帧顶层，<code>data</code> 是发给 LLM 的 tool 消息结构）</td>
+<td><code>{"data":{"role":"tool","tool_call_id":string,"content":string},"round":int,"success":bool,"durationMs":long,"subTimings"?:[{"index":int,"apiCode":string,"durationMs":long}]}</code></td>
+</tr>
+<tr>
+<td><code>answer</code></td>
+<td>最终完整回答（正常结束、检查重答通过后一次）</td>
+<td><code>{"content":string,"think":string}</code>；若正文为空则 <code>content</code> 取思考内容、<code>think="思考内容等于回答"</code></td>
+</tr>
+<tr>
+<td><code>finish</code></td>
+<td>请求收尾帧（<code>token_usage</code> 之后、请求结束前）</td>
+<td><code>{"data": "stop" 或 "content_filter" 或 "tool_calls" 或 "length" 或 "not_finished" 或 "server_error"}</code></td>
+</tr>
+<tr>
+<td><code>server_error</code></td>
+<td>服务端/模型请求失败或终止性错误</td>
+<td>string 错误文本</td>
+</tr>
+<tr>
+<td><code>error_over_times</code></td>
+<td>重试/工具轮次超限、防呆强停、超时终止等</td>
+<td>string 原因文本</td>
+</tr>
+<tr>
+<td><code>token_usage</code></td>
+<td>token 用量与估算成本（<code>finish</code> 前推；前 4 项是最后一轮明细，<code>total*</code> 是本次请求累计）</td>
+<td><code>{"promptTokens":int,"completionTokens":int,"reasoningTokens":int,"cacheHitTokens":int,"totalPromptTokens":int,"totalCompletionTokens":int,"totalTokens":int,"totalCacheHitTokens":int,"cost":number}</code></td>
+</tr>
+<tr>
+<td><code>bound_records</code></td>
+<td>全量轮次记录快照（请求结束前推一次，用于前端恢复历史/前缀缓存一致）</td>
+<td><code>[{"type": "NORMAL" 或 "RESTART", "restartReason": string, "content": string, "thinking": string, "tools": [{"id": string, "type": "function", "function": {"name": string, "arguments": string}}], "toolResults": [{"role": "tool", "tool_call_id": string, "content": string}]}]</code></td>
+</tr>
+<tr>
+<td><code>restart</code></td>
+<td>拦截器判定本轮回答不合格、触发重答（重跑前推）</td>
+<td><code>{"reason":string}</code></td>
+</tr>
+<tr>
+<td><code>plan_progress_data</code></td>
+<td>plan_execute 步骤进度快照（<code>PlanProgressManager</code>）；当前后端只发 <code>step</code>/<code>end</code>，前端组件额外兼容 <code>page</code>/<code>batch</code>/<code>request</code>（预留）</td>
+<td><code>{"type": "step", "total": int, "items": [{"index": int, "status": "pending" 或 "running" 或 "done" 或 "failed", "goal": string}]}</code> 或 <code>{"type": "end"}</code></td>
+</tr>
+<tr>
+<td><code>arguments_progress</code></td>
+<td>工具参数生成进度（大参数直传监测，软阈值命中后节流推送；<code>finished=true</code> 为收尾帧）</td>
+<td><code>{"toolCallId":string,"toolName":string,"chars":int,"costMs":long,"reminded":bool,"finished":bool,"round":int}</code></td>
+</tr>
+<tr>
+<td><code>session_title</code></td>
+<td>会话标题更新（<code>set_session_title</code> 成功后，一请求最多一次）</td>
+<td><code>{"sessionId":string,"title":string}</code></td>
+</tr>
+<tr>
+<td><code>async_task_finished</code></td>
+<td>后台异步任务结果已投递到当前对话</td>
+<td><code>AiChatTaskResultVo</code>：<code>{id,taskId,recordId,sessionId,taskType,status,title,content,fileId,fileName,contentType,downloadUrl,errorMessage,createTime,finishTime}</code>；<code>downloadUrl</code> 仅 <code>fileId</code> 非空时填充，<code>createTime/finishTime</code> 为 Date</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>另有 4 个生命周期类型也在 <code>SseFrameType</code> 中，但只走事件总线/对外订阅、不写前端 SSE，见 §3.3。</p>
+</blockquote>
+<h3 id="32-flag">3.2 交互/协议事件（业务事件，<code>flag</code> 省略）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>type</th>
+<th>含义</th>
+<th>data 简要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>confirm</code></td>
+<td>需要用户确认（确认卡片）</td>
+<td><code>ConfirmRequiredResponse</code> 或 <code>Map</code>（含 <code>confirmTaskId</code>/<code>kind</code>/<code>title</code>/<code>content</code> 等）</td>
+</tr>
+<tr>
+<td><code>confirm_done</code></td>
+<td>确认已完成</td>
+<td><code>{"type":"CONFIRM_DONE","apiCode":string,"taskId"?:string,"success":bool,"message":string}</code></td>
+</tr>
+<tr>
+<td><code>sse-api-execute</code></td>
+<td>能力执行统一通知（经 <code>execute_capability_request</code> 执行的能力；INTERNAL）</td>
+<td><code>{"apiCode": string, "capabilityType": string, "code": string, "url": string, "status": "success" 或 "failed", "result"?: any, "resultTruncated"?: bool, "error"?: string}</code>（<code>result</code> 超 8KB 截断并置 <code>resultTruncated</code>）</td>
+</tr>
+<tr>
+<td><code>sse-capability-changed</code></td>
+<td>能力配置变更</td>
+<td>变更数据</td>
+</tr>
+<tr>
+<td><code>sse-backlog-changed</code></td>
+<td>需求/用户故事变更</td>
+<td>变更数据</td>
+</tr>
+<tr>
+<td><code>app-file-change</code></td>
+<td>App 文件变更</td>
+<td><code>{"appName":...}</code></td>
+</tr>
+<tr>
+<td><code>push_event_form_batch_new</code></td>
+<td>表单批量新建</td>
+<td>事件数据</td>
+</tr>
+<tr>
+<td><code>push_event_product_case_batch_new</code></td>
+<td>产品用例批量新建</td>
+<td>事件数据</td>
+</tr>
+<tr>
+<td><code>generateWord</code></td>
+<td>前端生成 Word 协作</td>
+<td><code>{taskId,markdown,fileName}</code></td>
+</tr>
+<tr>
+<td><code>open_report</code></td>
+<td>打开报表</td>
+<td><code>{"report":{...报表节点,含 url},"etObject":object}</code></td>
+</tr>
+<tr>
+<td><code>get_web_page_context</code></td>
+<td>获取页面上下文</td>
+<td><code>{userId,taskId}</code></td>
+</tr>
+<tr>
+<td><code>async_task_started</code></td>
+<td>后台任务已启动</td>
+<td><code>{"sessionId":...}</code></td>
+</tr>
+<tr>
+<td><code>download_file</code></td>
+<td>前端自动下载文件（文档/Excel/缓存文件）</td>
+<td><code>{"fileName":...,"method":"get","url":...}</code></td>
+</tr>
+<tr>
+<td><code>link_menu</code> / <code>link_object</code> 等</td>
+<td><code>send_message_to_user</code> 工具的消息类型（<code>messageType</code> 原样作 eventName）</td>
+<td><code>{content,title}</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>新业务事件会继续通过 <code>AiChatSseWriter.emit(String eventName, Object data, context)</code> 追加；接入方应对未知 <code>type</code> 做忽略并记录，不要因未知类型断链。</p>
+<p><strong>Webhook 投递</strong>：本表所有业务事件同样经 <code>AiChatSseWriter.emit(String, ...)</code> 进入对外导出通道，不因前端是否消费而区分；是否送达受订阅方 <code>events</code> 白名单过滤。新增事件必须走 <code>AiChatSseWriter.emit</code>（<code>SseFrameType</code> 或字符串事件名）；直接写 <code>SseEmitter</code> 不会进入事件总线/Webhook。</p>
+<p>事件发布入口已收敛：<code>download_file</code>（文件/Excel 下载拦截器、FileContentTool）与 PPT 生成过程的 <code>answer_delta</code> 原先直接写 emitter，现已统一走 <code>AiChatSseWriter.emit</code>，因此这些事件同样进入事件总线与对外推送；同 key 请求镜像也已改走 <code>AiChatSseWriter.emit</code>（独立 requestId 的 answer_delta/finish + 生命周期事件）。仍直接写 emitter 的只有：心跳注释（非事件）、MCP 协议帧（非 ChatEvent）。</p>
+</blockquote>
+<h3 id="33-sse">3.3 生命周期事件（仅事件总线/对外订阅，不写前端 SSE）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>type</th>
+<th>含义</th>
+<th>data 简要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>request_start</code></td>
+<td>对话请求开始（含用户提问）</td>
+<td><code>{question, model?, sessionId?, recordId?, agentDefineId?, source, apiCode?, mirrored?}</code></td>
+</tr>
+<tr>
+<td><code>request_end</code></td>
+<td>对话请求结束（终态汇总）</td>
+<td><code>{success, finishReason, cancelled, forceStopped, timedOut, hasError, error?, durationMs?}</code></td>
+</tr>
+<tr>
+<td><code>request_cancel</code></td>
+<td>请求被主动取消（客户端断开/取消接口，由 <code>onCancel</code> 发出）</td>
+<td><code>{reason:"cancelled"}</code></td>
+</tr>
+<tr>
+<td><code>user_supplement</code></td>
+<td>执行中用户补充输入</td>
+<td><code>{content, recordId?}</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>说明：
+- 发射机制：由 <code>ChatLifecycleEventInterceptor</code>（<code>@ObservabilityOnly</code>、<code>@MatchesToolInvocationSource</code> 全来源）在 <code>onChatStart</code> / <code>onChatEnd</code> / <code>onCancel</code> 发出，覆盖 INTERNAL / 简单链路 / MCP / CLI 等；<code>user_supplement</code> 由 <code>SupplementDeliveryInterceptor.register</code> 发。缓存回放、同 key 镜像不跑拦截器链，由 <code>ETOpenAiChatClient</code> 直接补发 <code>request_start</code> / <code>request_end</code>。
+- <code>request_start</code>：<code>question</code> 取最后一条 <code>user</code> 消息文本（支持字符串与多段数组，非文本段以 <code>[type]</code> 标出）。<code>source</code> 为 <code>INTERNAL</code> / <code>CLI</code> / <code>MCP</code> / <code>A2A</code> 等调用来源；CLI 额外带 <code>apiCode</code>，镜像请求带 <code>mirrored:true</code>。
+- <code>request_end</code>：在请求 finally 出口发一次，<code>cancelled</code> 表示客户端断开/取消，<code>forceStopped</code> 防呆熔断，<code>timedOut</code> 时间预算耗尽；异常路径也会带上 <code>error</code>。
+- 这 4 个类型只在事件总线 / 对外订阅可见，<strong>不写前端 SSE</strong>（前端不认识这些帧，避免无谓重渲染）；仍走 <code>AiChatSseWriter.emit</code> 同一入口，顺序与其它事件一致。
+- MCP/CLI 是单次工具执行、不经引擎对话主循环，其 <code>tool_calls</code> / <code>tool_result</code> 帧可能不产生，但 <code>request_start</code> / <code>request_end</code> 一定成对出现。</p>
+<h2 id="4">4. 订阅方式</h2>
+<h3 id="41-webhook">4.1 Webhook（推荐，外部系统）</h3>
+<p><code>homedir/config/config.yml</code>：</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">ai</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">chat</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">event-export</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">include-delta</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">          </span><span class="c1"># 合规/风控通常不需要 answer_delta/think/arguments_progress</span>
+<span class="w">      </span><span class="nt">queue-capacity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5000</span>
+<span class="w">      </span><span class="nt">worker-threads</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span><span class="w">             </span><span class="c1"># 1 = 按产生顺序投递</span>
+<span class="w">      </span><span class="nt">timeout-seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">      </span><span class="nt">max-data-bytes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">             </span><span class="c1"># 0=不截断；可限制 tool_result 等大载荷</span>
+<span class="w">      </span><span class="nt">subscribers</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">siem</span>
+<span class="w">          </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://siem.example.com/et-ai/events</span>
+<span class="w">          </span><span class="nt">company-id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span><span class="w">           </span><span class="c1"># 可选；空/0 = 全部公司</span>
+<span class="w">          </span><span class="nt">events</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">tool_calls</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">tool_result</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">confirm</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">finish</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">server_error</span><span class="p p-Indicator">]</span><span class="w">   </span><span class="c1"># 空 = 除增量外全部</span>
+<span class="w">          </span><span class="nt">headers</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">Authorization</span><span class="p">:</span><span class="w"> </span><span class="s">"Bearer</span><span class="nv"> </span><span class="s">xxxxx"</span>
+<span class="w">          </span><span class="nt">secret</span><span class="p">:</span><span class="w"> </span><span class="s">"your-hmac-secret"</span>
+<span class="w">          </span><span class="nt">timeout-seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
+</code></pre></div>
+
+<ul>
+<li>配置绑定后需<strong>重启</strong>生效（<code>@ConfigurationProperties</code> 启动绑定）。</li>
+<li>激活时机：Bean 初始化只登记入口；<strong>投递线程/HttpClient 延迟到 <code>EasyTrackInitCompletedEvent</code> 之后</strong>（首个事件到来时懒激活兜底）才创建；<code>ai.config.disable-ai=true</code>（<code>AiSwitch.disabled()</code>）时不启动任何线程与连接。</li>
+<li>支持多订阅方；按 <code>company-id</code> 与 <code>events</code> 白名单过滤。</li>
+<li>返回 2xx 记成功；非 2xx / 超时 / 异常记失败并打 WARN 日志（不重试）。</li>
+</ul>
+<h3 id="42-java">4.2 Java 异步扩展点</h3>
+<div class="codehilite"><pre><span></span><code><span class="n">ctx</span><span class="p">.</span><span class="na">getChatEventBus</span><span class="p">().</span><span class="na">subscribeAsync</span><span class="p">(</span><span class="n">event</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 异步有序执行，不阻塞 SSE；异常被捕获，不影响引擎</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<ul>
+<li>仅用于同进程扩展；若订阅方可能慢（IO/网络），用 <code>subscribeAsync</code> 或走 Webhook。</li>
+<li><code>subscribe(Consumer&lt;ChatEvent&gt;)</code> 是<strong>同步</strong>通道，只保留给引擎内部机制（子会话增量转发、A2A confirm 桥接、同 key 请求镜像），第三方不要使用。</li>
+<li>退订：<code>unsubscribeAsync(listener)</code>。</li>
+<li><strong>需要更详细的执行日志</strong>（轮次、工具入参/结果、请求体等）：优先用内置审计日志 + 请求快照（<code>ai.request-snapshot.*</code>）+ <code>ai.chat.request-dump-enabled</code>；进程内细粒度用自定义 <code>AiChatInterceptor</code>（<code>@Component</code>/Java 插件，只读标 <code>@ObservabilityOnly</code>，慢 IO 异步化），会话内事件可在 <code>onChatStart</code> 调 <code>subscribeAsync</code>。配置手册「事件与对外订阅（Webhook）→ 需要更详细的执行日志怎么做」有完整示例。</li>
+</ul>
+<h3 id="43-webhook">4.3 接收端解析示例（Webhook）</h3>
+<p>处理顺序建议：<strong>先验签（基于原始字节）→ 按 <code>eventId</code> 去重 → 按 <code>type</code> 分发 → 忽略未知类型并记录 → 尽快返回 2xx</strong>（不重试，at-most-once）。</p>
+<p>Java（Spring Boot）示例：</p>
+<div class="codehilite"><pre><span></span><code><span class="nd">@RestController</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">EtAiEventController</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">SECRET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">getenv</span><span class="p">(</span><span class="s">"ETAI_WEBHOOK_SECRET"</span><span class="p">);</span><span class="w"> </span><span class="c1">// 与 subscriber.secret 一致</span>
+
+<span class="w">    </span><span class="nd">@PostMapping</span><span class="p">(</span><span class="s">"/et-ai/events"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">ResponseEntity</span><span class="o">&lt;</span><span class="n">Void</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">receive</span><span class="p">(</span><span class="nd">@RequestBody</span><span class="w"> </span><span class="kt">byte</span><span class="o">[]</span><span class="w"> </span><span class="n">rawBody</span><span class="p">,</span>
+<span class="w">                                        </span><span class="nd">@RequestHeader</span><span class="p">(</span><span class="s">"X-ETAI-Timestamp"</span><span class="p">)</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">ts</span><span class="p">,</span>
+<span class="w">                                        </span><span class="nd">@RequestHeader</span><span class="p">(</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"X-ETAI-Signature"</span><span class="p">,</span><span class="w"> </span><span class="n">required</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">sig</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 1) 验签：用原始字节，不要先反序列化再拼 JSON</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">SECRET</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">sig</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">long</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Long</span><span class="p">.</span><span class="na">parseLong</span><span class="p">(</span><span class="n">ts</span><span class="p">);</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Math</span><span class="p">.</span><span class="na">abs</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">60_000L</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">ResponseEntity</span><span class="p">.</span><span class="na">status</span><span class="p">(</span><span class="mi">401</span><span class="p">).</span><span class="na">build</span><span class="p">();</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">String</span><span class="w"> </span><span class="n">expected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"sha256="</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">hmacHex</span><span class="p">(</span><span class="n">SECRET</span><span class="p">,</span><span class="w"> </span><span class="n">ts</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"."</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="n">rawBody</span><span class="p">,</span><span class="w"> </span><span class="n">StandardCharsets</span><span class="p">.</span><span class="na">UTF_8</span><span class="p">));</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">MessageDigest</span><span class="p">.</span><span class="na">isEqual</span><span class="p">(</span><span class="n">expected</span><span class="p">.</span><span class="na">getBytes</span><span class="p">(),</span><span class="w"> </span><span class="n">sig</span><span class="p">.</span><span class="na">getBytes</span><span class="p">()))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">ResponseEntity</span><span class="p">.</span><span class="na">status</span><span class="p">(</span><span class="mi">401</span><span class="p">).</span><span class="na">build</span><span class="p">();</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="c1">// 2) 解析 envelope</span>
+<span class="w">        </span><span class="n">JsonNode</span><span class="w"> </span><span class="n">env</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MAPPER</span><span class="p">.</span><span class="na">readTree</span><span class="p">(</span><span class="n">rawBody</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">eventId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">env</span><span class="p">.</span><span class="na">path</span><span class="p">(</span><span class="s">"eventId"</span><span class="p">).</span><span class="na">asText</span><span class="p">();</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">env</span><span class="p">.</span><span class="na">path</span><span class="p">(</span><span class="s">"type"</span><span class="p">).</span><span class="na">asText</span><span class="p">();</span>
+<span class="w">        </span><span class="n">JsonNode</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">env</span><span class="p">.</span><span class="na">path</span><span class="p">(</span><span class="s">"data"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">requestId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">env</span><span class="p">.</span><span class="na">path</span><span class="p">(</span><span class="s">"requestId"</span><span class="p">).</span><span class="na">asText</span><span class="p">();</span>
+<span class="w">        </span><span class="c1">// 3) 分发（示例字段；完整结构见 §3）</span>
+<span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">type</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="s">"request_start"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">String</span><span class="w"> </span><span class="n">question</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="na">path</span><span class="p">(</span><span class="s">"question"</span><span class="p">).</span><span class="na">asText</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">                </span><span class="n">String</span><span class="w"> </span><span class="n">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="na">path</span><span class="p">(</span><span class="s">"source"</span><span class="p">).</span><span class="na">asText</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">                </span><span class="c1">// 记录提问/来源</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="s">"tool_calls"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* data.data: {id,type,function{name,arguments}}, data.round */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="s">"tool_result"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kt">boolean</span><span class="w"> </span><span class="n">success</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="na">path</span><span class="p">(</span><span class="s">"success"</span><span class="p">).</span><span class="na">asBoolean</span><span class="p">();</span>
+<span class="w">                </span><span class="n">JsonNode</span><span class="w"> </span><span class="n">toolMsg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="na">path</span><span class="p">(</span><span class="s">"data"</span><span class="p">);</span><span class="w"> </span><span class="c1">// {role:"tool", tool_call_id, content}</span>
+<span class="w">                </span><span class="c1">// 记录工具执行结果</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="s">"confirm"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* 确认卡片内容；外部系统只订阅，不参与确认交互 */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="s">"finish"</span><span class="p">,</span><span class="w"> </span><span class="s">"request_end"</span><span class="p">,</span><span class="w"> </span><span class="s">"server_error"</span><span class="p">,</span><span class="w"> </span><span class="s">"error_over_times"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="c1">// 终态：request_end 带 success/finishReason/cancelled/error/durationMs</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">default</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* 未知类型：记录后忽略，不要断链，也不要抛异常 */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ResponseEntity</span><span class="p">.</span><span class="na">ok</span><span class="p">().</span><span class="na">build</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">hmacHex</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">secret</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">msg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Mac</span><span class="w"> </span><span class="n">mac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Mac</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="s">"HmacSHA256"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">mac</span><span class="p">.</span><span class="na">init</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">SecretKeySpec</span><span class="p">(</span><span class="n">secret</span><span class="p">.</span><span class="na">getBytes</span><span class="p">(</span><span class="n">StandardCharsets</span><span class="p">.</span><span class="na">UTF_8</span><span class="p">),</span><span class="w"> </span><span class="s">"HmacSHA256"</span><span class="p">));</span>
+<span class="w">            </span><span class="kt">byte</span><span class="o">[]</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mac</span><span class="p">.</span><span class="na">doFinal</span><span class="p">(</span><span class="n">msg</span><span class="p">.</span><span class="na">getBytes</span><span class="p">(</span><span class="n">StandardCharsets</span><span class="p">.</span><span class="na">UTF_8</span><span class="p">));</span>
+<span class="w">            </span><span class="n">StringBuilder</span><span class="w"> </span><span class="n">sb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">StringBuilder</span><span class="p">();</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">byte</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="n">sb</span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="n">String</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="s">"%02x"</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">));</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">sb</span><span class="p">.</span><span class="na">toString</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IllegalStateException</span><span class="p">(</span><span class="n">e</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Python（最小接收示例）：</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span><span class="o">,</span><span class="w"> </span><span class="nn">hmac</span><span class="o">,</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">on_et_ai_event</span><span class="p">(</span><span class="n">headers</span><span class="p">,</span> <span class="n">raw_body</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">secret</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">):</span>
+    <span class="n">ts</span> <span class="o">=</span> <span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"X-ETAI-Timestamp"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="n">sig</span> <span class="o">=</span> <span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"X-ETAI-Signature"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">secret</span> <span class="ow">and</span> <span class="n">sig</span><span class="p">:</span>
+        <span class="n">expect</span> <span class="o">=</span> <span class="s2">"sha256="</span> <span class="o">+</span> <span class="n">hmac</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">secret</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ts</span><span class="si">}</span><span class="s2">."</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span> <span class="o">+</span> <span class="n">raw_body</span><span class="p">,</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">hmac</span><span class="o">.</span><span class="n">compare_digest</span><span class="p">(</span><span class="n">expect</span><span class="p">,</span> <span class="n">sig</span><span class="p">):</span>
+            <span class="k">return</span> <span class="s2">"401"</span><span class="p">,</span> <span class="p">{}</span>
+    <span class="n">ev</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">raw_body</span><span class="p">)</span>
+    <span class="n">t</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">rid</span> <span class="o">=</span> <span class="n">ev</span><span class="p">[</span><span class="s2">"type"</span><span class="p">],</span> <span class="n">ev</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"data"</span><span class="p">),</span> <span class="n">ev</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"requestId"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">t</span> <span class="o">==</span> <span class="s2">"request_start"</span><span class="p">:</span>
+        <span class="n">log_start</span><span class="p">(</span><span class="n">rid</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"question"</span><span class="p">),</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"source"</span><span class="p">),</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sessionId"</span><span class="p">))</span>
+    <span class="k">elif</span> <span class="n">t</span> <span class="o">==</span> <span class="s2">"tool_result"</span><span class="p">:</span>
+        <span class="n">log_tool</span><span class="p">(</span><span class="n">rid</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"tool_call_id"</span><span class="p">),</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"success"</span><span class="p">))</span>
+    <span class="k">elif</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"finish"</span><span class="p">,</span> <span class="s2">"request_end"</span><span class="p">,</span> <span class="s2">"server_error"</span><span class="p">,</span> <span class="s2">"error_over_times"</span><span class="p">):</span>
+        <span class="n">log_end</span><span class="p">(</span><span class="n">rid</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+    <span class="c1"># 未知 type 记录并忽略</span>
+    <span class="k">return</span> <span class="s2">"200"</span><span class="p">,</span> <span class="p">{}</span>
+</code></pre></div>
+
+<blockquote>
+<p>仅当接收端是 ET 前端（SSE）时才会接触“裸帧”形态；Webhook 接收方永远收到 §2 的 envelope，<code>data</code> 字段结构与 §3 描述一致。</p>
+</blockquote>
+<h3 id="44-sse-webhook">4.4 前端 SSE 解析参考（非 Webhook 必需）</h3>
+<p>前端处理逻辑可作为理解 <code>data</code> 结构的对照：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 1) 默认 SSE 帧（flag="AiResponse"）——对应 §3.1 的 SseFrameType：</span>
+<span class="c1">//    {"type":"answer_delta","content":{"data":"...","delta":true,"round":1},"flag":"AiResponse","requestId":"..."}</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">frames</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">chunk</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">think</span><span class="o">:</span><span class="w">        </span><span class="kt">c</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">appendOrReplace</span><span class="p">(</span><span class="nx">c</span><span class="p">.</span><span class="nx">content</span><span class="p">.</span><span class="nx">round</span><span class="p">,</span><span class="w"> </span><span class="s1">'thinking'</span><span class="p">,</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">content</span><span class="p">),</span><span class="w"> </span><span class="c1">// delta=true 追加，false 覆盖</span>
+<span class="w">  </span><span class="nx">answer_delta</span><span class="o">:</span><span class="w"> </span><span class="kt">c</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">appendOrReplace</span><span class="p">(</span><span class="nx">c</span><span class="p">.</span><span class="nx">content</span><span class="p">.</span><span class="nx">round</span><span class="p">,</span><span class="w"> </span><span class="s1">'content'</span><span class="p">,</span><span class="w">  </span><span class="nx">c</span><span class="p">.</span><span class="nx">content</span><span class="p">),</span>
+<span class="w">  </span><span class="nx">tool_calls</span><span class="o">:</span><span class="w">   </span><span class="kt">c</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">upsertTool</span><span class="p">(</span><span class="nx">c</span><span class="p">.</span><span class="nx">content</span><span class="p">.</span><span class="nx">data</span><span class="p">,</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">content</span><span class="p">.</span><span class="nx">round</span><span class="p">),</span><span class="w">            </span><span class="c1">// data={id,type:"function",function{name,arguments}}</span>
+<span class="w">  </span><span class="nx">tool_result</span><span class="o">:</span><span class="w">  </span><span class="kt">c</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">upsertToolResult</span><span class="p">(</span><span class="nx">c</span><span class="p">.</span><span class="nx">content</span><span class="p">,</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">content</span><span class="p">.</span><span class="nx">round</span><span class="p">),</span><span class="w">           </span><span class="c1">// content={data:{role,tool_call_id,content},success,durationMs,subTimings?}</span>
+<span class="w">  </span><span class="nx">answer</span><span class="o">:</span><span class="w">       </span><span class="kt">c</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">finalContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">content</span><span class="p">.</span><span class="nx">content</span><span class="p">;</span><span class="w"> </span><span class="nx">finalThink</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">content</span><span class="p">.</span><span class="nx">think</span><span class="p">;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">finish</span><span class="o">:</span><span class="w">       </span><span class="kt">c</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">finishReason</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">content</span><span class="p">.</span><span class="nx">data</span><span class="p">;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">token_usage</span><span class="o">:</span><span class="w">  </span><span class="kt">c</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">usage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">content</span><span class="p">;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">bound_records</span><span class="o">:</span><span class="w"> </span><span class="kt">c</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">rebuildRounds</span><span class="p">(</span><span class="nx">c</span><span class="p">.</span><span class="nx">content</span><span class="p">),</span><span class="w"> </span><span class="c1">// data 是轮次数组</span>
+<span class="w">  </span><span class="c1">// ... 其余见 §3.1；未知 type 查表为 undefined，直接跳过</span>
+<span class="p">};</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">chunk</span><span class="p">.</span><span class="nx">flag</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'AiResponse'</span><span class="p">)</span><span class="w"> </span><span class="nx">frames</span><span class="p">[</span><span class="nx">chunk</span><span class="p">.</span><span class="kr">type</span><span class="p">]</span><span class="o">?</span><span class="p">.(</span><span class="nx">chunk</span><span class="p">);</span>
+
+<span class="c1">// 2) 命名事件（event: confirm / download_file / ...，对应 §3.2）：</span>
+<span class="c1">//    按 event.event 分发到 AI_CHAT_EVENT[eventName]，未单独处理的走通用总线 ai-event-{eventName}</span>
+</code></pre></div>
+
+<p>说明：前端对未知 <code>type</code> 直接忽略（<code>frames[type]?.</code>）；外部 Webhook 接收方建议同样忽略未知类型并记录，避免 ET 新增事件类型时断链。</p>
+<h2 id="5">5. 投递语义与边界</h2>
+<ul>
+<li><strong>投递语义</strong>：at-most-once（不重试；接收方按 <code>eventId</code> 去重）。</li>
+<li><strong>队列与背压</strong>：<code>queue-capacity</code> 有界，满时丢弃新事件并计数/限频告警；<strong>不阻塞</strong> SSE 写入路径。Java <code>subscribeAsync</code> 同样有界（每请求队列上限 2000，超限丢弃并限频告警），防止慢订阅者把内存撑爆。</li>
+<li><strong>顺序</strong>：同一请求内事件按产生顺序入队；<code>worker-threads=1</code>（默认）时按序投递，多线程时仅保证单事件原子性、不保证跨事件顺序。</li>
+<li><strong>增量帧</strong>：<code>answer_delta</code> / <code>think</code> / <code>arguments_progress</code> 默认不推送，<code>include-delta: true</code> 才送（流量大，慎用）。</li>
+<li><strong>结束保证</strong>：请求正常结束以 <code>finish</code> 为准，异常以 <code>server_error</code> / <code>error_over_times</code> 为准；生命周期 <code>request_end</code> 在 finally 出口再给一次终态汇总（<code>success/finishReason/cancelled/forceStopped/timedOut/hasError/error/durationMs</code>）；子会话结束事件也带 <code>rootRequestId</code> 可关联。</li>
+<li><strong>前端断连不影响事件</strong>：SSE 写失败（客户端断开）时仍会先发布/推送事件，再向上抛原 <code>IOException</code>（保持原有调用方行为）。</li>
+<li><strong>数据敏感</strong>：<code>tool_result</code>、<code>answer</code>、部分交互事件含业务数据；配置订阅方前先确认接收端合规要求，必要时设 <code>max-data-bytes</code> 截断或只订阅需要的 <code>events</code>。</li>
+<li><strong>公司隔离</strong>：<code>company-id</code> 过滤在入队前完成，不同公司订阅方不会收到对方事件。</li>
+</ul>
+<h2 id="6">6. 实现位置</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>com.easytrack.ai.agent.chatClient.core.ChatEvent</code></td>
+<td>事件模型（record：type/data/flag）</td>
+</tr>
+<tr>
+<td><code>com.easytrack.ai.agent.chatClient.core.ChatEventBus</code></td>
+<td>每请求事件总线：同步 <code>subscribe</code> + 有序异步 <code>subscribeAsync</code></td>
+</tr>
+<tr>
+<td><code>com.easytrack.ai.agent.chatClient.core.AiChatSseWriter</code></td>
+<td>唯一发布入口：写 SSE（EVENT_ONLY 跳过）→ publish → 对外导出</td>
+</tr>
+<tr>
+<td><code>com.easytrack.ai.agent.chatClient.core.AiChatLifecycleEvents</code></td>
+<td>生命周期事件组装（question 提取、startExtra 合并、durationMs）</td>
+</tr>
+<tr>
+<td><code>com.easytrack.ai.agent.chatClient.interceptor.ChatLifecycleEventInterceptor</code></td>
+<td>拦截器发射 request_start / request_end / request_cancel（@ObservabilityOnly，全来源）</td>
+</tr>
+<tr>
+<td><code>com.easytrack.ai.agent.chatClient.interceptor.SupplementDeliveryInterceptor</code></td>
+<td><code>register</code> 时发射 user_supplement</td>
+</tr>
+<tr>
+<td><code>com.easytrack.ai.agent.chatClient.core.export.ChatEventExportProperties</code></td>
+<td><code>ai.chat.event-export.*</code> 配置</td>
+</tr>
+<tr>
+<td><code>com.easytrack.ai.agent.chatClient.core.export.ChatEventExportService</code></td>
+<td>Webhook 异步投递（过滤/队列/签名/计数）</td>
+</tr>
+</tbody>
+</table></div>
+          </div>
+
+          <nav class="docs-pager-nav" aria-label="上下篇">
+            <a class="docs-pager prev" href="cli.html"><span>上一篇</span><strong>CLI 接入指南</strong></a>
+            <a class="docs-pager next" href="custom-api.html"><span>下一篇</span><strong>自定义 API 工作流程</strong></a>
+          </nav>
+        </article>
+
+      <aside class="docs-toc" aria-label="本页目录">
+        <div class="docs-toc-title">本页目录</div>
+        <ul class="docs-toc-list"><li><a href="#1">1. 数据链路</a></li><li><a href="#2-envelope">2. 对外事件封装（Envelope）</a><ul class="docs-toc-list"><li><a href="#_1">请求头</a></li></ul></li><li><a href="#3">3. 事件类型清单</a><ul class="docs-toc-list"><li><a href="#31-sseframetypeflagairesponse">3.1 引擎标准帧（SseFrameType，flag=AiResponse）</a></li><li><a href="#32-flag">3.2 交互/协议事件（业务事件，flag 省略）</a></li><li><a href="#33-sse">3.3 生命周期事件（仅事件总线/对外订阅，不写前端 SSE）</a></li></ul></li><li><a href="#4">4. 订阅方式</a><ul class="docs-toc-list"><li><a href="#41-webhook">4.1 Webhook（推荐，外部系统）</a></li><li><a href="#42-java">4.2 Java 异步扩展点</a></li><li><a href="#43-webhook">4.3 接收端解析示例（Webhook）</a></li><li><a href="#44-sse-webhook">4.4 前端 SSE 解析参考（非 Webhook 必需）</a></li></ul></li><li><a href="#5">5. 投递语义与边界</a></li><li><a href="#6">6. 实现位置</a></li></ul>
+      </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="index.html">文档中心</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="docs.js?v=20261223c" defer></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>
