@@ -83,16 +83,28 @@
       <div class="container feature-layout">
         <article class="feature-main">
           
-      <figure class="shot-card">
+      <figure class="shot-card shot-carousel" data-shot-carousel tabindex="0" aria-label="特性截图轮播">
         <div class="shot-window">
           <div class="shot-bar" aria-hidden="true">
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            <span class="shot-url">127.0.0.1:8000/pm/</span>
-            <span class="shot-tag">真实界面</span>
+            <span class="shot-url" data-shot-url>灵犀 · 管理后台 / 本地工具</span>
+            <span class="shot-tag" data-shot-tag>真实界面</span>
+            <span class="shot-count" data-shot-count aria-hidden="true">1 / 3</span>
           </div>
-          <img src="../assets/screens/tools.webp" width="1440" height="900" alt="易趋灵犀工具管理页：展示工具名称、说明与来源标签" loading="eager">
+          <div class="shot-viewport">
+            <div class="shot-slide is-active" data-shot-slide data-url="灵犀 · 管理后台 / 本地工具" data-tag="真实界面" data-title="本地工具列表" data-caption="带 @Tool 注解的工具与插件提供的工具统一展示在本地工具页，支持说明、搜索与分页浏览。"><img src="../assets/screens/tools-list.webp" width="1440" height="900" alt="灵犀管理后台本地工具列表：卡片展示工具名称、功能说明与来源标签，共 193 条" loading="eager" decoding="async"></div>
+            <div class="shot-slide" data-shot-slide data-url="灵犀 · 管理后台 / 本地工具" data-tag="真实界面" data-title="本地工具说明" data-caption="说明页写清了两类来源：内置工具来自系统代码中的 @Tool 注解工具，插件工具来自插件目录；并列出与系统 API、自定义 API、脚本 API、MCP、A2A 的区别。"><img src="../assets/screens/tools-help.webp" width="1440" height="900" alt="本地工具说明抽屉：内置工具来自系统代码中的 @Tool 注解工具，插件工具来自插件目录，并对比其它能力类型" loading="lazy" decoding="async"></div>
+            <div class="shot-slide" data-shot-slide data-url="灵犀 · 管理后台 / 本地工具" data-tag="真实界面" data-title="工具详情与参数结构" data-caption="点开单个工具可以看到描述、补充说明与完整的参数 schema；右侧 AI 助手可以用自然语言解释这个工具的用途。"><img src="../assets/screens/tools-detail.webp" width="1440" height="900" alt="本地工具 et_skill_read_file 详情：描述、补充说明、JSON schema 参数结构，以及右侧 AI 助手对工具的解释" loading="lazy" decoding="async"></div>
+          </div>
+            <button class="shot-arrow prev" type="button" data-shot-prev aria-label="上一张"><span aria-hidden="true">‹</span></button>
+            <button class="shot-arrow next" type="button" data-shot-next aria-label="下一张"><span aria-hidden="true">›</span></button>
         </div>
-        <figcaption><strong>工具管理页</strong><span>已注册工具集中展示在工具管理页，支持搜索与查看功能说明、来源标签。</span></figcaption>
+        <figcaption data-shot-caption><strong>本地工具列表</strong><span>带 @Tool 注解的工具与插件提供的工具统一展示在本地工具页，支持说明、搜索与分页浏览。</span></figcaption>
+        <div class="shot-thumbs" role="group" aria-label="截图缩略图">
+            <button class="shot-thumb is-active" type="button" data-shot-index="0" aria-label="查看第 1 张：本地工具列表" aria-current="true"><img src="../assets/screens/tools-list.webp" alt="" loading="lazy" decoding="async"></button>
+            <button class="shot-thumb" type="button" data-shot-index="1" aria-label="查看第 2 张：本地工具说明"><img src="../assets/screens/tools-help.webp" alt="" loading="lazy" decoding="async"></button>
+            <button class="shot-thumb" type="button" data-shot-index="2" aria-label="查看第 3 张：工具详情与参数结构"><img src="../assets/screens/tools-detail.webp" alt="" loading="lazy" decoding="async"></button>
+        </div>
       </figure>
     
           <div class="doc" id="doc">
@@ -192,6 +204,70 @@ public String echo(@ToolParam(description = &quot;要回显的文本&quot;) Stri
       <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
     </div>
   </footer>
+
+  
+  <script>
+  (function () {
+    var root = document.querySelector("[data-shot-carousel]");
+    if (!root || !root.classList.contains("shot-carousel")) return;
+    var slides = Array.prototype.slice.call(root.querySelectorAll("[data-shot-slide]"));
+    var thumbs = Array.prototype.slice.call(root.querySelectorAll(".shot-thumb"));
+    var urlEl = root.querySelector("[data-shot-url]");
+    var tagEl = root.querySelector("[data-shot-tag]");
+    var countEl = root.querySelector("[data-shot-count]");
+    var capEl = root.querySelector("[data-shot-caption]");
+    var prev = root.querySelector("[data-shot-prev]");
+    var next = root.querySelector("[data-shot-next]");
+    var viewport = root.querySelector(".shot-viewport");
+    var cur = 0;
+    function show(n) {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle("is-active", i === cur); });
+      thumbs.forEach(function (t, i) {
+        var on = i === cur;
+        t.classList.toggle("is-active", on);
+        if (on) { t.setAttribute("aria-current", "true"); } else { t.removeAttribute("aria-current"); }
+      });
+      var s = slides[cur];
+      if (urlEl) urlEl.textContent = s.getAttribute("data-url") || "";
+      if (tagEl) tagEl.textContent = s.getAttribute("data-tag") || "";
+      if (countEl) countEl.textContent = (cur + 1) + " / " + slides.length;
+      if (capEl) {
+        capEl.textContent = "";
+        var st = document.createElement("strong");
+        st.textContent = s.getAttribute("data-title") || "";
+        var sp = document.createElement("span");
+        sp.textContent = s.getAttribute("data-caption") || "";
+        capEl.appendChild(st);
+        capEl.appendChild(sp);
+      }
+    }
+    if (prev) prev.addEventListener("click", function () { show(cur - 1); });
+    if (next) next.addEventListener("click", function () { show(cur + 1); });
+    thumbs.forEach(function (t) {
+      t.addEventListener("click", function () { show(Number(t.getAttribute("data-shot-index"))); });
+    });
+    root.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+    });
+    var sx = null, sy = null;
+    if (viewport) {
+      viewport.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      }, { passive: true });
+      viewport.addEventListener("touchend", function (e) {
+        if (sx === null) return;
+        var dx = e.changedTouches[0].clientX - sx;
+        var dy = e.changedTouches[0].clientY - sy;
+        sx = null; sy = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    }
+  })();
+  </script>
 
   <script src="../app.js" defer></script>
 </body>
