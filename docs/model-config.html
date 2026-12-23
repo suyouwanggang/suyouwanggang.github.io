@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模型接入 — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="自备 API Key 接入自有或第三方模型：字段说明、接入步骤与测试验证。">
+  <meta property="og:title" content="模型接入 — 文档中心 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="自备 API Key 接入自有或第三方模型：字段说明、接入步骤与测试验证。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+  <link rel="stylesheet" href="pygments.css?v=20261223c">
+  <link rel="stylesheet" href="docs.css?v=20261223c">
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="index.html" class="active" aria-current="page">文档</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container docs-container">
+      <nav class="breadcrumb docs-crumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+        <a href="index.html">文档中心</a><span aria-hidden="true">/</span>
+        <a href="index.html#cat-start">快速上手</a><span aria-hidden="true">/</span>
+        <span>模型接入</span>
+      </nav>
+
+      <div class="docs-layout">
+        <aside class="docs-sidebar" id="docsSidebar" aria-label="文档导航">
+          <div class="docs-sidebar-head">
+            <span>文档目录</span>
+            <button class="docs-sidebar-close" type="button" id="docsSidebarClose" aria-label="关闭文档目录">×</button>
+          </div>
+      <nav class="docs-nav" aria-label="文档目录">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">快速上手</div>
+          <ul>
+            <li><a href="quick-start.html">快速开始</a></li>
+            <li><a class="is-active" aria-current="page" href="model-config.html">模型接入</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">扩展开发</div>
+          <ul>
+            <li><a href="plugin-guide.html">插件开发指南</a></li>
+            <li><a href="plugin-python.html">Python 插件示例</a></li>
+            <li><a href="plugin-node.html">Node 插件示例</a></li>
+            <li><a href="plugin-java.html">Java 插件示例</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">集成与 API</div>
+          <ul>
+            <li><a href="mcp.html">MCP 接入指南（独立版）</a></li>
+            <li><a href="mcp-full.html">MCP 接入指南（完整版）</a></li>
+            <li><a href="oauth.html">MCP OAuth 2.1 接入说明</a></li>
+            <li><a href="cli.html">CLI 接入指南</a></li>
+            <li><a href="chat-event.html">ChatEvent 事件契约</a></li>
+            <li><a href="custom-api.html">自定义 API 工作流程</a></li>
+            <li><a href="ai-engine.html">AI 引擎接入文档</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">部署实施</div>
+          <ul>
+            <li><a href="ollama.html">Ollama 本地模型实施手册</a></li>
+            <li><a href="docker.html">Docker 服务实施手册</a></li>
+            <li><a href="deploy-config.html">部署推荐配置</a></li>
+            <li><a href="s3.html">对象存储（S3 兼容）实施手册</a></li>
+            <li><a href="im.html">IM 接入手册（钉钉 / 飞书）</a></li>
+            <li><a href="capability-import.html">AI 能力包导入实施手册</a></li>
+            <li><a href="config-templates.html">部署配置模板</a></li>
+          </ul>
+        </div>
+      </nav>
+        </aside>
+        <div class="docs-backdrop" id="docsBackdrop"></div>
+
+        <article class="docs-article">
+          <header class="docs-article-head">
+            <div class="docs-article-meta">
+              <span class="doc-badge ed-standalone">独立版</span>
+              <span class="docs-cat-pill">快速上手</span>
+            </div>
+            <h1>模型接入</h1>
+            <p class="docs-article-desc">自备 API Key 接入自有或第三方模型：字段说明、接入步骤与测试验证。</p>
+            <div class="docs-article-actions">
+              <button class="docs-menu-btn" type="button" id="docsMenuToggle" aria-controls="docsSidebar" aria-expanded="false">☰ 文档目录</button>
+              <a class="docs-dl" href="src/model-config.md" download>下载 Markdown</a>
+            </div>
+          </header>
+
+          <div class="docs-content">
+<p>易趋灵犀随包不内置任何厂商密钥（BYOK，Bring Your Own Key）：由使用者在「管理后台 → 模型接入」填写自己的接口地址、模型代码与 API Key，接入自有或第三方模型。没有配置模型时，仍可启动、登录和浏览管理后台，但对话页会提示先到「管理后台 → 模型接入」添加模型。</p>
+<h2 id="1">1. 模型配置字段</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>名称</td>
+<td>便于识别的展示名称。</td>
+</tr>
+<tr>
+<td>启用状态</td>
+<td>控制该模型是否启用。</td>
+</tr>
+<tr>
+<td>模型能力</td>
+<td>决定该模型被哪个功能使用：文本（通用）、图片/视觉、图片生成、图片编辑、音频、视频、文档。</td>
+</tr>
+<tr>
+<td>用途</td>
+<td>决定后台任务使用哪个模型：子任务、摘要、低成本、对话；不选不影响主对话。</td>
+</tr>
+<tr>
+<td>接口形式（API 标准）</td>
+<td>对话与视觉模型的接口协议，可选 <code>chat_completions</code>、<code>responses</code>、<code>anthropic</code>，默认 <code>chat_completions</code>；图片生成、图片编辑、语音合成的端点由接口地址推导，保持默认即可。</td>
+</tr>
+<tr>
+<td>接口地址</td>
+<td>优先填厂商的 baseUrl（如 <code>https://dashscope.aliyuncs.com/compatible-mode/v1</code>），系统自动补全接口路径；填完整接口地址时原样使用。Anthropic 官方地址不要带 <code>/v1</code>。</td>
+</tr>
+<tr>
+<td>模型代码</td>
+<td>请求里携带的模型名，例如 <code>qwen-image-3.0</code>，需与服务端一致。</td>
+</tr>
+<tr>
+<td>API Key</td>
+<td>访问模型服务的密钥，由使用者自行提供。</td>
+</tr>
+<tr>
+<td>上下文窗口</td>
+<td>模型实际上下文窗口，单位 K；本地部署模型（llama.cpp / vLLM / Ollama）必须填，留空按默认 256K。</td>
+</tr>
+<tr>
+<td>全局角色设定提示词</td>
+<td>可选，追加在引擎指令之后的稳定要求。</td>
+</tr>
+<tr>
+<td>描述</td>
+<td>可选，便于管理员识别的说明。</td>
+</tr>
+<tr>
+<td>自定义请求头</td>
+<td>可选，按需补充模型服务要求的额外 HTTP 请求头。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2">2. 接入步骤</h2>
+<ol>
+<li><strong>准备凭据</strong>：从模型服务商处获取接口形式（API 标准）、接口地址、模型代码与 API Key；不确定时可打开页面上的「接入参考」查看厂商地址、接口格式与模型。</li>
+<li><strong>进入页面</strong>：登录后打开「管理后台 → 模型接入」。</li>
+<li><strong>注册模型</strong>：点击注册，填写名称、模型能力、用途、接口形式（API 标准）、接口地址、模型代码与 API Key 并保存。</li>
+<li><strong>测试模型</strong>：保存后在模型配置页点击「测试一下」，系统按模型声明的能力逐项实际调用验证（如文本对话、看图、生成图片等），并在「模型能力测试结果」抽屉中显示每项是否通过；图片、语音等能力会产生少量调用费用。未通过时按结果检查接口形式、接口地址、模型代码与 API Key。</li>
+<li><strong>验证对话</strong>：测试通过后，返回前端对话页发送一条简单消息，确认模型可正常返回。</li>
+<li><strong>按需管理</strong>：需要更换或清理模型时，在模型接入页新增或删除对应配置。</li>
+</ol>
+<h2 id="3">3. 常见接入场景</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>接口地址与接口形式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第三方模型（OpenAI 兼容接口）</td>
+<td>接口地址填厂商 baseUrl，接口形式选 <code>chat_completions</code></td>
+</tr>
+<tr>
+<td>Responses 风格接口</td>
+<td>接口形式选 <code>responses</code>，接口地址填对应 baseUrl</td>
+</tr>
+<tr>
+<td>Anthropic 风格接口</td>
+<td>接口形式选 <code>anthropic</code>，官方地址不要带 <code>/v1</code></td>
+</tr>
+<tr>
+<td>本地部署模型（Ollama / llama.cpp / vLLM）</td>
+<td>接口地址填本机或内网可达地址，并如实填写上下文窗口；Ollama 的安装与配置见 <a href="./ollama.html">Ollama 本地模型实施手册</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>「接入参考」抽屉列出了每种能力对应的功能与请求形态，以及 baseUrl 与完整接口地址的填写规则。</p>
+<h2 id="4">4. 注意事项</h2>
+<blockquote>
+<p><strong>密钥只留在本地。</strong> API Key 保存在本机配置中，不会随安装包分发，也不要在对话、截图或仓库里公开。</p>
+<p><strong>模型能力要如实选择。</strong> 如果模型本身不支持工具调用，依赖工具与 Skill 的任务可能无法正常完成。</p>
+</blockquote>
+<ul>
+<li>使用兼容模型服务时，确认接口地址、模型代码与鉴权方式匹配。</li>
+<li>不同模型的价格不同，可在监控大盘观察 Token 与成本变化。</li>
+<li>删除正在使用的模型前，先确认没有定时任务或对话依赖它。</li>
+</ul>
+          </div>
+
+          <nav class="docs-pager-nav" aria-label="上下篇">
+            <a class="docs-pager prev" href="quick-start.html"><span>上一篇</span><strong>快速开始</strong></a>
+            <a class="docs-pager next" href="plugin-guide.html"><span>下一篇</span><strong>插件开发指南</strong></a>
+          </nav>
+        </article>
+
+      <aside class="docs-toc" aria-label="本页目录">
+        <div class="docs-toc-title">本页目录</div>
+        <ul class="docs-toc-list"><li><a href="#1">1. 模型配置字段</a></li><li><a href="#2">2. 接入步骤</a></li><li><a href="#3">3. 常见接入场景</a></li><li><a href="#4">4. 注意事项</a></li></ul>
+      </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="index.html">文档中心</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="docs.js?v=20261223c" defer></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>
