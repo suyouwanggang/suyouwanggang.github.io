@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>部署配置模板 — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="按部署形态划分的最小差异配置模板与使用方式。">
+  <meta property="og:title" content="部署配置模板 — 文档中心 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="按部署形态划分的最小差异配置模板与使用方式。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+  <link rel="stylesheet" href="pygments.css?v=20261223c">
+  <link rel="stylesheet" href="docs.css?v=20261223c">
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="index.html" class="active" aria-current="page">文档</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container docs-container">
+      <nav class="breadcrumb docs-crumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+        <a href="index.html">文档中心</a><span aria-hidden="true">/</span>
+        <a href="index.html#cat-deploy">部署实施</a><span aria-hidden="true">/</span>
+        <span>部署配置模板</span>
+      </nav>
+
+      <div class="docs-layout">
+        <aside class="docs-sidebar" id="docsSidebar" aria-label="文档导航">
+          <div class="docs-sidebar-head">
+            <span>文档目录</span>
+            <button class="docs-sidebar-close" type="button" id="docsSidebarClose" aria-label="关闭文档目录">×</button>
+          </div>
+      <nav class="docs-nav" aria-label="文档目录">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">快速上手</div>
+          <ul>
+            <li><a href="quick-start.html">快速开始</a></li>
+            <li><a href="model-config.html">模型接入</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">扩展开发</div>
+          <ul>
+            <li><a href="plugin-guide.html">插件开发指南</a></li>
+            <li><a href="plugin-python.html">Python 插件示例</a></li>
+            <li><a href="plugin-node.html">Node 插件示例</a></li>
+            <li><a href="plugin-java.html">Java 插件示例</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">集成与 API</div>
+          <ul>
+            <li><a href="mcp.html">MCP 接入指南（独立版）</a></li>
+            <li><a href="mcp-full.html">MCP 接入指南（完整版）</a></li>
+            <li><a href="oauth.html">MCP OAuth 2.1 接入说明</a></li>
+            <li><a href="cli.html">CLI 接入指南</a></li>
+            <li><a href="chat-event.html">ChatEvent 事件契约</a></li>
+            <li><a href="custom-api.html">自定义 API 工作流程</a></li>
+            <li><a href="ai-engine.html">AI 引擎接入文档</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">部署实施</div>
+          <ul>
+            <li><a href="ollama.html">Ollama 本地模型实施手册</a></li>
+            <li><a href="docker.html">Docker 服务实施手册</a></li>
+            <li><a href="deploy-config.html">部署推荐配置</a></li>
+            <li><a href="s3.html">对象存储（S3 兼容）实施手册</a></li>
+            <li><a href="im.html">IM 接入手册（钉钉 / 飞书）</a></li>
+            <li><a href="capability-import.html">AI 能力包导入实施手册</a></li>
+            <li><a class="is-active" aria-current="page" href="config-templates.html">部署配置模板</a></li>
+          </ul>
+        </div>
+      </nav>
+        </aside>
+        <div class="docs-backdrop" id="docsBackdrop"></div>
+
+        <article class="docs-article">
+          <header class="docs-article-head">
+            <div class="docs-article-meta">
+              <span class="doc-badge ed-enterprise">企业版</span>
+              <span class="docs-cat-pill">部署实施</span>
+            </div>
+            <h1>部署配置模板</h1>
+            <p class="docs-article-desc">按部署形态划分的最小差异配置模板与使用方式。</p>
+            <div class="docs-article-actions">
+              <button class="docs-menu-btn" type="button" id="docsMenuToggle" aria-controls="docsSidebar" aria-expanded="false">☰ 文档目录</button>
+              <a class="docs-dl" href="src/config-templates.md" download>下载 Markdown</a>
+            </div>
+          </header>
+
+          <div class="docs-content">
+<p>按部署形态的最小差异模板（<strong>不是</strong>完整 <code>config.yml</code>，需合并到 <code>homedir/config/config.yml</code> 同名键覆盖）。
+手册正文见<a href="./deploy-config.html">部署推荐配置</a>与前端「配置与实施手册」；模型接入与用途在管理页配置，不在这些文件中。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>形态</th>
+<th>关键差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>standalone.yml</code></td>
+<td>单机</td>
+<td>data-dir 本地；storage=local；embedding-store=file；client-config.store=file；无 Redis</td>
+</tr>
+<tr>
+<td><code>shared-disk.yml</code></td>
+<td>多机 + 共享盘 ai-data-root（无 Redis）</td>
+<td>data-dir 共享挂载；embedding-store=db；client-config.store=db；storage=local</td>
+</tr>
+<tr>
+<td><code>shared-disk-redis.yml</code></td>
+<td>多机 + Redis + 共享盘 ai-data-root</td>
+<td>在上一档基础上配 <code>ai.cluster.redis.*</code>，版本轮询可放宽到 5m</td>
+</tr>
+<tr>
+<td><code>s3-redis.yml</code></td>
+<td>多机 + Redis + S3（无共享盘）</td>
+<td>data-dir 各节点本地；storage=s3 + <code>ai.storage.s3.*</code>；需 <code>et-ai-s3</code> 扩展与 <code>-Dloader.path=lib</code>；embedding-store/client-config=db；Redis</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_1">使用</h2>
+<ol>
+<li>选对应形态的模板，复制到现场 <code>homedir/config/config.yml</code> 合并（同名键覆盖）；</li>
+<li>替换所有 <code>&lt;...&gt;</code> 占位符；<strong>不要把真实密钥/内网地址提交到仓库</strong>；</li>
+<li>多节点要求除 <code>ai.config.server-url</code>（可按节点填服务端本机可达的地址，内网/回环优先，或统一填服务端可稳定访问的入口）外配置一致 + 网关按登录用户做会话粘性（工作区仍是节点本地）；</li>
+<li>改完重启（数值类配置启动绑定）；</li>
+<li>按手册「上线验证」逐项验证。</li>
+</ol>
+          </div>
+
+          <nav class="docs-pager-nav" aria-label="上下篇">
+            <a class="docs-pager prev" href="capability-import.html"><span>上一篇</span><strong>AI 能力包导入实施手册</strong></a>
+            <span class="docs-pager is-empty" aria-hidden="true"></span>
+          </nav>
+        </article>
+
+      <aside class="docs-toc" aria-label="本页目录">
+        <div class="docs-toc-title">本页目录</div>
+        <ul class="docs-toc-list"><li><a href="#_1">使用</a></li></ul>
+      </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="index.html">文档中心</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="docs.js?v=20261223c" defer></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>
