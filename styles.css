@@ -1840,6 +1840,117 @@ ul, ol {
   fill: #7f8da5;
 }
 
+/* Engine diagram motion */
+.dg-flow {
+  fill: none;
+  stroke: #dff8ff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 2 20;
+  stroke-opacity: 0.95;
+  pointer-events: none;
+  animation: dgFlow 1.6s linear infinite;
+}
+
+@keyframes dgFlow {
+  to { stroke-dashoffset: -22; }
+}
+
+.dg-core-glow {
+  animation: dgCoreBreath 5.2s ease-in-out infinite;
+}
+
+@keyframes dgCoreBreath {
+  0%, 100% {
+    stroke-opacity: 0.52;
+    filter: drop-shadow(0 0 0 rgba(110, 231, 255, 0));
+  }
+  50% {
+    stroke-opacity: 1;
+    filter: drop-shadow(0 0 14px rgba(110, 231, 255, 0.28));
+  }
+}
+
+.dg-model-glow {
+  animation: dgModelBreath 5.2s ease-in-out infinite;
+  animation-delay: -2.6s;
+}
+
+@keyframes dgModelBreath {
+  0%, 100% {
+    stroke-opacity: 0.38;
+    filter: drop-shadow(0 0 0 rgba(167, 139, 250, 0));
+  }
+  50% {
+    stroke-opacity: 0.9;
+    filter: drop-shadow(0 0 12px rgba(167, 139, 250, 0.3));
+  }
+}
+
+.dg-diamond-pulse {
+  animation: dgDiamondPulse 3s ease-in-out infinite;
+}
+
+@keyframes dgDiamondPulse {
+  0%, 100% { stroke-opacity: 0.48; }
+  50% {
+    stroke-opacity: 0.95;
+    filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.35));
+  }
+}
+
+.dg-step-anim {
+  animation: dgStepPulse 6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes dgStepPulse {
+  0%, 4% {
+    stroke-opacity: 0.26;
+    filter: none;
+  }
+  10%, 20% {
+    stroke-opacity: 0.95;
+    filter: drop-shadow(0 0 8px rgba(110, 231, 255, 0.5));
+  }
+  28%, 100% {
+    stroke-opacity: 0.26;
+    filter: none;
+  }
+}
+
+.dg-step-warn.dg-step-anim {
+  animation-name: dgStepPulseWarn;
+}
+
+@keyframes dgStepPulseWarn {
+  0%, 4% {
+    stroke-opacity: 0.36;
+    filter: none;
+  }
+  10%, 20% {
+    stroke-opacity: 1;
+    filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.45));
+  }
+  28%, 100% {
+    stroke-opacity: 0.36;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dg-flow {
+    display: none;
+  }
+
+  .dg-core-glow,
+  .dg-model-glow,
+  .dg-diamond-pulse,
+  .dg-step-anim {
+    animation: none !important;
+  }
+}
+
 .defs-block {
   margin-bottom: 52px;
 }
