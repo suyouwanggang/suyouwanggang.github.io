@@ -494,28 +494,14 @@ public record WeatherResult(String city, int temperature, int days) {}
 
 ### 对话拦截器：AiChatInterceptor
 
-实现接口即自动装配（插件加载时注册，无需 @Component）。生命周期（时间序）：
+实现 `AiChatInterceptor` 即自动装配（插件加载时注册，无需 `@Component`）。拦截器链的完整生命周期阶段、执行顺序、生效范围（`@Order` / `@MatchesToolInvocationSource` / `@ObservabilityOnly` / 简单链路）与内置拦截器清单属于引擎机制，见 [AI 引擎接入文档](./ai-engine.html)「3. 引擎执行机制：拦截器链（AiChatInterceptor）」。
 
-| 阶段 | 方法 | 典型用途 |
-|---|---|---|
-| 请求开始 | `onChatStart` | 初始化、记录开始时间 |
-| 每轮开始 | `onRoundStart` | 改本轮 `AiRequestInput`（messages / tools / 模型参数） |
-| 发送前 | `onBeforeRequestSend` | 原地改请求体/请求头（非标准鉴权） |
-| 响应到达 | `onResponseReceived` | 状态码 / 耗时监控 |
-| 响应错误 | `onResponseError` / `onRequestError` | 采集错误码/错误体、告警 |
-| 流式帧 | `onDelta` | 改 content / thinking、干预工具调用累积（高频，保持轻量） |
-| 工具调用前 | `onToolCall` | 改参数、拦截敏感调用 |
-| 工具执行后 | `onToolCallResult` | 改结果、失败重试、审计 |
-| 每轮结束 | `onRoundEnd` | 累计 token、提前终止 |
-| 结果返回前 | `beforeResultReturn` | 改最终答案 / 思考文本 |
-| 取消 | `onCancel` | 清理中间态 |
-| 请求结束 | `onChatEnd` | 清理、上报 |
+在插件里编写拦截器时注意：
 
-控制注解：
-
-- `@Order(n)`：越小越先进入、越后退出；
-- `@MatchesToolInvocationSource`：限定主流程 / MCP / CLI / A2A / 定时任务等来源；
-- `@ObservabilityOnly`：纯观测拦截器，简单链路也会装配。
+- 接口方法均为 `default` 空实现，只覆盖需要的阶段；
+- `@Order(n)` 越小越先进入、越后退出；
+- `@MatchesToolInvocationSource` 限定主流程 / MCP / CLI / A2A / 定时任务等来源，不标注时只在主流程生效；
+- `@ObservabilityOnly` 仅用于只读上下文、不修改模型输入的观测型拦截器，简单链路也会装配。
 
 示例：注入企业上下文（用 `SystemPromptUtil`，不要手拼 messages）：
 
