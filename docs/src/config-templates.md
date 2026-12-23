@@ -100,13 +100,14 @@
 | `ai.search.enabled` | `false`（独立版 `true`） | 联网搜索工具开关 | 通用 |
 | `ai.search.provider` | `tavily`（独立版发布包 `auto`） | 默认服务商编码；`auto` 自动聚合已配凭据的服务商 | 通用 |
 | `ai.search.default-max-results` / `timeout-ms` / `max-retries` | `5` / `15000` / `2` | 返回条数、超时与重试 | 通用 |
-| `ai.search.providers.<编码>.api-key` / `api-keys` / `base-url` / `auth-user` / `auth-password` | 空（独立版发布包全部留空） | 各服务商凭据（`tavily`、`bocha`、`exa`、`deepseek`、`tencent`、`baidu`、`tj`、`github`、`searxng`） | 通用 |
+| `ai.search.providers.<编码>.api-key` / `api-keys` / `base-url` / `auth-user` / `auth-password` | 空（独立版发布包全部留空） | 各服务商凭据（`tavily`、`bocha`、`exa`、`deepseek`、`tencent`、`baidu`、`tj`、`github`、`searxng`）；独立版客户在管理页配置 | 通用 |
 
 ### 4. 模型调用、上下文与快照
 
 | 配置键 | 默认 | 说明 | 适用版本 |
 |---|---|---|---|
 | `ai.chat.failover.enabled` / `max-attempts` | `false` / `1`（独立版 `true`） | 模型故障转移：拿不到 200 时换同能力模型重试；流式开始后不再换 | 通用 |
+| `ai.chat.max-tool-rounds` | `80` | 单次对话工具调用最大轮次（硬上限，范围 `1~500`，越界回退默认/钳制上限）；复杂工作流可适当调大 | 通用 |
 | `ai.chat.request-dump-enabled` / `request-dump-ttl-days` | `false` / `3`（独立版 `true`） | 每轮请求体写数据根 `dump/`（排查缓存前缀断裂）及保留天数 | 通用 |
 | `ai.request-snapshot.enabled` / `save-per-round` / `max-size` / `ttl-days` / `quota` | `true` / `true` / `30720` / `30` / `0` | 请求输入快照；`quota=0` 不启用条数配额，仅按 TTL 清理 | 通用 |
 | `ai.context-snapshot.max-history-pairs` | `5` | 上下文快照匹配的最大历史问答对数 | 通用 |
