@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>部署配置模板 — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
-  <meta name="description" content="按部署形态划分的最小差异配置模板与使用方式。">
-  <meta property="og:title" content="部署配置模板 — 文档中心 — 易趋灵犀 EasyTrack Mind">
-  <meta property="og:description" content="按部署形态划分的最小差异配置模板与使用方式。">
+  <title>部署配置模板与配置清单 — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="按部署形态划分的最小差异配置模板、完整配置清单与独立版/企业版适用标注。">
+  <meta property="og:title" content="部署配置模板与配置清单 — 文档中心 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="按部署形态划分的最小差异配置模板、完整配置清单与独立版/企业版适用标注。">
   <meta property="og:type" content="article">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=20261223e">
-  <link rel="stylesheet" href="pygments.css?v=20261223e">
-  <link rel="stylesheet" href="docs.css?v=20261223e">
+  <link rel="stylesheet" href="../styles.css?v=20261223f">
+  <link rel="stylesheet" href="pygments.css?v=20261223f">
+  <link rel="stylesheet" href="docs.css?v=20261223f">
 </head>
 <body class="docs-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -54,7 +54,7 @@
         <a href="../index.html">首页</a><span aria-hidden="true">/</span>
         <a href="index.html">文档中心</a><span aria-hidden="true">/</span>
         <a href="index.html#cat-deploy">部署实施</a><span aria-hidden="true">/</span>
-        <span>部署配置模板</span>
+        <span>部署配置模板与配置清单</span>
       </nav>
 
       <div class="docs-layout">
@@ -101,7 +101,7 @@
             <li><a href="s3.html">对象存储（S3 兼容）实施手册</a></li>
             <li><a href="im.html">IM 接入手册（钉钉 / 飞书）</a></li>
             <li><a href="capability-import.html">AI 能力包导入实施手册</a></li>
-            <li><a class="is-active" aria-current="page" href="config-templates.html">部署配置模板</a></li>
+            <li><a class="is-active" aria-current="page" href="config-templates.html">部署配置模板与配置清单</a></li>
           </ul>
         </div>
       </nav>
@@ -111,11 +111,11 @@
         <article class="docs-article">
           <header class="docs-article-head">
             <div class="docs-article-meta">
-              <span class="doc-badge ed-enterprise">企业版</span>
+              <span class="doc-badge ed-both">独立版 / 企业版</span>
               <span class="docs-cat-pill">部署实施</span>
             </div>
-            <h1>部署配置模板</h1>
-            <p class="docs-article-desc">按部署形态划分的最小差异配置模板与使用方式。</p>
+            <h1>部署配置模板与配置清单</h1>
+            <p class="docs-article-desc">按部署形态划分的最小差异配置模板、完整配置清单与独立版/企业版适用标注。</p>
             <div class="docs-article-actions">
               <button class="docs-menu-btn" type="button" id="docsMenuToggle" aria-controls="docsSidebar" aria-expanded="false">☰ 文档目录</button>
               <a class="docs-dl" href="src/config-templates.md" download>下载 Markdown</a>
@@ -125,6 +125,32 @@
           <div class="docs-content">
 <p>按部署形态的最小差异模板（<strong>不是</strong>完整 <code>config.yml</code>，需合并到 <code>homedir/config/config.yml</code> 同名键覆盖）。
 手册正文见<a href="./deploy-config.html">部署推荐配置</a>与前端「配置与实施手册」；模型接入与用途在管理页配置，不在这些文件中。</p>
+<h2 id="_1">适用版本说明</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>配置位置</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>企业版</strong>（ET-AI）</td>
+<td><code>homedir/config/config.yml</code></td>
+<td>下方 4 个模板均适用于企业版：单机 <code>standalone.yml</code>、多机共享盘 <code>shared-disk.yml</code>、共享盘 + Redis <code>shared-disk-redis.yml</code>、S3 + Redis <code>s3-redis.yml</code></td>
+</tr>
+<tr>
+<td><strong>独立版（个人版）</strong>（易趋灵犀 EasyTrack Mind）</td>
+<td>发布包根目录 <code>application-release.yml</code></td>
+<td>单机部署、内置 SQLite，不支持多节点、共享盘、Redis 集群总线与 S3 对象存储，<strong>不使用</strong>上述 4 个模板；默认值在程序内置的 <code>application.yml</code> 中，<code>application-release.yml</code> 只覆盖需要改的项（键名与企业版相同）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>独立版通常无需改动配置即可启动：端口、数据目录与文件路径由启动脚本和发布包默认值确定（<code>server.port: 8000</code>，端口被占用时在 8000~8010 自动顺延；数据在 <code>data/ppm_ai.db</code> 与 <code>ai-data-root/</code>；授权文件 <code>license/license.lic</code>）。需要修改时在 <code>application-release.yml</code> 写同名键覆盖，例如关闭某个功能开关或改文档转换服务地址。</p>
+</blockquote>
+<h2 id="_2">企业版模板</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -156,7 +182,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="_1">使用</h2>
+<h2 id="_3">使用（企业版）</h2>
 <ol>
 <li>选对应形态的模板，复制到现场 <code>homedir/config/config.yml</code> 合并（同名键覆盖）；</li>
 <li>替换所有 <code>&lt;...&gt;</code> 占位符；<strong>不要把真实密钥/内网地址提交到仓库</strong>；</li>
@@ -164,6 +190,676 @@
 <li>改完重启（数值类配置启动绑定）；</li>
 <li>按手册「上线验证」逐项验证。</li>
 </ol>
+<h2 id="_4">完整配置清单（按适用版本）</h2>
+<p>「适用版本」列含义：</p>
+<ul>
+<li><strong>通用</strong>：独立版（个人版）与企业版都适用，键名相同、写在同一层级；</li>
+<li><strong>独立版</strong>：仅独立版（个人版）的启动层/打包配置；</li>
+<li><strong>企业版</strong>：多节点部署、集群总线、对象存储等企业版能力；独立版为单机 SQLite，无需配置。</li>
+</ul>
+<p>括号内注明两版默认值不同的项，未注明时默认值两版一致。完整调优项（上下文裁剪阈值、计价单价、记忆注入条数等）以交付包内置 <code>application.yml</code>（独立版）与前端「配置与实施手册」（两版共用引擎）为准。</p>
+<h3 id="1">1. 启动与访问</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>配置键</th>
+<th>默认</th>
+<th>说明</th>
+<th>适用版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>server.port</code></td>
+<td><code>8000</code></td>
+<td>HTTP 端口；独立版启动脚本在 8000~8010 自动顺延</td>
+<td>独立版</td>
+</tr>
+<tr>
+<td><code>server.servlet.context-path</code></td>
+<td><code>/pm</code></td>
+<td>访问前缀</td>
+<td>独立版</td>
+</tr>
+<tr>
+<td><code>pmai.web-root</code></td>
+<td><code>file:./web/</code>（原生包 <code>classpath:/web/</code>）</td>
+<td>前端静态资源目录</td>
+<td>独立版</td>
+</tr>
+<tr>
+<td><code>pmai.license.file</code></td>
+<td><code>license/license.lic</code></td>
+<td>离线授权文件</td>
+<td>独立版</td>
+</tr>
+<tr>
+<td><code>spring.datasource.url</code></td>
+<td><code>jdbc:sqlite:data/ppm_ai.db?...</code></td>
+<td>内置 SQLite 数据库（单文件）</td>
+<td>独立版</td>
+</tr>
+<tr>
+<td><code>logging.file.name</code></td>
+<td><code>logs/ppm.log</code></td>
+<td>运行日志文件（20 MB 滚动，保留 7 份）</td>
+<td>独立版</td>
+</tr>
+<tr>
+<td><code>com.easytrack.pm.config.xml.url.home</code></td>
+<td><code>/pm</code></td>
+<td>站内相对根路径</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>com.easytrack.pm.config.xml.url.home-temp</code></td>
+<td>空（独立版 <code>http://localhost:8000/pm</code>）</td>
+<td>对外访问地址（含 contextPath）：外链、OAuth 回调、无请求上下文兜底</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.config.server-url</code></td>
+<td>空</td>
+<td>服务端自己调本系统 API 的地址（内网/回环优先）；多节点不要求一致</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.config.disable-ai</code></td>
+<td><code>true</code>（独立版 <code>false</code>）</td>
+<td>AI 总开关；企业版必须显式设 <code>false</code>，否则退化为纯聊天（无工具）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.config.name</code></td>
+<td><code>et</code></td>
+<td>工具前缀 / AI 实例名；一套环境一个前缀</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.personal.mode</code></td>
+<td><code>false</code></td>
+<td><strong>独立版必须为 <code>true</code></strong>：启用个人版文件存储、角色模板与能力描述</td>
+<td>独立版</td>
+</tr>
+<tr>
+<td><code>ai.config.data-dir</code></td>
+<td>空（<code>{homedir}/ai-data-root</code>）</td>
+<td>AI 数据根；单机留空；共享盘形态各节点指向同一挂载</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.config.tool-timeout-seconds</code></td>
+<td><code>300</code>（独立版 <code>600</code>）</td>
+<td>单次工具调用总时限（秒）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.config.api-timeout-seconds</code></td>
+<td><code>180</code></td>
+<td>单次 API HTTP 往返超时（秒）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.config.tts.enabled</code> / <code>tts.provider</code></td>
+<td><code>false</code> / <code>local</code>（独立版 <code>true</code>）</td>
+<td>前端语音按钮；<code>local</code> 离线 piper / <code>remote</code> 按量模型</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.a2a.server.enabled</code></td>
+<td><code>false</code>（独立版 <code>true</code>）</td>
+<td>是否作为 A2A Server 对外暴露（是否可用还受授权特性控制）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.schedule.notify.mode</code></td>
+<td><code>message</code>（独立版 <code>file</code>）</td>
+<td>定时任务结果通知：<code>message</code> 站内消息 / <code>file</code> 落文件</td>
+<td>通用</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2">2. 部署形态与存储</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>配置键</th>
+<th>默认</th>
+<th>说明</th>
+<th>适用版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ai.storage.type</code></td>
+<td><code>local</code></td>
+<td><code>local</code>（本地/共享盘）/ <code>s3</code>（对象存储，需部署 <code>et-ai-s3</code> 扩展）</td>
+<td>企业版</td>
+</tr>
+<tr>
+<td><code>ai.storage.s3.endpoint</code></td>
+<td>空</td>
+<td>S3 兼容服务地址</td>
+<td>企业版</td>
+</tr>
+<tr>
+<td><code>ai.storage.s3.bucket</code></td>
+<td><code>et-ai</code></td>
+<td>存储桶；不存在时启动自动创建（需建桶权限）</td>
+<td>企业版</td>
+</tr>
+<tr>
+<td><code>ai.storage.s3.access-key</code> / <code>secret-key</code></td>
+<td>空</td>
+<td>访问凭据（匿名测试环境可留空）</td>
+<td>企业版</td>
+</tr>
+<tr>
+<td><code>ai.storage.s3.region</code></td>
+<td><code>us-east-1</code></td>
+<td>区域名</td>
+<td>企业版</td>
+</tr>
+<tr>
+<td><code>ai.storage.s3.put-max-attempts</code> / <code>put-retry-backoff-ms</code></td>
+<td><code>2</code> / <code>300</code></td>
+<td>上传重试次数（含首次）与重试等待</td>
+<td>企业版</td>
+</tr>
+<tr>
+<td><code>ai.storage.backfill-on-startup</code> / <code>backfill-delay-seconds</code></td>
+<td><code>false</code> / <code>300</code></td>
+<td><strong>升级一次性开关</strong>：本地缓存回填到对象存储，完成后改回 <code>false</code></td>
+<td>企业版</td>
+</tr>
+<tr>
+<td><code>ai.config.embedding-store</code></td>
+<td><code>file</code></td>
+<td>向量存储：<code>file</code>（数据根 JSON）/ <code>db</code>（<code>ai_embedding</code> 表）；多节点必须 <code>db</code></td>
+<td>通用（多节点 <code>db</code> 为企业版要求）</td>
+</tr>
+<tr>
+<td><code>ai.client-config.store</code></td>
+<td><code>file</code></td>
+<td>MCP/A2A 配置存储：<code>file</code> / <code>db</code>；多节点必须 <code>db</code></td>
+<td>通用（多节点 <code>db</code> 为企业版要求）</td>
+</tr>
+<tr>
+<td><code>ai.client-config.import-from-file</code> / <code>import-delay-seconds</code></td>
+<td><code>false</code> / <code>60</code></td>
+<td><strong>升级一次性开关</strong>：file→db 导入，完成后改回 <code>false</code></td>
+<td>企业版</td>
+</tr>
+<tr>
+<td><code>ai.cluster.redis.host</code></td>
+<td>空</td>
+<td>集群总线 Redis 地址；留空可回退平台 Redis；多节点形态 ③④ 配置，形态 ④ 必须启用</td>
+<td>企业版</td>
+</tr>
+<tr>
+<td><code>ai.cluster.redis.port</code></td>
+<td><code>6379</code></td>
+<td>端口</td>
+<td>企业版</td>
+</tr>
+<tr>
+<td><code>ai.cluster.redis.database</code></td>
+<td><code>1</code></td>
+<td>独立连接建议单独 database</td>
+<td>企业版</td>
+</tr>
+<tr>
+<td><code>ai.cluster.redis.username</code> / <code>password</code></td>
+<td>空</td>
+<td>认证</td>
+<td>企业版</td>
+</tr>
+<tr>
+<td><code>ai.cluster.redis.timeout</code></td>
+<td><code>3s</code></td>
+<td>连接超时</td>
+<td>企业版</td>
+</tr>
+<tr>
+<td><code>spring.data.redis.enabled</code></td>
+<td><code>false</code></td>
+<td>复用平台 Redis（与 <code>ai.cluster.redis.host</code> 二选一）</td>
+<td>企业版</td>
+</tr>
+<tr>
+<td><code>ai.capability-version-poll-delay</code> / <code>initial-delay</code></td>
+<td><code>30s</code> / <code>60s</code></td>
+<td>能力版本轮询；有 Redis 时可放宽到 <code>5m</code> 作兜底</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.model-config.poll-delay</code> / <code>poll-initial-delay</code></td>
+<td><code>30s</code> / <code>60s</code></td>
+<td>模型配置版本轮询（有 Redis 时作兜底）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.cache-file-expire-days</code> / <code>ai.cache-temp-expire-hours</code></td>
+<td><code>30</code> / <code>2</code></td>
+<td>文件缓存有效期（天）/ 临时中转文件有效期（小时）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.shared-file.manifest-cache-ttl-seconds</code></td>
+<td><code>30</code></td>
+<td>共享目录文件清单缓存秒数</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.file-store.*</code>（如 <code>pointer-cache-ttl-seconds: 60</code>）</td>
+<td>见配置</td>
+<td>分布式文件存储（能力/插件源文件跨节点同步）的保留期与重试调优；开启对象存储后自动启用</td>
+<td>企业版</td>
+</tr>
+<tr>
+<td><code>ai.plugin.deps.enabled</code></td>
+<td><code>true</code></td>
+<td>插件目录含 <code>requirements.txt</code> / <code>package.json</code> 时自动安装依赖</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.plugin.deps.wait-seconds</code> / <code>install-timeout-seconds</code> / <code>max-parallel</code></td>
+<td><code>120</code> / <code>300</code> / <code>2</code></td>
+<td>依赖安装等待、单次超时与并行数</td>
+<td>通用</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3">3. 能力开关、插件与联网搜索</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>配置键</th>
+<th>默认</th>
+<th>说明</th>
+<th>适用版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ai.config.disable-skill</code></td>
+<td><code>false</code></td>
+<td>关闭 Skill（含脚本/沙箱工具）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.config.disable-scanner</code></td>
+<td><code>false</code></td>
+<td>关闭启动扫描（能力注册表等）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.config.disable-pre-warmer</code></td>
+<td><code>false</code></td>
+<td>关闭 npm/pip/Chrome 依赖预热</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.plugin.enabled</code> / <code>ai.plugin.dir</code></td>
+<td><code>true</code> / 空（独立版 <code>./plugins</code>）</td>
+<td>插件加载开关与插件目录</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.plugin.watch.enabled</code> / <code>debounce-seconds</code></td>
+<td><code>false</code> / <code>60</code></td>
+<td>插件目录热更新与防抖</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.search.enabled</code></td>
+<td><code>false</code>（独立版 <code>true</code>）</td>
+<td>联网搜索工具开关</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.search.provider</code></td>
+<td><code>tavily</code>（独立版发布包 <code>auto</code>）</td>
+<td>默认服务商编码；<code>auto</code> 自动聚合已配凭据的服务商</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.search.default-max-results</code> / <code>timeout-ms</code> / <code>max-retries</code></td>
+<td><code>5</code> / <code>15000</code> / <code>2</code></td>
+<td>返回条数、超时与重试</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.search.providers.&lt;编码&gt;.api-key</code> / <code>api-keys</code> / <code>base-url</code> / <code>auth-user</code> / <code>auth-password</code></td>
+<td>空（独立版发布包全部留空）</td>
+<td>各服务商凭据（<code>tavily</code>、<code>bocha</code>、<code>exa</code>、<code>deepseek</code>、<code>tencent</code>、<code>baidu</code>、<code>tj</code>、<code>github</code>、<code>searxng</code>）；独立版客户在管理页配置</td>
+<td>通用</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4">4. 模型调用、上下文与快照</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>配置键</th>
+<th>默认</th>
+<th>说明</th>
+<th>适用版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ai.chat.failover.enabled</code> / <code>max-attempts</code></td>
+<td><code>false</code> / <code>1</code>（独立版 <code>true</code>）</td>
+<td>模型故障转移：拿不到 200 时换同能力模型重试；流式开始后不再换</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.chat.request-dump-enabled</code> / <code>request-dump-ttl-days</code></td>
+<td><code>false</code> / <code>3</code>（独立版 <code>true</code>）</td>
+<td>每轮请求体写数据根 <code>dump/</code>（排查缓存前缀断裂）及保留天数</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.request-snapshot.enabled</code> / <code>save-per-round</code> / <code>max-size</code> / <code>ttl-days</code> / <code>quota</code></td>
+<td><code>true</code> / <code>true</code> / <code>30720</code> / <code>30</code> / <code>0</code></td>
+<td>请求输入快照；<code>quota=0</code> 不启用条数配额，仅按 TTL 清理</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.context-snapshot.max-history-pairs</code></td>
+<td><code>5</code></td>
+<td>上下文快照匹配的最大历史问答对数</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.chat.summary-enabled</code></td>
+<td><code>false</code></td>
+<td>大工具结果/文档的独立 AI 摘要（默认不启用，不可达自动回退规则压缩）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.summary.type</code> / <code>url</code> / <code>model</code> / <code>api-key</code></td>
+<td><code>ollama</code> / <code>http://localhost:11434/api/generate</code> / <code>llama3.1:8b</code> / 空</td>
+<td>独立摘要客户端（<code>ollama</code> / <code>openai</code>）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.summary.timeout.connect</code> / <code>read</code></td>
+<td><code>10</code> / <code>100</code></td>
+<td>摘要模型连接/读取超时（秒）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.config.embedding-base-url</code> / <code>embedding-model</code> / <code>embedding-api-key</code></td>
+<td>百炼兼容地址 / <code>text-embedding-v3</code> / 空</td>
+<td>远程 embedding（配了 <code>api-key</code> 即切换）；不配则用本地 ONNX</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.api.selector.type</code></td>
+<td><code>enhanced</code></td>
+<td>能力检索策略（不要改为 <code>smart</code>）</td>
+<td>通用</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5-docker">5. Docker 沙箱与文档转换</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>配置键</th>
+<th>默认</th>
+<th>说明</th>
+<th>适用版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ai.skill.security.sandbox-mode</code></td>
+<td><code>none</code></td>
+<td><code>none</code> / <code>process-tree</code> / <code>unshare-net</code> / <code>docker</code>；生产建议 <code>docker</code></td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.container-runtime</code></td>
+<td><code>docker</code></td>
+<td><code>docker</code> / <code>podman</code> / <code>nerdctl</code>（本地 socket 可换）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.docker-container-name</code></td>
+<td><code>et-skill-sandbox</code></td>
+<td>沙箱容器名（也是多目标池省略 <code>container-name</code> 时的缺省值）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.docker-workspace-path</code></td>
+<td><code>/workspace</code></td>
+<td>容器内工作区根（多目标池省略 <code>workspace-path</code> 时的缺省值）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.docker-host</code></td>
+<td>空</td>
+<td>单宿主远程地址 <code>ssh://用户@IP:端口</code>；空=本地 Docker；配了 <code>docker-hosts</code> 时忽略</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.docker-hosts</code></td>
+<td><code>[]</code></td>
+<td>多目标池列表（每项 <code>host</code> 必填、<code>container-name</code> / <code>workspace-path</code> 可选）；所有 ET 节点必须一致；独立版单机通常不用</td>
+<td>通用（多宿主池面向企业集群）</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.docker-host-route-key</code></td>
+<td><code>user</code></td>
+<td><code>user</code> 按（公司, 用户）路由；<code>company</code> 按公司（仅多公司模式，否则告警并按 <code>user</code>）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.docker-failover-mode</code></td>
+<td><code>ai</code></td>
+<td><code>ai</code> 不可达时拦截并提示 AI 用 <code>X-Sandbox-Node</code> 切换；<code>auto</code> 路由层自动避让</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.docker-health-check-interval-ms</code></td>
+<td><code>60000</code></td>
+<td>目标健康探测周期</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.docker-health-check-initial-delay-ms</code></td>
+<td><code>5000</code></td>
+<td>启动后首次探测延迟</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.docker-health-check-timeout-ms</code></td>
+<td><code>3000</code></td>
+<td>单次探测超时</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.docker-health-fail-threshold</code></td>
+<td><code>2</code></td>
+<td>运行期连续失败几次判不可达（启动首探失败一次即不可达）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.host-map</code></td>
+<td><code>{}</code></td>
+<td>容器内浏览器渲染的域名解析映射（容器可达 IPv4 → 域名列表）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.allowed-commands</code></td>
+<td><code>[]</code></td>
+<td>命令名白名单；空=不限制（默认不建议收紧）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.max-cpu-seconds</code> / <code>max-memory-mb</code> / <code>max-processes</code> / <code>max-concurrent-shells</code></td>
+<td><code>60</code> / <code>512</code> / <code>50</code> / <code>8</code></td>
+<td>单进程资源上限与并发 shell 数</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.max-file-size-mb</code></td>
+<td><code>100</code>（独立版 <code>500</code>）</td>
+<td>单文件大小上限</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.exec-timeout-seconds</code> / <code>shell-timeout-seconds</code> / <code>docker-timeout-seconds</code></td>
+<td><code>120</code> / <code>60</code> / <code>120</code>（独立版前两项 <code>600</code> / <code>300</code>）</td>
+<td>脚本执行 / 非 docker 命令 / docker 命令超时</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.max-run-code-per-user</code> / <code>max-daily-process-executions-per-user</code> / <code>max-concurrent-ai-sessions-per-user</code></td>
+<td><code>3</code> / <code>0</code> / <code>0</code></td>
+<td>用户级并发与每日执行上限（0=不限）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.prewarm-threads</code></td>
+<td><code>2</code>（独立版 <code>1</code>）</td>
+<td>依赖预热线程数</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.base-pip-packages</code> / <code>base-npm-packages</code> / <code>base-system-packages</code></td>
+<td>内置列表</td>
+<td>预热依赖包（整体覆盖默认列表，漏项会缺能力）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.skill.security.pip-mirror-url</code> / <code>npm-mirror-url</code> / <code>puppeteer-download-base-url</code></td>
+<td>内置镜像</td>
+<td>依赖与浏览器下载源</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.mcp.stdio.containerized</code> / <code>container</code> / <code>docker-host</code> / <code>container-runtime</code> / <code>working-dir</code></td>
+<td><code>false</code> / 空</td>
+<td>stdio MCP 容器化运行及回退项（空=回退沙箱配置）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.pandoc.api.endpoint</code></td>
+<td><code>http://localhost:3005</code>（独立版 <code>http://127.0.0.1:3005</code>）</td>
+<td>文档转换服务（Pandoc + Mermaid）地址</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.pandoc.api.secret</code></td>
+<td>见配置（独立版 <code>application.yml</code>）</td>
+<td>文档转换服务签名密钥，须与服务端一致</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.video.max-concurrent</code> / <code>ai.ollama.check-interval-min</code> / <code>ai.hook.skip-prefixes</code></td>
+<td><code>3</code> / <code>10</code> / 空</td>
+<td>视频生成并发 / Ollama 可用性检查间隔 / 请求钩子额外跳过前缀</td>
+<td>通用</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="6">6. 观测、留存与事件外送</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>配置键</th>
+<th>默认</th>
+<th>说明</th>
+<th>适用版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ai.config.exec-log-retain-days</code></td>
+<td><code>180</code></td>
+<td>执行日志保留天数（0/负=不清理）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.config.exec-log-archive-enabled</code> / <code>archive-batch-size</code> / <code>archive-max-files</code></td>
+<td><code>true</code> / <code>1000</code> / <code>10</code></td>
+<td>执行日志归档</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.config.exec-log-export-max-rows</code></td>
+<td><code>50000</code></td>
+<td>执行日志导出最大行数</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.config.config-audit-retain-days</code></td>
+<td><code>730</code></td>
+<td>配置变更审计保留天数</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.config.schedule-run-log-retain-days</code></td>
+<td><code>180</code></td>
+<td>定时任务执行记录保留天数</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.config.log-fallback-enabled</code> / <code>log-fallback-replay-enabled</code> / <code>log-fallback-retain-days</code></td>
+<td><code>true</code> / <code>true</code> / <code>7</code></td>
+<td>异步落库失败时本地兜底、回补与保留天数</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.chat.event-export.enabled</code></td>
+<td><code>false</code></td>
+<td>Webhook 事件外送总开关（合规审计 / SIEM）</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.chat.event-export.include-delta</code> / <code>queue-capacity</code> / <code>worker-threads</code> / <code>timeout-seconds</code> / <code>max-data-bytes</code></td>
+<td><code>false</code> / <code>5000</code> / <code>1</code> / <code>5</code> / <code>0</code></td>
+<td>增量帧外送、队列、线程、超时与单事件体积上限</td>
+<td>通用</td>
+</tr>
+<tr>
+<td><code>ai.chat.event-export.subscribers[]</code></td>
+<td>空</td>
+<td>订阅方：<code>name</code>、<code>url</code>、<code>company-id</code>、<code>events</code>、<code>headers</code>、<code>secret</code>（HMAC-SHA256 签名）、<code>timeout-seconds</code></td>
+<td>通用</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_5">独立版（个人版）配置示例</h2>
+<p>独立版只需在发布包根目录 <code>application-release.yml</code> 写要覆盖的键（其余沿用程序内置默认）：</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">pmai</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">web-root</span><span class="p">:</span><span class="w"> </span><span class="s">"file:./web/"</span><span class="w">          </span><span class="c1"># 原生包为 "classpath:/web/"</span>
+<span class="w">  </span><span class="nt">license</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">license/license.lic</span>
+<span class="nt">ai</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">personal</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">                     </span><span class="c1"># 独立版必须为 true</span>
+<span class="w">  </span><span class="nt">config</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">disable-ai</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">plugin</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">dir</span><span class="p">:</span><span class="w"> </span><span class="s">"./plugins"</span>
+<span class="w">  </span><span class="nt">pandoc</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">api</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">endpoint</span><span class="p">:</span><span class="w"> </span><span class="s">"http://127.0.0.1:3005"</span>
+<span class="w">      </span><span class="nt">secret</span><span class="p">:</span><span class="w"> </span><span class="s">"&lt;PANDOC_SECRET&gt;"</span>
+<span class="w">  </span><span class="nt">search</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="s">'auto'</span><span class="w">               </span><span class="c1"># 发布包不携带供应商 Key，客户在「模型接入」「搜索」中配置</span>
+</code></pre></div>
+
+<blockquote>
+<p>完整配置项、默认值与故障处理见<a href="./deploy-config.html">部署推荐配置</a>、<a href="./docker.html">Docker 服务实施手册</a>与前端「配置与实施手册」。</p>
+</blockquote>
           </div>
 
           <nav class="docs-pager-nav" aria-label="上下篇">
@@ -174,7 +870,7 @@
 
       <aside class="docs-toc" aria-label="本页目录">
         <div class="docs-toc-title">本页目录</div>
-        <ul class="docs-toc-list"><li><a href="#_1">使用</a></li></ul>
+        <ul class="docs-toc-list"><li><a href="#_1">适用版本说明</a></li><li><a href="#_2">企业版模板</a></li><li><a href="#_3">使用（企业版）</a></li><li><a href="#_4">完整配置清单（按适用版本）</a><ul class="docs-toc-list"><li><a href="#1">1. 启动与访问</a></li><li><a href="#2">2. 部署形态与存储</a></li><li><a href="#3">3. 能力开关、插件与联网搜索</a></li><li><a href="#4">4. 模型调用、上下文与快照</a></li><li><a href="#5-docker">5. Docker 沙箱与文档转换</a></li><li><a href="#6">6. 观测、留存与事件外送</a></li></ul></li><li><a href="#_5">独立版（个人版）配置示例</a></li></ul>
       </aside>
       </div>
     </div>
@@ -227,7 +923,7 @@
     </div>
   </footer>
 
-  <script src="docs.js?v=20261223e" defer></script>
+  <script src="docs.js?v=20261223f" defer></script>
   <script src="../app.js" defer></script>
 </body>
 </html>
