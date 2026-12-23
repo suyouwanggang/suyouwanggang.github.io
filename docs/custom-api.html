@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>自定义 API 工作流程 — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
-  <meta name="description" content="配置自定义 API 项目、认证与请求流程，供模型与脚本复用。">
-  <meta property="og:title" content="自定义 API 工作流程 — 文档中心 — 易趋灵犀 EasyTrack Mind">
-  <meta property="og:description" content="配置自定义 API 项目、认证与请求流程，供模型与脚本复用。">
+  <title>自定义 API 接入指南 — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="把已有 HTTP 接口配置成 AI 能力：API 项目、认证、参数、发布与验证。">
+  <meta property="og:title" content="自定义 API 接入指南 — 文档中心 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="把已有 HTTP 接口配置成 AI 能力：API 项目、认证、参数、发布与验证。">
   <meta property="og:type" content="article">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=20261223c">
-  <link rel="stylesheet" href="pygments.css?v=20261223c">
-  <link rel="stylesheet" href="docs.css?v=20261223c">
+  <link rel="stylesheet" href="../styles.css?v=20261223d">
+  <link rel="stylesheet" href="pygments.css?v=20261223d">
+  <link rel="stylesheet" href="docs.css?v=20261223d">
 </head>
 <body class="docs-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -54,7 +54,7 @@
         <a href="../index.html">首页</a><span aria-hidden="true">/</span>
         <a href="index.html">文档中心</a><span aria-hidden="true">/</span>
         <a href="index.html#cat-integration">集成与 API</a><span aria-hidden="true">/</span>
-        <span>自定义 API 工作流程</span>
+        <span>自定义 API 接入指南</span>
       </nav>
 
       <div class="docs-layout">
@@ -88,7 +88,7 @@
             <li><a href="oauth.html">MCP OAuth 2.1 接入说明</a></li>
             <li><a href="cli.html">CLI 接入指南</a></li>
             <li><a href="chat-event.html">ChatEvent 事件契约</a></li>
-            <li><a class="is-active" aria-current="page" href="custom-api.html">自定义 API 工作流程</a></li>
+            <li><a class="is-active" aria-current="page" href="custom-api.html">自定义 API 接入指南</a></li>
             <li><a href="ai-engine.html">AI 引擎接入文档</a></li>
           </ul>
         </div>
@@ -114,8 +114,8 @@
               <span class="doc-badge ed-both">独立版 / 企业版</span>
               <span class="docs-cat-pill">集成与 API</span>
             </div>
-            <h1>自定义 API 工作流程</h1>
-            <p class="docs-article-desc">配置自定义 API 项目、认证与请求流程，供模型与脚本复用。</p>
+            <h1>自定义 API 接入指南</h1>
+            <p class="docs-article-desc">把已有 HTTP 接口配置成 AI 能力：API 项目、认证、参数、发布与验证。</p>
             <div class="docs-article-actions">
               <button class="docs-menu-btn" type="button" id="docsMenuToggle" aria-controls="docsSidebar" aria-expanded="false">☰ 文档目录</button>
               <a class="docs-dl" href="src/custom-api.md" download>下载 Markdown</a>
@@ -123,425 +123,345 @@
           </header>
 
           <div class="docs-content">
-<blockquote>
-<p>用户在 EasyTrack 后台定义外部 HTTP API → 注册为 AI 可调用的能力 → 在项目管理的多个场景中调用</p>
-<p><strong>典型集成场景：</strong> SAP 预算同步 / 金蝶财务凭证 / OA 审批流 / 供应商门户 / HR 系统</p>
-</blockquote>
-<hr />
-<h2 id="_1">一、前置概念</h2>
-<h3 id="11">1.1 两层结构</h3>
-<div class="codehilite"><pre><span></span><code>API 项目（CustomApiProject）          ← 服务分组，包含 baseUrl/公共头/认证配置
-  └── API 定义（CustomApiDefine）      ← 具体接口，包含 路径/方法/参数/请求示例
-</code></pre></div>
-
-<p>一个项目对应一个外部系统（如 SAP 接口），项目下的每个 API 对应该系统的一个具体功能。</p>
-<h3 id="12-api-vs-api">1.2 内部 API vs 外部 API</h3>
+<p>把外部系统或本系统的 HTTP 接口配置成本系统能力，供 AI 搜索和调用。</p>
+<h2 id="_1">一、定位与入口</h2>
+<p>自定义 API 面向的是<strong>已有 HTTP 接口</strong>：既可以是外部系统的接口，也可以是本系统内部的接口（填相对路径，自动带当前调用者登录态）。不需要写代码，由管理员在页面上把接口的地址、方法、参数和请求头配置进来，系统按配置代为发起请求。</p>
+<ul>
+<li>入口：管理后台 →「扩展」（自定义 API 能力列表）。</li>
+<li>能力编码（apiCode）自动生成，形式为 <code>ext.{实例名}.{编码}</code>，其中「编码」是你在表单里填写的值。</li>
+<li>中文名、编码保存后都可以修改；但编码已被智能体或脚本 API 引用后，修改需同步更新引用方。</li>
+</ul>
+<h2 id="api">二、先建 API 项目（公共地址与公共请求头）</h2>
+<p>同一系统的接口通常共用一个域名和一套鉴权。把这些公共部分放到 API 项目里，组内接口不必重复填写。</p>
+<p>入口：左栏「API 项目」→「管理」→「新建项目」。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>类型</th>
-<th>projectId</th>
-<th>url</th>
-<th>baseUrl</th>
-<th>典型用途</th>
+<th>字段</th>
+<th>怎么填</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>内部 API</strong></td>
-<td>=0</td>
-<td><code>/api/...</code></td>
-<td>无</td>
-<td>注册系统自带但未在代码层注解的内部接口</td>
+<td>名称</td>
+<td>项目分组名，如「ERP 生产接口」</td>
 </tr>
 <tr>
-<td><strong>外部 API</strong></td>
-<td>&gt;0</td>
-<td>相对路径或完整 URL</td>
-<td>项目配置</td>
-<td>对接三方系统：SAP/金蝶/企微/钉钉/飞书/OA</td>
+<td>服务器地址</td>
+<td>组内共用地址前缀，如 <code>https://api.example.com</code>；留空则接口填完整 URL</td>
+</tr>
+<tr>
+<td>公共请求头</td>
+<td>组内接口统一带上的头，如 <code>Authorization: Bearer xxx</code></td>
+</tr>
+<tr>
+<td>说明</td>
+<td>备注，仅展示</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="13">1.3 企业集成场景</h3>
+<ul>
+<li>接口自己的地址填<strong>相对路径</strong>（如 <code>/v1/orders/{orderId}</code>），实际请求地址 = 项目服务器地址 + 接口地址。</li>
+<li>项目「启用 / 停用」会级联处理组内所有接口：启用时一并发布草稿接口，停用时一并停用。</li>
+<li>删除项目不会删除接口，组内接口回到「未分组」。</li>
+<li>不建项目也可以：新建接口时地址直接填完整的 <code>http(s)://</code> 地址即可。</li>
+</ul>
+<h2 id="_2">三、身份认证</h2>
+<p>外部 HTTP 接口不会自动带本系统的登录态，按场景选择认证方式：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>外部系统</th>
-<th>领域</th>
-<th>示例 API</th>
+<th>场景</th>
+<th>做法</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>SAP BPC</strong></td>
-<td>预算财务</td>
-<td>查询项目 WBS 预算、回写实际成本、获取成本中心</td>
+<td>外部接口 · 固定令牌</td>
+<td>在项目或接口的请求头里配凭据</td>
 </tr>
 <tr>
-<td><strong>金蝶 K3</strong></td>
-<td>财务</td>
-<td>同步付款计划、查询发票状态、获取科目余额</td>
+<td>调本系统自身接口</td>
+<td>填相对路径，系统自动注入调用者登录态</td>
 </tr>
 <tr>
-<td><strong>企业微信/钉钉</strong></td>
-<td>通讯审批</td>
-<td>发送审批通知、查询组织架构、同步消息</td>
-</tr>
-<tr>
-<td><strong>OA 系统</strong></td>
-<td>审批流</td>
-<td>发起审批流程、查询审批进度、撤回申请</td>
-</tr>
-<tr>
-<td><strong>供应商门户</strong></td>
-<td>采购</td>
-<td>查询 PO 状态、确认交期、上传验收单</td>
+<td>外部接口 · 动态签名 / 身份透传</td>
+<td>写请求拦截器统一加签名头与身份头</td>
 </tr>
 </tbody>
 </table></div>
-<hr />
-<h2 id="_2">二、完整工作流程</h2>
-<h3 id="sap-bpc">业务场景：对接 SAP BPC 预算系统</h3>
-<p><strong>背景：</strong> EasyTrack 中的项目从 SAP BPC 获取年度预算数据，项目完工后回写实际成本至 SAP。
-项目经理需要 AI 能直接在对话中查询「项目编号 P2024-001 的年度预算执行情况」。</p>
-<hr />
-<h4 id="step-1-api-sap-bpc">Step 1：创建 API 项目「SAP BPC 接口」</h4>
+<p><strong>固定令牌 / API Key（最常用）</strong></p>
+<ul>
+<li>在 API 项目的「公共请求头」放组内共用凭据（如 <code>Authorization: Bearer xxx</code>、<code>X-API-Key: xxx</code>），接口自己的「请求头」放仅该接口需要的头。</li>
+<li>接口头与项目头同名时，接口头覆盖项目头。</li>
+</ul>
+<p><strong>调用本系统自身接口</strong></p>
+<ul>
+<li>请求路径<strong>不要</strong>写 <code>http(s)://</code>，填相对路径（如 <code>/api/et/project/...</code>）；系统按内部接口补全地址。</li>
+<li>系统以<strong>当前调用者的登录态</strong>发起请求，自动注入 <code>Cookie</code>、<code>ET-AUTH-TOKEN</code>、<code>ET-AUTH-TYPE</code>；CLI 调用时为 <code>X-CLI-Token</code> + <code>ET-AUTH-TOKEN</code> + <code>ET-AUTH-TYPE: JWT</code>。无需手工配置凭据。</li>
+</ul>
+<p><strong>动态签名、令牌交换、传递 ET 用户身份</strong></p>
+<ul>
+<li>用于 HMAC 签名、按时间刷新的令牌、OAuth 取 token 等请求头里写不了的认证方式，以及把当前调用者身份传给对方系统。</li>
+<li>需要<strong>请求拦截器</strong>：开发者实现 <code>HttpRequestInterceptor</code>（<code>intercept(ApiRequestBody, HttpRequest.Builder)</code>），注册为 Spring Bean 或打成 Java 插件。每次请求发出前统一追加请求头、修改 URL 或参数，下面有完整示例。</li>
+<li>当前调用者通过 <code>AiChatContext.getCurrentContext().getUser()</code> 获取；内部请求和外部请求都会经过拦截器。</li>
+<li>如果按接口 / 按用户注入令牌、做权限校验或改写返回值，可以用 <code>ApiHook</code> / <code>StaticApiHook</code>（按 apiCode 匹配，在执行前后回调），说明与示例见「脚本 API 接入指南」和插件开发指南的「API 钩子：ApiHook」。</li>
+<li>插件写法见「监控看板 → 插件 → 开发指南」的「出站请求拦截」。</li>
+</ul>
 <blockquote>
-<p>用户通过后台「项目API」→「新建项目」配置 SAP 服务器连接</p>
+<p>填了 <code>http://</code> 或 <code>https://</code> 开头的地址即视为外部请求，不会注入系统登录态，凭据必须在请求头里配置或由拦截器补充。</p>
 </blockquote>
+<h3 id="hmac-et">请求拦截器示例：HMAC 签名 + 传递 ET 用户身份</h3>
+<p>外部系统还需要知道「是谁在 ET-AI 里发起的调用」，这个身份同样要在拦截器里取出来传给对方：从 <code>AiChatContext.getCurrentContext().getUser()</code> 拿到当前调用者（对话 / 定时任务 / CLI / MCP 等链路都有上下文），写进约定的请求头并<strong>一并纳入签名</strong>。</p>
+<p>以「对方要求 <code>X-Timestamp</code> + <code>X-Nonce</code> + <code>X-Sign</code> 头、签名串为 <code>方法\n路径\n时间戳\nnonce\n请求体\n用户ID\n公司ID</code>」为例（完整版放业务模块里加 <code>@Component</code>；Java 插件里去掉 <code>@Component</code> 写进插件 jar，同样生效）：</p>
+<div class="codehilite"><pre><span></span><code><span class="nd">@Component</span><span class="w">   </span><span class="c1">// 注册为 Spring Bean 即自动生效，无需配置 bean 名</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ErpSignInterceptor</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">HttpRequestInterceptor</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="nd">@Value</span><span class="p">(</span><span class="s">"${ext.erp.appSecret}"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">appSecret</span><span class="p">;</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">intercept</span><span class="p">(</span><span class="n">ApiRequestBody</span><span class="w"> </span><span class="n">body</span><span class="p">,</span><span class="w"> </span><span class="n">HttpRequest</span><span class="p">.</span><span class="na">Builder</span><span class="w"> </span><span class="n">builder</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">body</span><span class="p">.</span><span class="na">getUrl</span><span class="p">();</span>
+<span class="w">        </span><span class="c1">// 只给目标外部系统加签名与身份头，内部请求和其它接口不受影响</span>
+<span class="w">        </span><span class="c1">// （也可以按 body.getApiCode() 判断，如只处理 "ext." 开头的编码）</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">url</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">url</span><span class="p">.</span><span class="na">startsWith</span><span class="p">(</span><span class="s">"https://erp.example.com/"</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">        </span><span class="c1">// 当前调用者；内部直调或自建异步线程可能没有上下文，需要判空</span>
+<span class="w">        </span><span class="n">AiChatContext</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AiChatContext</span><span class="p">.</span><span class="na">getCurrentContext</span><span class="p">();</span>
+<span class="w">        </span><span class="n">User</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="na">getUser</span><span class="p">()</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">userId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="na">valueOf</span><span class="p">(</span><span class="n">user</span><span class="p">.</span><span class="na">getId</span><span class="p">())</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">userName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">user</span><span class="p">.</span><span class="na">getName</span><span class="p">()</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">companyId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="na">valueOf</span><span class="p">(</span><span class="n">user</span><span class="p">.</span><span class="na">getCompanyID</span><span class="p">())</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">displayName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">user</span><span class="p">.</span><span class="na">getDisplayName</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">                </span><span class="o">?</span><span class="w"> </span><span class="n">URLEncoder</span><span class="p">.</span><span class="na">encode</span><span class="p">(</span><span class="n">user</span><span class="p">.</span><span class="na">getDisplayName</span><span class="p">(),</span><span class="w"> </span><span class="n">StandardCharsets</span><span class="p">.</span><span class="na">UTF_8</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">ts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="na">valueOf</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">currentTimeMillis</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">nonce</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UUID</span><span class="p">.</span><span class="na">randomUUID</span><span class="p">().</span><span class="na">toString</span><span class="p">().</span><span class="na">replace</span><span class="p">(</span><span class="s">"-"</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">url</span><span class="p">.</span><span class="na">contains</span><span class="p">(</span><span class="s">"?"</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">url</span><span class="p">.</span><span class="na">substring</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">url</span><span class="p">.</span><span class="na">indexOf</span><span class="p">(</span><span class="sc">'?'</span><span class="p">))</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">url</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">bodyText</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">body</span><span class="p">.</span><span class="na">getRequestBody</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">""</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">body</span><span class="p">.</span><span class="na">getRequestBody</span><span class="p">();</span>
+<span class="w">        </span><span class="c1">// 身份信息并入签名串：对方验签通过即可确认身份头没有被篡改</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">sign</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hmacSha256</span><span class="p">(</span><span class="n">appSecret</span><span class="p">,</span>
+<span class="w">                </span><span class="n">body</span><span class="p">.</span><span class="na">getMethod</span><span class="p">().</span><span class="na">toUpperCase</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"\n"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"\n"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ts</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"\n"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nonce</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"\n"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">bodyText</span>
+<span class="w">                        </span><span class="o">+</span><span class="w"> </span><span class="s">"\n"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">userId</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"\n"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">companyId</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">builder</span><span class="p">.</span><span class="na">header</span><span class="p">(</span><span class="s">"X-Timestamp"</span><span class="p">,</span><span class="w"> </span><span class="n">ts</span><span class="p">);</span>
+<span class="w">        </span><span class="n">builder</span><span class="p">.</span><span class="na">header</span><span class="p">(</span><span class="s">"X-Nonce"</span><span class="p">,</span><span class="w"> </span><span class="n">nonce</span><span class="p">);</span>
+<span class="w">        </span><span class="n">builder</span><span class="p">.</span><span class="na">header</span><span class="p">(</span><span class="s">"X-Sign"</span><span class="p">,</span><span class="w"> </span><span class="n">sign</span><span class="p">);</span>
+<span class="w">        </span><span class="c1">// ET 调用者身份：头名按双方约定，值用 ASCII 安全的编码</span>
+<span class="w">        </span><span class="n">builder</span><span class="p">.</span><span class="na">header</span><span class="p">(</span><span class="s">"X-ET-User-Id"</span><span class="p">,</span><span class="w"> </span><span class="n">userId</span><span class="p">);</span>
+<span class="w">        </span><span class="n">builder</span><span class="p">.</span><span class="na">header</span><span class="p">(</span><span class="s">"X-ET-User-Name"</span><span class="p">,</span><span class="w"> </span><span class="n">userName</span><span class="p">);</span>
+<span class="w">        </span><span class="n">builder</span><span class="p">.</span><span class="na">header</span><span class="p">(</span><span class="s">"X-ET-User-Display-Name"</span><span class="p">,</span><span class="w"> </span><span class="n">displayName</span><span class="p">);</span>
+<span class="w">        </span><span class="n">builder</span><span class="p">.</span><span class="na">header</span><span class="p">(</span><span class="s">"X-ET-Company-Id"</span><span class="p">,</span><span class="w"> </span><span class="n">companyId</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">hmacSha256</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">secret</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Mac</span><span class="w"> </span><span class="n">mac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Mac</span><span class="p">.</span><span class="na">getInstance</span><span class="p">(</span><span class="s">"HmacSHA256"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">mac</span><span class="p">.</span><span class="na">init</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">SecretKeySpec</span><span class="p">(</span><span class="n">secret</span><span class="p">.</span><span class="na">getBytes</span><span class="p">(</span><span class="n">StandardCharsets</span><span class="p">.</span><span class="na">UTF_8</span><span class="p">),</span><span class="w"> </span><span class="s">"HmacSHA256"</span><span class="p">));</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">HexFormat</span><span class="p">.</span><span class="na">of</span><span class="p">().</span><span class="na">formatHex</span><span class="p">(</span><span class="n">mac</span><span class="p">.</span><span class="na">doFinal</span><span class="p">(</span><span class="n">text</span><span class="p">.</span><span class="na">getBytes</span><span class="p">(</span><span class="n">StandardCharsets</span><span class="p">.</span><span class="na">UTF_8</span><span class="p">)));</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IllegalStateException</span><span class="p">(</span><span class="s">"HMAC 签名失败"</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>用户身份怎么落到对方系统</strong>：</p>
+<ul>
+<li>ET 的 <code>userId</code> 是本公司内的用户序号，通常不能直接当对方系统的账号用。对方要按账号/工号映射：可在拦截器里查映射表（如按 <code>user.getJobNumber()</code> 或 <code>user.getName()</code> 换成对方 <code>account</code>）后再写 <code>X-ET-User-Name</code>，或把映射放在对方系统按工号查出本地用户。</li>
+<li>多公司共用同一套配置时务必带 <code>companyId</code>，否则对方无法区分不同租户的同名账号。</li>
+<li>身份头必须和签名绑定（如上例把 <code>userId</code>、<code>companyId</code> 放进签名串），否则对方无法判断 <code>X-ET-User-*</code> 是不是被中间人改过或伪造的。</li>
+<li>身份头的可信前提是双方 HTTPS 或内网直连、对方只接受带合法签名的请求。</li>
+</ul>
+<p>要点：</p>
+<ul>
+<li><code>ApiRequestBody</code> 上可取 <code>getUrl()</code>（已完成项目地址拼接与路径参数替换）、<code>getMethod()</code>、<code>getRequestBody()</code>、<code>getHeaders()</code>、<code>getApiCode()</code>；</li>
+<li>拦截器对所有出站请求生效，<strong>按目标地址或 apiCode 过滤</strong>，不要给所有请求加签名头；</li>
+<li>拦截器抛出的异常会被捕获并记录日志，请求继续发出——签名出错时要看服务端日志排查；需要强校验时由对方系统拒绝缺少合法签名的请求；</li>
+<li>已配置的请求头在拦截器之前写入 <code>builder</code>，拦截器里可用 <code>builder.setHeader(...)</code> 覆盖同名头；</li>
+<li>当前用户通过 <code>AiChatContext.getCurrentContext().getUser()</code> 获取，可取 <code>getId()</code> / <code>getName()</code> / <code>getDisplayName()</code> / <code>getCompanyID()</code> / <code>getJobNumber()</code>。</li>
+</ul>
+<h2 id="api_1">四、新建 API</h2>
+<p>入口：管理后台 →「扩展」→「新建」。保存后可在表单里继续编辑，或发布上线。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>用户操作</th>
-<th>系统处理</th>
+<th>字段</th>
+<th>怎么填</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1. 进入「后台开放平台」→「项目API」菜单</td>
-<td>展示已有的外部 API 项目列表（分页）</td>
+<td>名称</td>
+<td>给管理员和 AI 看的名字，如「查询订单详情」</td>
 </tr>
 <tr>
-<td>2. 点击「新建项目」</td>
-<td>弹出创建表单</td>
+<td>编码</td>
+<td>业务对象-动作（如 <code>order-query</code>），成为 apiCode 末段</td>
 </tr>
 <tr>
-<td>3. 填写项目配置：<br><strong>项目名称：</strong> SAP BPC 接口<br><strong>baseUrl：</strong> <code>https://api.example.com:8443</code><br><strong>公共请求头：</strong> <code>{"Content-Type":"application/json"}</code><br><strong>认证类型：</strong> basic<br><strong>认证配置：</strong> <code>{"username":"et_service","password":"xxxx"}</code><br><strong>描述：</strong> SAP BPC 预算业务数据接口</td>
-<td>校验：<br> name ≤100、baseUrl ≤500、格式合法</td>
+<td>请求路径</td>
+<td>相对项目地址的路径，如 <code>/v1/orders/{orderId}</code></td>
 </tr>
 <tr>
-<td>4. 点击「保存」</td>
-<td>→ <code>POST /api/ai/custom-api/project/save</code><br>→ <code>CustomApiProjectBiz.save()</code><br>→ 写入 <code>ai_custom_api_project</code> 表（状态=0草稿）<br>→ 返回 <code>{id: 1001, name: "SAP BPC 接口"}</code></td>
+<td>请求方法</td>
+<td><code>GET</code> / <code>POST</code> / <code>PUT</code> / <code>DELETE</code> / <code>PATCH</code></td>
 </tr>
 <tr>
-<td>5. 列表页显示新项目「SAP BPC 接口」，状态「草稿」</td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<hr />
-<h4 id="step-2-api">Step 2：在项目中创建 API 定义「预算查询」</h4>
-<blockquote>
-<p>在「SAP BPC 接口」项目下创建具体的预算查询接口</p>
-</blockquote>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>用户操作</th>
-<th>系统处理</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1. 在项目列表点击「SAP BPC 接口」进入详情</td>
-<td>展示该项目下的所有 API 列表</td>
+<td>描述</td>
+<td>写清做什么、什么场景用（AI 判断何时调用的依据）</td>
 </tr>
 <tr>
-<td>2. 点击「新建 API」</td>
-<td>弹出 API 定义表单</td>
+<td>关键词</td>
+<td>逗号分隔，参与能力搜索加分</td>
 </tr>
 <tr>
-<td>3. 填写基本信息：<br><strong>名称：</strong> 项目预算查询<br><strong>编码：</strong> <code>budget_query</code><br><strong>URL：</strong> <code>/sap/bpc/project/{projectCode}/budget</code><br><strong>方法：</strong> <code>POST</code><br><strong>所属项目：</strong> SAP BPC 接口（自动带入）<br><strong>描述：</strong> 根据项目编码查询 SAP BPC 年度预算数据</td>
-<td>校验：<br>name/code/url 必填<br>code 格式：字母数字下划线</td>
+<td>能力</td>
+<td>逗号分隔，一般填 <code>execute</code></td>
 </tr>
 <tr>
-<td>4. 配置参数定义（paramSchema）：<br><code>json&lt;br&gt;{&lt;br&gt;  "pathParams": [&lt;br&gt;    {"name":"projectCode","desc":"项目编码","required":true,"type":"string"}&lt;br&gt;  ],&lt;br&gt;  "bodyFields": [&lt;br&gt;    {"name":"year","desc":"预算年度","required":true,"type":"string"},&lt;br&gt;    {"name":"costType","desc":"成本类型","required":false,"type":"string"}&lt;br&gt;  ]&lt;br&gt;}&lt;br&gt;</code></td>
-<td>系统保存 JSON Schema</td>
+<td>补充说明</td>
+<td>返回字段、注意事项与调用示例</td>
 </tr>
 <tr>
-<td>5. 填写关键词：<br><strong>关键词：</strong> <code>预算,项目预算,年度预算,BPC,budget</code><br><strong>能力标签：</strong> <code>query,finance,budget</code><br><strong>补充说明：</strong> <code>返回年度预算总额、已使用金额、剩余金额、预算执行率</code></td>
-<td>用于 AI 意图搜索匹配</td>
-</tr>
-<tr>
-<td>6. 😊 <strong>AI 智能辅助</strong>：用户可让 AI 根据名称和描述自动生成参数定义</td>
-<td>AI 分析名称/描述 → 推荐匹配的 JSON Schema</td>
-</tr>
-<tr>
-<td>7. 点击「保存」</td>
-<td>→ <code>POST /api/ai/custom-api/save</code><br>→ 写入 <code>ai_custom_api</code> 表（状态=0草稿）<br>→ 返回 <code>{id: 5001, code:"budget_query"}</code></td>
+<td>请求头</td>
+<td>该接口独有请求头，同名时覆盖项目公共头</td>
 </tr>
 </tbody>
 </table></div>
-<hr />
-<h4 id="step-3-api">Step 3：再创建第二个 API「成本回写」</h4>
-<blockquote>
-<p>同一项目下继续添加 API</p>
-</blockquote>
+<ul>
+<li>编码避免 <code>list</code>、<code>query</code> 这类离开上下文读不懂的名字。</li>
+<li>请求路径中的 <code>{参数名}</code> 是路径参数占位符；填完整 <code>http(s)://</code> 地址时不再拼项目地址。</li>
+</ul>
+<p>下方的参数子表（编辑态可增删、拖动排序）：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>用户操作</th>
-<th>系统处理</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>重复 Step 2，填写：<br><strong>名称：</strong> 实际成本回写<br><strong>编码：</strong> <code>cost_writeback</code><br><strong>URL：</strong> <code>/sap/bpc/project/{projectCode}/actualCost</code><br><strong>方法：</strong> <code>POST</code><br><strong>描述：</strong> 将项目实际成本回写至 SAP BPC<br><strong>关键词：</strong> <code>成本回写,实际成本,cost,writeback</code><br><strong>能力标签：</strong> <code>write,finance,cost</code><br><strong>补充说明：</strong> <code>写入后返回 SAP 确认凭证号</code><br><strong>参数：</strong> pathParams:[projectCode] / bodyFields:[amount,year,period]</td>
-<td>→ 写入 <code>ai_custom_api</code> 表<br>→ 返回 <code>{id: 5002, code:"cost_writeback"}</code></td>
-</tr>
-</tbody>
-</table></div>
-<hr />
-<h4 id="step-4-api">Step 4：发布项目和 API</h4>
-<blockquote>
-<p>发布后 AI 才能搜索到并调用</p>
-</blockquote>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>用户操作</th>
-<th>系统处理</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1. 在 API 列表页勾选两个 API，点击「批量发布」</td>
-<td>→ API status = 1 (已发布)</td>
-</tr>
-<tr>
-<td>2. 返回项目列表，点击「发布」「SAP BPC 接口」项目</td>
-<td>→ 项目 status = 1<br>→ 触发 <code>CapabilityRegistryRefreshEvent</code><br>→ <code>CustomHttpApiRegistry.refresh()</code> 重新加载<br>→ API 注册到 <code>ApiRegisterProviderManager</code></td>
-</tr>
-<tr>
-<td>3. 验证：在 ppm 命令行搜索</td>
-<td><code>ppm list \| grep budget</code><br>→ <code>[CUSTOM_HTTP] et.custom.budget_query - 项目预算查询</code></td>
-</tr>
-</tbody>
-</table></div>
-<hr />
-<h2 id="_3">三、定义完成后的系统效果</h2>
-<h3 id="31">3.1 注册为三层架构的能力</h3>
-<div class="codehilite"><pre><span></span><code>ICapabilityRegistry
-  └── CustomHttpApiRegistry (CapabilityType.CUSTOM_HTTP_API)
-        ├── et.custom.budget_query      → AiApiDetail (含参数/示例/拼装后的URL)
-        └── et.custom.cost_writeback    → AiApiDetail
-</code></pre></div>
-
-<h3 id="32-ai">3.2 AI 可通过三层架构搜索到</h3>
-<div class="codehilite"><pre><span></span><code>AI: search_apis_by_intent("查询项目预算") 
-  → 命中 et.custom.budget_query（评分 0.91）
-  → 返回 {apiCode, score, briefDesc}
-</code></pre></div>
-
-<hr />
-<h2 id="_4">四、调用场景</h2>
-<h3 id="1ai">场景 1：AI 智能对话（最常用）</h3>
-<blockquote>
-<p><strong>入口：</strong> 用户在 AI 对话中提问</p>
-</blockquote>
-<p><strong>用户输入：</strong></p>
-<div class="codehilite"><pre><span></span><code>查一下项目 P2024-001 今年的预算执行情况
-</code></pre></div>
-
-<p><strong>AI 执行链路：</strong></p>
-<div class="codehilite"><pre><span></span><code>1. AI 意图识别 → "查询项目预算执行"
-2. search_apis_by_intent("查询项目预算")
-   → 匹配到 et.custom.budget_query（评分 0.91）
-3. get_api_detail("et.custom.budget_query")
-   → 获取完整 API 定义：
-     baseUrl = https://api.example.com:8443  (来自项目)
-     url = /sap/bpc/project/{projectCode}/budget
-     bodyFields: [{year, costType}]
-4. execute_api_request(
-     apiCode="et.custom.budget_query",
-     requestBody={projectCode:"P2024-001", year:"2024"})
-   → CustomHttpApiRegistry 拼装：
-     URL: https://api.example.com:8443/sap/bpc/project/P2024-001/budget
-     Headers: {"Content-Type":"application/json"} + AP自定义头
-     Body: {"projectCode":"P2024-001", "year":"2024"}
-   → HTTP POST → SAP BPC 响应
-5. AI 解析结果 → "P2024-001 项目年度预算 500 万，已执行 320 万，执行率 64%"
-</code></pre></div>
-
-<p><strong>前端展示：</strong></p>
-<div class="codehilite"><pre><span></span><code>✅ 项目P2024-001 2024年度预算执行情况：
-
-预算总额：5,000,000.00元
-已执行：  3,200,000.00元（64%）
-其中：
-  - 人工成本：1,800,000.00元
-  - 材料成本：1,000,000.00元
-  - 设备租赁：400,000.00元
-
-剩余预算：1,800,000.00元
-</code></pre></div>
-
-<hr />
-<h3 id="2">场景 2：智能体中主动调用</h3>
-<blockquote>
-<p><strong>入口：</strong> 用户在智能体（如「项目预算监控助手」）中对话</p>
-</blockquote>
-<p><strong>智能体配置：</strong></p>
-<div class="codehilite"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">项目预算监控助手</span>
-<span class="nt">apis</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">et.custom.budget_query          ← 显式授权</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">et.custom.cost_writeback        ← 显式授权</span>
-<span class="nn">---</span>
-<span class="c1">## 指令</span>
-<span class="l l-Scalar l-Scalar-Plain">1. 用户输入项目编号后，自动调用 budget_query 查询预算</span>
-<span class="l l-Scalar l-Scalar-Plain">2. 如预算执行率 &gt; 80%，提醒用户关注超支风险</span>
-<span class="l l-Scalar l-Scalar-Plain">3. 用户确认后调用 cost_writeback 回写成本</span>
-</code></pre></div>
-
-<p><strong>AI 执行链路：</strong></p>
-<div class="codehilite"><pre><span></span><code>用户：监控 P2024-001 的预算
-  → 智能体 agent_execute → 注入 system prompt
-  → AI 自动调 budget_query → 获取预算数据
-  → 发现执行率 64% &lt; 80%，无需告警
-  → 输出：「P2024-001 预算执行率 64%，处于健康范围」
-</code></pre></div>
-
-<hr />
-<h3 id="3">场景 3：工作流节点触发</h3>
-<blockquote>
-<p><strong>入口：</strong> 项目里程碑达成时，自动触发智能体</p>
-</blockquote>
-<p><strong>配置方式：</strong> 在 AI 智能体中配置定时检查逻辑，或在业务事件（如项目阶段关口）中触发 auto-execute</p>
-<div class="codehilite"><pre><span></span><code>业务事件：项目 P2024-001 达到「设计评审完成」里程碑
-  → 触发智能体 auto-execute
-  → system prompt 指示 AI 自动查询预算执行情况
-  → AI 调 budget_query → 获取预算数据
-  → 输出预算执行报告
-  → 发送到企业微信群（调用企业微信 API）
-</code></pre></div>
-
-<hr />
-<h3 id="4">场景 4：页面菜单/报表集成</h3>
-<blockquote>
-<p><strong>入口：</strong> 在项目中嵌入「预算查询」按钮</p>
-</blockquote>
-<p><strong>配置方式：</strong> 通过系统的菜单权限配置，将 AI 对话预填充特定 prompt</p>
-<div class="codehilite"><pre><span></span><code>项目经理在项目详情页中点击「AI 预算分析」
-  → 前端调用 AI 对话接口，预填充：
-    "请分析当前项目【P2024-001】的预算执行情况"
-  → AI 自动调 et.custom.budget_query
-  → 结果直接展示在项目页面的侧边栏
-</code></pre></div>
-
-<hr />
-<h2 id="api-url">五、API 调用时的 URL 拼装规则</h2>
-<h3 id="51-apiprojectid-0">5.1 外部 API（projectId &gt; 0）</h3>
-<div class="codehilite"><pre><span></span><code>项目 baseUrl:    https://api.example.com:8443
-API 相对路径:    /sap/bpc/project/{projectCode}/budget
-路径变量替换:    projectCode = P2024-001
-完整请求 URL:    https://api.example.com:8443/sap/bpc/project/P2024-001/budget
-
-请求头合并:
-  项目公共头:     {"Content-Type":"application/json"}
-  API 自定义头:   {"X-Source-System":"EASYTRAK"}
-  合并结果:       {"Content-Type":"application/json","X-Source-System":"EASYTRAK"}
-
-认证传递:
-  auth_type=basic → Headers 自动追加 Authorization: Basic xxx
-</code></pre></div>
-
-<h3 id="52-apiprojectid-0">5.2 内部 API（projectId = 0）</h3>
-<div class="codehilite"><pre><span></span><code>URL = /api/xxx → 指向本系统内部接口
-→ 不走外部 HTTP，由当前系统处理
-→ 用于注册项目中需要的、但无 @AiApiFunction 注解的内部接口
-</code></pre></div>
-
-<hr />
-<h2 id="_5">六、权限与状态管理</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>操作</th>
-<th>权限</th>
+<th>子表</th>
 <th>说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>查看项目/API 列表</td>
-<td>登录用户</td>
-<td>仅展示本公司数据</td>
+<td>路径参数</td>
+<td>名称须与路径中的 <code>{参数名}</code> 一致</td>
 </tr>
 <tr>
-<td>创建/编辑项目</td>
-<td>管理员</td>
-<td>需要 <code>AdminAccessCheckAdapter</code></td>
+<td>查询参数</td>
+<td>拼到 URL 查询串的参数</td>
 </tr>
 <tr>
-<td>创建/编辑 API</td>
-<td>管理员</td>
-<td></td>
-</tr>
-<tr>
-<td>发布项目</td>
-<td>管理员</td>
-<td>发布后项目下的 API 才对 AI 可见</td>
-</tr>
-<tr>
-<td>发布 API/批量发布</td>
-<td>管理员</td>
-<td>API 被注册到能力注册表</td>
-</tr>
-<tr>
-<td>禁用</td>
-<td>管理员</td>
-<td>AI 搜索不到禁用的 API</td>
-</tr>
-<tr>
-<td>AI 对话中调用</td>
-<td>登录用户</td>
-<td>由 <code>execute_api_request</code> 工具代理调用</td>
+<td>请求体参数</td>
+<td>POST / PUT / PATCH 的请求体字段</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>状态流转：</strong></p>
-<div class="codehilite"><pre><span></span><code>草稿 (0) ──发布──→ 已发布 (1) ──禁用──→ 已禁用 (-1)
-                ↑                      │
-                └─────── 启用 ──────────┘
-</code></pre></div>
-
-<hr />
-<h2 id="api">七、API 注册与刷新链路</h2>
-<div class="codehilite"><pre><span></span><code>用户发布 API → status = 1
-  → CustomApiBiz.publish()
-  → 触发 CapabilityRegistryRefreshEvent
-  → CustomHttpApiRegistry.refresh()
-     → 扫描 ai_custom_api 表，过滤已发布 + 所属项目已发布的
-     → 为每条记录构建 AiApiDefinition + AiApiDetail
-     → 注册到 ApiRegisterProviderManager
-       apiCode 格式: {prefix}.custom.{code}
-       如: et.custom.budget_query
-  → 搜索索引重建
-  → AI 可搜索到
-</code></pre></div>
-
-<hr />
-<h2 id="api_1">八、自定义 API 在能力体系中的位置</h2>
-<div class="codehilite"><pre><span></span><code>能力注册中心（ApiRegisterProviderManager）
-  ├── ToolCapabilityRegistry         ← @Tool 本地工具
-  ├── AgentCapabilityRegistry        ← 声明式智能体
-  ├── McpClientCapabilityRegistry    ← MCP 服务器工具
-  ├── CustomHttpApiRegistry          ← ← 自定义 API（本文）
-  └── HttpApiRegistry                ← 系统内部 HTTP API
-</code></pre></div>
-
-<p>自定义 API 与系统内置 API 在 AI 视角<strong>完全一致</strong>——统一通过 <code>search_apis_by_intent</code> 搜索、<code>execute_api_request</code> 调用，AI 不需要区分是内置还是自定义。</p>
+<p>各子表每列填说明、类型、是否必填、示例。</p>
+<h3 id="ai">也可以直接用 AI 对话录入</h3>
+<p>自定义 API 的管理接口已开放给 AI，不必手工逐项填表：</p>
+<ul>
+<li><strong>对话创建 / 修改</strong>：直接告诉 AI 要接哪个接口，例如「把 <code>https://api.example.com</code> 的 <code>GET /v1/orders/{id}</code> 接进来，用 <code>Authorization: Bearer xxx</code> 鉴权」。AI 会先确认再调用 <code>custom.api.project.save</code> / <code>custom.api.save</code> 创建 API 项目和 API 定义，发布用 <code>custom.api.publish</code>，停用用 <code>custom.api.disable</code>；查询用 <code>custom.api.list</code> / <code>custom.api.info</code>。</li>
+<li><strong>权限</strong>：这些管理接口要求<strong>公司管理员</strong>，普通用户让 AI 创建或发布会失败。</li>
+<li><strong>状态</strong>：AI 保存后同样是草稿，仍需发布才对 AI 可用；项目发布（<code>custom.api.project.publish</code>）会级联发布组内草稿接口。</li>
+<li><strong>表单内 AI 助手</strong>：打开某个自定义 API 后，右侧助手可以直接按对话修改当前配置（如「把方法改成 POST」「加 pageNo / pageSize 两个查询参数」），改动即时落库并刷新表单；删除、停用、发布这类操作会先说明影响。</li>
+<li><strong>录入后核对</strong>：AI 写进去的定义建议回表单核对一遍——请求路径与参数名是否与接口一致、请求头凭据是否齐全、状态是否已发布；再用日志页签或右侧助手实际试跑一次确认。</li>
+</ul>
+<h2 id="_3">五、状态、发布与验证</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>草稿</td>
+<td>保存后默认状态；不会被 AI 搜索到，也不能被调用</td>
+</tr>
+<tr>
+<td>已发布</td>
+<td>进入 AI 检索与工具列表，可被智能体和脚本调用</td>
+</tr>
+<tr>
+<td>已禁用</td>
+<td>保留配置，但退出检索与调用；可重新发布</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>每次保存都会留下历史版本，可在「版本历史」页签查看和恢复。</li>
+<li>验证：保存后可在右侧 AI 助手让模型用一组真实参数试跑；成功与失败都记录在「日志」页签（含耗时、错误信息）。</li>
+</ul>
+<h3 id="_4">仅管理员执行与敏感操作确认</h3>
+<p>接口涉及删除、修改、发布等敏感操作时，可开启两个保护开关：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>开关</th>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅管理员执行</td>
+<td><code>requireAdmin</code></td>
+<td>仅公司管理员可调用</td>
+</tr>
+<tr>
+<td>执行前确认</td>
+<td><code>confirmRequired</code></td>
+<td>执行前弹确认卡片让用户确认</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>requireAdmin</code>：非管理员调用直接报错「不是公司管理员，不能执行此操作」。</li>
+<li>
+<p><code>confirmRequired</code> 配套字段：<code>confirmTitle</code> 标题（可带参数占位，如 <code>确认删除合同【{name}】</code>）、<code>confirmContent</code> 操作对象 + 后果 + 风险、<code>confirmType</code> 严重级别 <code>info</code> / <code>warn</code> / <code>danger</code>。</p>
+</li>
+<li>
+<p>当前配置表单没有这两个开关的字段，用 AI 对话设置即可，例如：「把订单删除接口设为仅管理员可执行，并在执行前二次确认：标题…，内容…，级别 danger」——AI 会调用 <code>custom.api.save</code> 写入这些字段。</p>
+</li>
+<li>设置后可继续用 AI 修改或关闭；改动会记录在「配置变更」审计里，可核对 <code>confirmRequired</code>、<code>confirmTitle</code>、<code>confirmContent</code>、<code>confirmType</code>、<code>requireAdmin</code> 的变更。</li>
+</ul>
+<h2 id="_5">六、排障</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 搜不到 / 调不到</td>
+<td>确认接口已发布、所属项目未停用</td>
+</tr>
+<tr>
+<td>404</td>
+<td>检查项目地址与请求路径拼接是否正确</td>
+</tr>
+<tr>
+<td>401 / 403</td>
+<td>检查请求头凭据；外部接口不自动带系统登录态</td>
+</tr>
+<tr>
+<td>调本系统接口报未登录</td>
+<td>地址误写完整 <code>http(s)://</code> 会被当外部请求，改相对路径</td>
+</tr>
+<tr>
+<td>路径参数没替换</td>
+<td>检查 <code>{参数名}</code> 与路径参数表名称是否一致</td>
+</tr>
+<tr>
+<td>参数校验报错</td>
+<td>核对参数子表的名称、类型、是否必填</td>
+</tr>
+</tbody>
+</table></div>
           </div>
 
           <nav class="docs-pager-nav" aria-label="上下篇">
@@ -552,7 +472,7 @@ API 相对路径:    /sap/bpc/project/{projectCode}/budget
 
       <aside class="docs-toc" aria-label="本页目录">
         <div class="docs-toc-title">本页目录</div>
-        <ul class="docs-toc-list"><li><a href="#_1">一、前置概念</a><ul class="docs-toc-list"><li><a href="#11">1.1 两层结构</a></li><li><a href="#12-api-vs-api">1.2 内部 API vs 外部 API</a></li><li><a href="#13">1.3 企业集成场景</a></li></ul></li><li><a href="#_2">二、完整工作流程</a><ul class="docs-toc-list"><li><a href="#sap-bpc">业务场景：对接 SAP BPC 预算系统</a></li></ul></li><li><a href="#_3">三、定义完成后的系统效果</a><ul class="docs-toc-list"><li><a href="#31">3.1 注册为三层架构的能力</a></li><li><a href="#32-ai">3.2 AI 可通过三层架构搜索到</a></li></ul></li><li><a href="#_4">四、调用场景</a><ul class="docs-toc-list"><li><a href="#1ai">场景 1：AI 智能对话（最常用）</a></li><li><a href="#2">场景 2：智能体中主动调用</a></li><li><a href="#3">场景 3：工作流节点触发</a></li><li><a href="#4">场景 4：页面菜单/报表集成</a></li></ul></li><li><a href="#api-url">五、API 调用时的 URL 拼装规则</a><ul class="docs-toc-list"><li><a href="#51-apiprojectid-0">5.1 外部 API（projectId &amp;gt; 0）</a></li><li><a href="#52-apiprojectid-0">5.2 内部 API（projectId = 0）</a></li></ul></li><li><a href="#_5">六、权限与状态管理</a></li><li><a href="#api">七、API 注册与刷新链路</a></li><li><a href="#api_1">八、自定义 API 在能力体系中的位置</a></li></ul>
+        <ul class="docs-toc-list"><li><a href="#_1">一、定位与入口</a></li><li><a href="#api">二、先建 API 项目（公共地址与公共请求头）</a></li><li><a href="#_2">三、身份认证</a><ul class="docs-toc-list"><li><a href="#hmac-et">请求拦截器示例：HMAC 签名 + 传递 ET 用户身份</a></li></ul></li><li><a href="#api_1">四、新建 API</a><ul class="docs-toc-list"><li><a href="#ai">也可以直接用 AI 对话录入</a></li></ul></li><li><a href="#_3">五、状态、发布与验证</a><ul class="docs-toc-list"><li><a href="#_4">仅管理员执行与敏感操作确认</a></li></ul></li><li><a href="#_5">六、排障</a></li></ul>
       </aside>
       </div>
     </div>
@@ -605,7 +525,7 @@ API 相对路径:    /sap/bpc/project/{projectCode}/budget
     </div>
   </footer>
 
-  <script src="docs.js?v=20261223c" defer></script>
+  <script src="docs.js?v=20261223d" defer></script>
   <script src="../app.js" defer></script>
 </body>
 </html>
