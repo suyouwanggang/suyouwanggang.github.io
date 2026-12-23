@@ -574,6 +574,11 @@
   white-space: nowrap;
 }
 
+/* 表格首列多为标识符/枚举名（如事件 type），不允许在词内换行 */
+.docs-content td:first-child code {
+  white-space: nowrap;
+}
+
 .docs-content tbody tr:nth-child(even) td {
   background: rgba(148, 163, 184, 0.03);
 }
