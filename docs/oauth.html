@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP OAuth 2.1 接入说明 — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="ET 作为授权服务器与资源服务器，为仅支持标准 OAuth 的 MCP 客户端提供零配置接入。">
+  <meta property="og:title" content="MCP OAuth 2.1 接入说明 — 文档中心 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="ET 作为授权服务器与资源服务器，为仅支持标准 OAuth 的 MCP 客户端提供零配置接入。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+  <link rel="stylesheet" href="pygments.css?v=20261223c">
+  <link rel="stylesheet" href="docs.css?v=20261223c">
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="index.html" class="active" aria-current="page">文档</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container docs-container">
+      <nav class="breadcrumb docs-crumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+        <a href="index.html">文档中心</a><span aria-hidden="true">/</span>
+        <a href="index.html#cat-integration">集成与 API</a><span aria-hidden="true">/</span>
+        <span>MCP OAuth 2.1 接入说明</span>
+      </nav>
+
+      <div class="docs-layout">
+        <aside class="docs-sidebar" id="docsSidebar" aria-label="文档导航">
+          <div class="docs-sidebar-head">
+            <span>文档目录</span>
+            <button class="docs-sidebar-close" type="button" id="docsSidebarClose" aria-label="关闭文档目录">×</button>
+          </div>
+      <nav class="docs-nav" aria-label="文档目录">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">快速上手</div>
+          <ul>
+            <li><a href="quick-start.html">快速开始</a></li>
+            <li><a href="model-config.html">模型接入</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">扩展开发</div>
+          <ul>
+            <li><a href="plugin-guide.html">插件开发指南</a></li>
+            <li><a href="plugin-python.html">Python 插件示例</a></li>
+            <li><a href="plugin-node.html">Node 插件示例</a></li>
+            <li><a href="plugin-java.html">Java 插件示例</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">集成与 API</div>
+          <ul>
+            <li><a href="mcp.html">MCP 接入指南（独立版）</a></li>
+            <li><a href="mcp-full.html">MCP 接入指南（完整版）</a></li>
+            <li><a class="is-active" aria-current="page" href="oauth.html">MCP OAuth 2.1 接入说明</a></li>
+            <li><a href="cli.html">CLI 接入指南</a></li>
+            <li><a href="chat-event.html">ChatEvent 事件契约</a></li>
+            <li><a href="custom-api.html">自定义 API 工作流程</a></li>
+            <li><a href="ai-engine.html">AI 引擎接入文档</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">部署实施</div>
+          <ul>
+            <li><a href="ollama.html">Ollama 本地模型实施手册</a></li>
+            <li><a href="docker.html">Docker 服务实施手册</a></li>
+            <li><a href="deploy-config.html">部署推荐配置</a></li>
+            <li><a href="s3.html">对象存储（S3 兼容）实施手册</a></li>
+            <li><a href="im.html">IM 接入手册（钉钉 / 飞书）</a></li>
+            <li><a href="capability-import.html">AI 能力包导入实施手册</a></li>
+            <li><a href="config-templates.html">部署配置模板</a></li>
+          </ul>
+        </div>
+      </nav>
+        </aside>
+        <div class="docs-backdrop" id="docsBackdrop"></div>
+
+        <article class="docs-article">
+          <header class="docs-article-head">
+            <div class="docs-article-meta">
+              <span class="doc-badge ed-enterprise">企业版</span>
+              <span class="docs-cat-pill">集成与 API</span>
+            </div>
+            <h1>MCP OAuth 2.1 接入说明</h1>
+            <p class="docs-article-desc">ET 作为授权服务器与资源服务器，为仅支持标准 OAuth 的 MCP 客户端提供零配置接入。</p>
+            <div class="docs-article-actions">
+              <button class="docs-menu-btn" type="button" id="docsMenuToggle" aria-controls="docsSidebar" aria-expanded="false">☰ 文档目录</button>
+              <a class="docs-dl" href="src/oauth.md" download>下载 Markdown</a>
+            </div>
+          </header>
+
+          <div class="docs-content">
+<h2 id="1">1. 适用场景</h2>
+<p>ET-AI 的 MCP 服务端（<code>/mcp</code>）原本支持两种认证：</p>
+<ul>
+<li><code>X-ET-AI-MCP</code> + <code>X-ET-MCP-TOKEN</code>（ET 用户令牌）</li>
+<li>IM 平台身份头（钉钉 / 飞书 / 企业微信，由 <code>ImIdentityResolver</code> 解析）</li>
+</ul>
+<p>这两条都要求客户端<strong>能按约定在请求里注入用户凭据</strong>。部分客户的 Agent 做不到：它们只实现了标准 MCP 授权客户端，只会走「401 → 发现授权服务器 → 授权码 + PKCE → Bearer token」，既不会拼自定义头，也不提供 token 验证接口。</p>
+<p>本文说的 OAuth 2.1 支持就是为这类客户端补齐<strong>服务端</strong>一侧：ET 自己当授权服务器（AS）和资源服务器（RS），客户端零配置接入。</p>
+<blockquote>
+<p>注意本文描述的是「ET 作为 MCP 服务端，被外部客户端调用」的方向，与 ET 作为 MCP 客户端去连接别家 MCP 服务器无关。</p>
+</blockquote>
+<h2 id="2">2. 客户端配置</h2>
+<p>客户只需要两件事：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MCP 服务器地址</td>
+<td><code>https://&lt;ET域名&gt;/pm/mcp</code></td>
+</tr>
+<tr>
+<td>认证方式</td>
+<td>OAuth 2.1（由客户端自动触发，无需填 token）</td>
+</tr>
+<tr>
+<td>可选标记头</td>
+<td><code>X-ET-AI-MCP-MODE: oauth</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>关于 <code>X-ET-AI-MCP-MODE</code>：</p>
+<ul>
+<li>声明后，所有请求（包括 <code>initialize</code>）没有有效 Bearer 一律返回 <strong>HTTP 401 + <code>WWW-Authenticate</code></strong>，客户端在连接阶段就会弹授权。</li>
+<li>不声明也可以：ET 收到裸请求同样回 401，只是部分客户端要等到第一次 <code>tools/call</code> 才触发授权。</li>
+<li>这个头<strong>不是凭据</strong>，伪造它没有意义——真正的认证只有 AS 签发的 Bearer token。</li>
+</ul>
+<p>IM 平台（钉钉 / 飞书 / 企业微信）继续使用 <code>X-ET-AI-MCP: 1</code> + 身份头，不受影响。</p>
+<h2 id="3">3. 完整交互流程</h2>
+<div class="codehilite"><pre><span></span><code>① POST /mcp  (initialize，无 token)
+   └─ 401 + WWW-Authenticate: Bearer resource_metadata="https://host/pm/.well-known/oauth-protected-resource"
+
+② GET /.well-known/oauth-protected-resource
+   └─ { resource: ".../pm/mcp", authorization_servers: ["https://host/pm"] }
+
+③ GET /.well-known/oauth-authorization-server
+   └─ { issuer, authorization_endpoint, token_endpoint, registration_endpoint,
+        code_challenge_methods_supported: ["S256"], token_endpoint_auth_methods_supported: ["none"] }
+
+④ POST /oauth/register   (RFC 7591 DCR，客户端注册自己)
+   └─ 201 { client_id, ... }
+
+⑤ 浏览器打开 /oauth/authorize?client_id=...&amp;redirect_uri=...&amp;code_challenge=...&amp;state=...
+   ├─ 未登录：提示先登录 ET
+   └─ 已登录：展示授权确认页
+
+⑥ 用户点「同意授权」→ 302 redirect_uri?code=...&amp;state=...
+
+⑦ POST /oauth/token  (grant_type=authorization_code + code + code_verifier)
+   └─ { access_token(JWT), token_type=Bearer, expires_in=3600, refresh_token }
+
+⑧ 带 Authorization: Bearer &lt;access_token&gt; 重放 initialize → 200，拿到 Mcp-Session-Id
+⑨ tools/list → 200
+⑩ tools/call  → 200
+⑪ access token 过期前用 refresh_token 换新 token（轮换，旧 token 失效）
+</code></pre></div>
+
+<h2 id="4">4. 端点契约</h2>
+<h3 id="41-rfc-9728">4.1 受保护资源元数据（RFC 9728）</h3>
+<div class="codehilite"><pre><span></span><code>GET /.well-known/oauth-protected-resource
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"resource"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://host/pm/mcp"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"authorization_servers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"https://host/pm"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"scopes_supported"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"mcp"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"bearer_methods_supported"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"header"</span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="42-rfc-8414">4.2 授权服务器元数据（RFC 8414）</h3>
+<div class="codehilite"><pre><span></span><code>GET /.well-known/oauth-authorization-server
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"issuer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://host/pm"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"authorization_endpoint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://host/pm/oauth/authorize"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"token_endpoint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://host/pm/oauth/token"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"registration_endpoint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://host/pm/oauth/register"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"response_types_supported"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"code"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"grant_types_supported"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"authorization_code"</span><span class="p">,</span><span class="w"> </span><span class="s2">"refresh_token"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"code_challenge_methods_supported"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"S256"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"token_endpoint_auth_methods_supported"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"none"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"scopes_supported"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"mcp"</span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="43-rfc-7591">4.3 动态客户端注册（RFC 7591）</h3>
+<div class="codehilite"><pre><span></span><code>POST /oauth/register
+Content-Type: application/json
+
+{"client_name":"VS Code","redirect_uris":["http://127.0.0.1:33418/callback"]}
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>201 {"client_id":"...","client_name":"VS Code","redirect_uris":[...],
+     "grant_types":["authorization_code","refresh_token"],
+     "response_types":["code"],"token_endpoint_auth_method":"none"}
+</code></pre></div>
+
+<p>校验规则：
+- <code>redirect_uris</code> 必填，只接受 <code>http</code>/<code>https</code> 绝对地址；
+- 生成 public client（无 secret），保护完全依赖 PKCE。</p>
+<h3 id="44">4.4 授权端点</h3>
+<div class="codehilite"><pre><span></span><code>GET /oauth/authorize?client_id=...&amp;redirect_uri=...&amp;response_type=code
+    &amp;code_challenge=...&amp;code_challenge_method=S256&amp;state=...&amp;resource=...&amp;scope=mcp
+</code></pre></div>
+
+<p>校验：
+- <code>response_type</code> 必须为 <code>code</code>；
+- <code>code_challenge</code> 必填，<code>code_challenge_method</code> 必须为 <code>S256</code>；
+- <code>redirect_uri</code> 必须与注册值<strong>精确一致</strong>；
+- <code>resource</code>（RFC 8707）若声明，必须与本站 <code>.../pm/mcp</code> 一致（去尾斜杠比较）。</p>
+<p>用户同意后：</p>
+<div class="codehilite"><pre><span></span><code>POST /oauth/authorize   (application/x-www-form-urlencoded)
+decision=approve|deny + 上述全部参数
+→ 302 redirect_uri?code=...&amp;state=...    (approve)
+→ 302 redirect_uri?error=access_denied&amp;state=...  (deny)
+</code></pre></div>
+
+<h3 id="45-token">4.5 Token 端点</h3>
+<div class="codehilite"><pre><span></span><code>POST /oauth/token
+Content-Type: application/x-www-form-urlencoded
+Cache-Control: no-store
+</code></pre></div>
+
+<p><strong>authorization_code</strong>：</p>
+<div class="codehilite"><pre><span></span><code>grant_type=authorization_code&amp;code=...&amp;client_id=...&amp;code_verifier=...&amp;redirect_uri=...
+→ 200 {access_token, token_type, expires_in, refresh_token, scope}
+</code></pre></div>
+
+<p><strong>refresh_token</strong>：</p>
+<div class="codehilite"><pre><span></span><code>grant_type=refresh_token&amp;refresh_token=...&amp;client_id=...
+→ 200 新的 access_token + 新的 refresh_token（旧 refresh_token 立即失效）
+</code></pre></div>
+
+<p>错误统一按 RFC 6749 §5.2：</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span><span class="nt">"error"</span><span class="p">:</span><span class="s2">"invalid_grant"</span><span class="p">,</span><span class="nt">"error_description"</span><span class="p">:</span><span class="s2">"授权码无效或已过期"</span><span class="p">}</span>
+</code></pre></div>
+
+<h2 id="5">5. 服务端实现说明</h2>
+<h3 id="51">5.1 代码结构</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>McpOAuthMetadataController</code></td>
+<td>PRM 与 AS 元数据两个 well-known 端点</td>
+</tr>
+<tr>
+<td><code>McpOAuthRegisterController</code></td>
+<td>DCR 客户端注册</td>
+</tr>
+<tr>
+<td><code>McpOAuthAuthorizeController</code></td>
+<td>授权确认页（Thymeleaf 模板）与授权码签发</td>
+</tr>
+<tr>
+<td><code>McpOAuthTokenController</code></td>
+<td>授权码兑换 / refresh 轮换</td>
+</tr>
+<tr>
+<td><code>McpOAuthService</code></td>
+<td>流程核心：客户端校验、授权码、PKCE、token 轮换</td>
+</tr>
+<tr>
+<td><code>McpOAuthJwt</code></td>
+<td>access token 签发与验签（HS256）</td>
+</tr>
+<tr>
+<td><code>McpOAuthStore</code></td>
+<td>进程内存储（Caffeine）：client / code / refresh token</td>
+</tr>
+<tr>
+<td><code>McpUserInterceptor</code></td>
+<td><code>/mcp</code> 入口分流，Bearer 分支验签并装配 <code>AiChatContext</code></td>
+</tr>
+<tr>
+<td><code>McpServerToolExecutor</code> / <code>McpServerTransport</code></td>
+<td>匿名 <code>tools/call</code> 转 HTTP 401</td>
+</tr>
+</tbody>
+</table></div>
+<p>模板：<code>et-ai/src/templates/mcp-oauth/{consent,login-required,error}.html</code>，打包后位于 <code>classpath:/templates/mcp-oauth/</code>。</p>
+<h3 id="52">5.2 认证分流</h3>
+<p><code>McpUserInterceptor.preHandle</code>：</p>
+<div class="codehilite"><pre><span></span><code>请求声明 X-ET-AI-MCP-MODE: oauth
+  ├─ 有有效 Bearer → 验签 → 公司/许可/用户校验 → 绑定会话与 AiChatContext
+  └─ 否则           → 401 + WWW-Authenticate（不进入匿名握手放行）
+
+其它请求 → 现有逻辑：X-ET-AI-MCP + 用户令牌 / IM 身份头 / 握手阶段匿名放行
+</code></pre></div>
+
+<p>关键点：<strong>401 必须是 HTTP 状态码</strong>。<code>McpServerToolExecutor</code> 遇到匿名 <code>tools/call</code> 抛 <code>McpUnauthorizedException</code>，由 <code>McpServerTransport.handleToolCall</code> 转成 401 + <code>WWW-Authenticate</code>；回 200 包一层 JSON-RPC error 在客户端看来只是"工具执行失败"，永远不会触发授权。</p>
+<h3 id="53-access-token">5.3 access token</h3>
+<p>JWT（HS256），claims：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>claim</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sub</code></td>
+<td>ET <code>userId</code></td>
+</tr>
+<tr>
+<td><code>companyId</code></td>
+<td>用户所属公司</td>
+</tr>
+<tr>
+<td><code>scope</code></td>
+<td>默认 <code>mcp</code></td>
+</tr>
+<tr>
+<td><code>aud</code></td>
+<td><code>{站点基地址}/mcp</code></td>
+</tr>
+<tr>
+<td><code>iss</code></td>
+<td><code>{站点基地址}</code></td>
+</tr>
+<tr>
+<td><code>exp</code></td>
+<td>1 小时</td>
+</tr>
+</tbody>
+</table></div>
+<p>资源服务器校验签名、<code>iss</code>、<code>aud</code>、<code>exp</code>，然后<strong>再做一次</strong>公司状态、许可、用户存在性校验——令牌有效不等于用户当前可用。</p>
+<p><code>{站点基地址}</code> 由当前请求推导（含 contextPath，如 <code>https://host/pm</code>），不写死域名。</p>
+<h3 id="54">5.4 密钥</h3>
+<p>签名密钥解析顺序：</p>
+<ol>
+<li>配置 <code>ai.mcp.oauth.signing-secret</code>；</li>
+<li>数据目录 <code>{dataRoot}/mcp-oauth/signing-secret</code>：首次启动生成并持久化，重启不失效。</li>
+</ol>
+<p>不足 32 字节的值会做 SHA-256 派生（HMAC256 要求 32 字节，但不该因为配短了启动失败）。</p>
+<h3 id="55">5.5 存储与生命周期</h3>
+<p>当前为进程内缓存，不建表：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>数据</th>
+<th>位置</th>
+<th>有效期</th>
+<th>重启后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>client（DCR）</td>
+<td>Caffeine</td>
+<td>30 天</td>
+<td>丢失，客户端下次连接会重新注册</td>
+</tr>
+<tr>
+<td>授权码</td>
+<td>Caffeine</td>
+<td>5 分钟、单次</td>
+<td>丢失（5 分钟内也可能被重启清掉）</td>
+</tr>
+<tr>
+<td>refresh token</td>
+<td>Caffeine</td>
+<td>30 天</td>
+<td><strong>丢失，用户需重新授权</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>授权码的消费是原子操作（<code>computeIfPresent</code>），并发下同一码只能换一次 token。</p>
+<h3 id="56-pkce">5.6 PKCE</h3>
+<ul>
+<li>只支持 <code>S256</code>；</li>
+<li><code>code_verifier</code> 校验在<strong>消费授权码之前</strong>：verifier 写错不该把码烧掉；</li>
+<li>校验通过后才 <code>consumeCode</code>，此后重放直接 <code>invalid_grant</code>。</li>
+</ul>
+<h3 id="57-refresh-token">5.7 refresh token 轮换</h3>
+<p>刷新时先吊销旧 token 再签发新 token。旧 token 再用返回 <code>invalid_grant</code>；若检测到已吊销 token 被重用，调用方可中断该客户端链（当前实现只返回错误，不做链式吊销）。</p>
+<h3 id="58">5.8 安全措施汇总</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>措施</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PKCE 强制 S256</td>
+<td>没有 <code>code_challenge</code> 直接拒绝；verifier 校验在消费授权码之前</td>
+</tr>
+<tr>
+<td><code>redirect_uri</code> 精确匹配</td>
+<td>必须与 DCR 注册值完全一致，防授权码被引到别处</td>
+</tr>
+<tr>
+<td>授权 POST 同源校验</td>
+<td><code>Origin</code> 的 authority 与 <code>Host</code> 头不一致直接拒绝；无 <code>Origin</code>/<code>Host</code> 放行（避免误伤代理场景）。<br/>注意不能用 <code>apiBase()</code> 比对——它会优先用 Origin 推导基地址，等于自己跟自己比</td>
+</tr>
+<tr>
+<td>显式同意</td>
+<td>只有 <code>decision=approve</code> 才签发授权码，回车提交/缺参/未知值一律按拒绝处理</td>
+</tr>
+<tr>
+<td>refresh 轮换</td>
+<td>刷新即吊销旧 token，旧 token 重放返回 <code>invalid_grant</code></td>
+</tr>
+<tr>
+<td>token 响应</td>
+<td><code>Cache-Control: no-store</code>；未预期异常返回 <code>server_error</code>，不回显内部细节</td>
+</tr>
+<tr>
+<td>页面输出</td>
+<td>Thymeleaf 自动转义；<code>client_name</code> 是客户端自报的不可信输入</td>
+</tr>
+<tr>
+<td>DCR 限流</td>
+<td>每 IP 每分钟最多 10 次注册，超出返回 429。IP 取自 <code>X-Forwarded-For</code>（经反向代理时），代理不传该头会导致所有客户端共用同一计数</td>
+</tr>
+<tr>
+<td>用户解析缓存</td>
+<td>access token → User 缓存 60 秒，减少高频工具调用的查询开销；用户被禁用后最多延迟 60 秒生效</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="59">5.9 页面渲染</h3>
+<p>确认页用 Thymeleaf 模板，变量经 <code>th:text</code>/<code>th:value</code> 自动转义。<code>client_name</code> 由客户端注册时自报，属于不可信输入，绝不能拼进 HTML。</p>
+<p>授权端点未登录时只展示"请先登录"并给出登录链接；浏览器已登录 ET 时会直接展示确认页。</p>
+<h2 id="6">6. 运维配置</h2>
+<div class="codehilite"><pre><span></span><code><span class="nt">ai</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">mcp</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">oauth</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">signing-secret</span><span class="p">:</span><span class="w"> </span><span class="s">''</span><span class="w">     </span><span class="c1"># 多实例必须显式配置且各实例一致；留空则自动生成并持久化</span>
+<span class="w">      </span><span class="nt">login-redirect</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">  </span><span class="c1"># 未登录访问授权页时 302 到前端登录并回跳（需前端配合，见 6.1）</span>
+</code></pre></div>
+
+<h3 id="61">6.1 前端回跳契约（可选）</h3>
+<p><code>login-redirect: true</code> 时，未登录访问授权页会 302 到：</p>
+<div class="codehilite"><pre><span></span><code>{base}/11Index/index.html?oauthRedirect=&lt;urlencode(原授权 URL)&gt;
+</code></pre></div>
+
+<p><strong>为什么不能只依赖 URL 参数</strong>：CAS / 钉钉 / 飞书等 SSO 来回跳转后，URL 上的 <code>oauthRedirect</code> 可能丢失。前端需要把目标存进 <code>sessionStorage</code>（同一标签页内跨重定向保留），登录成功后优先读 URL、为空再读存储，消费即清空。</p>
+<div class="codehilite"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">KEY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'__etai_mcp_oauth_redirect_v1'</span><span class="p">;</span>
+
+<span class="c1">// ① 入口：URL 有参数就落到 sessionStorage（SSO 跳走再回来时 URL 可能已没有它）</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">fromUrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">URLSearchParams</span><span class="p">(</span><span class="nx">location</span><span class="p">.</span><span class="nx">search</span><span class="p">).</span><span class="nx">get</span><span class="p">(</span><span class="s1">'oauthRedirect'</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">fromUrl</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">sessionStorage</span><span class="p">.</span><span class="nx">setItem</span><span class="p">(</span><span class="nx">KEY</span><span class="p">,</span><span class="w"> </span><span class="nx">fromUrl</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// ② 登录成功后回跳</span>
+<span class="kd">function</span><span class="w"> </span><span class="nx">resumeOAuthAfterLogin</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">redirect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">sessionStorage</span><span class="p">.</span><span class="nx">getItem</span><span class="p">(</span><span class="nx">KEY</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">redirect</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">sessionStorage</span><span class="p">.</span><span class="nx">removeItem</span><span class="p">(</span><span class="nx">KEY</span><span class="p">);</span><span class="w">   </span><span class="c1">// 消费即清空，避免下次登录误跳</span>
+<span class="w">    </span><span class="nx">location</span><span class="p">.</span><span class="nx">href</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">redirect</span><span class="p">;</span><span class="w">         </span><span class="c1">// URLSearchParams 已解码过一次，不要再 decodeURIComponent</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>两个容易踩的点：</p>
+<ol>
+<li><strong>不要二次解码</strong>。<code>new URLSearchParams(...).get()</code> 已经自动解码，拿到的就是原始授权 URL；再 <code>decodeURIComponent</code> 会把回调地址里的 <code>%26</code> 等解开，<code>&amp;</code> 一旦变成字面字符，授权 URL 的参数结构就被破坏。如果用字符串截取方式读取，才需要手动 <code>decodeURIComponent</code> 一次。</li>
+<li><strong>sessionStorage 按标签页隔离</strong>。用户在授权页新开标签页完成登录、原标签页残留参数时，新标签页读不到存储——降级为显示"请先登录"提示页，用户重新打开授权链接即可，不会错跳到别处。</li>
+</ol>
+<p>该开关默认 <code>true</code>（前端已配套）。只有在前端未升级、无法消费 <code>oauthRedirect</code> 的部署上才需要显式设为 <code>false</code>——此时退回"请先登录"提示页，用户登录后重新打开授权链接即可，避免登录后丢失授权上下文。</p>
+<p>部署前提：</p>
+<ul>
+<li><code>/mcp</code>、<code>/.well-known/*</code>、<code>/oauth/*</code> 必须能从客户端和浏览器访问到；</li>
+<li>授权确认页要求浏览器有 ET 登录态；</li>
+<li>反向代理需透传 <code>Host</code> / <code>X-Forwarded-*</code>，<code>iss</code>/<code>aud</code> 依赖它推导出的基地址。</li>
+</ul>
+<h2 id="7">7. 限制与已知问题</h2>
+<ol>
+<li><strong>内存存储</strong>：服务重启后 refresh token 失效，所有客户端需要重新授权。若不可接受，把 <code>McpOAuthStore</code> 换成共享存储实现即可，对外方法签名不变。</li>
+<li><strong>多实例部署</strong>：授权码与 refresh token 不共享，authorize 与 token 请求必须落到同一实例；签名密钥必须显式配置一致。</li>
+<li><strong>RFC 8414 路径形式</strong>：issuer 带 contextPath（<code>/pm</code>）时，规范中的 path-insertion 地址是
+   <code>https://host/.well-known/oauth-authorization-server/pm</code>，当前只在 <code>.../pm/.well-known/oauth-authorization-server</code> 提供。
+   如果客户端的发现实现只认前一种，需要在网关层把该路径转发进来。</li>
+<li><strong>scope 不参与工具过滤</strong>：目前所有已授权用户看到全部工具。需要按用户/部门限制工具时，在 <code>tools/list</code> 按 scope 过滤。</li>
+<li><strong>无客户端认证</strong>：public client + PKCE，适用于原生/桌面客户端。若客户是服务端对服务端调用，后续可增加 <code>client_credentials</code>。</li>
+</ol>
+<h2 id="8">8. 排障</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因 / 处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户端连接后不弹授权</td>
+<td>确认返回的是 HTTP 401 且带 <code>WWW-Authenticate</code>；若 <code>initialize</code> 返回 200，说明请求没被判定为 OAuth 客户端，检查 <code>X-ET-AI-MCP-MODE: oauth</code> 或是否带了旧的 <code>X-ET-AI-MCP: 1</code> 路径</td>
+</tr>
+<tr>
+<td>授权页显示"请先登录"但已登录</td>
+<td>平台会话解析未覆盖 <code>/oauth</code> 路径；先登录 ET 再重新打开授权链接</td>
+</tr>
+<tr>
+<td><code>invalid_redirect_uri</code></td>
+<td>回调地址未在 DCR 注册，或与注册值不完全一致</td>
+</tr>
+<tr>
+<td><code>invalid_grant: 授权码无效或已过期</code></td>
+<td>超过 5 分钟、已被使用、或服务重启</td>
+</tr>
+<tr>
+<td><code>invalid_grant: PKCE 校验失败</code></td>
+<td>客户端 <code>code_verifier</code> 与授权时的 <code>code_challenge</code> 不匹配</td>
+</tr>
+<tr>
+<td><code>invalid_grant: resource 与本站 MCP 端点不一致</code></td>
+<td>客户端声明的 <code>resource</code> 与 <code>{base}/mcp</code> 不符（多包了一层路径、尾斜杠差异已兼容）</td>
+</tr>
+<tr>
+<td>token 有效但 <code>/mcp</code> 仍 401</td>
+<td>检查 <code>iss</code>/<code>aud</code> 是否由同一基地址推导（反代 Host 头丢失会导致不一致）；检查用户公司状态与许可</td>
+</tr>
+<tr>
+<td>多实例 A 签发、B 验签失败</td>
+<td><code>ai.mcp.oauth.signing-secret</code> 未统一配置</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9">9. 验收清单</h2>
+<ul>
+<li>[ ] 无 token 请求 <code>initialize</code> 返回 401 + <code>WWW-Authenticate</code></li>
+<li>[ ] PRM 与 AS 元数据可直接 GET</li>
+<li>[ ] DCR 返回 201 与 <code>client_id</code>；非法回调地址返回 400</li>
+<li>[ ] 浏览器已登录时看到确认页；同意后 302 带 <code>code</code> 与 <code>state</code></li>
+<li>[ ] <code>POST /oauth/token</code> 返回 JWT + refresh token</li>
+<li>[ ] 带 Bearer 的 <code>initialize</code> / <code>tools/list</code> / <code>tools/call</code> 均 200</li>
+<li>[ ] refresh token 刷新成功，旧 refresh token 再用返回 <code>invalid_grant</code></li>
+<li>[ ] 匿名 <code>tools/call</code> 返回 HTTP 401（不是 200 + JSON-RPC error）</li>
+<li>[ ] IM 平台路径（<code>X-ET-AI-MCP: 1</code>）行为不变</li>
+</ul>
+<hr />
+<h2 id="10-et-mcp-oauth">10. ET 作为 MCP 客户端接入外部 OAuth 服务器</h2>
+<p>前面 1~9 节讲的是「ET 作为 MCP <strong>服务端</strong>」。本节是反方向：ET 作为客户端去调外部 MCP 服务器。</p>
+<h3 id="101">10.1 两种授权类型</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>grantType</th>
+<th>凭据范围</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>client_credentials</code>（默认）</td>
+<td>公司级：管理员配一次，全公司共用同一 token</td>
+<td>外部服务器按应用授权</td>
+</tr>
+<tr>
+<td><code>authorization_code</code></td>
+<td>用户级：每个 ET 用户各自授权，token 按用户隔离</td>
+<td>外部服务器按用户隔离数据</td>
+</tr>
+</tbody>
+</table></div>
+<p>配置（<code>McpServer</code>）：</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"example"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"transport"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.example.com/mcp"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"authType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"oauth2"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"oauth"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"grantType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"authorization_code"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"authorizationEndpoint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://auth.example.com/oauth2/authorize"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"tokenEndpoint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://auth.example.com/oauth2/token"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"clientId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"clientSecret"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"scope"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mcp.read"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"audience"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.example.com/mcp"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>clientSecret</code> 只在管理员的管理页填写；AI 工具 <code>mcp_client_save</code> 不接收凭据字段。</p>
+<h3 id="102">10.2 用户级授权的交互</h3>
+<p>授权入口在<strong>对话中</strong>，不在后台配置页：</p>
+<div class="codehilite"><pre><span></span><code>用户发请求 → AI 调 mcp.{server}.{tool}
+  → 该用户还没有 token
+  → 工具结果返回 needAuthorization + authorizeUrl（不是报错）
+  → AI 引导用户点授权链接
+  → 浏览器打开外部授权页 → 用户登录外部账号 → 同意
+  → 外部 AS 回调 ET → 换 token 并按用户保存
+  → 用户回到对话重新发起请求 → 正常调用
+</code></pre></div>
+
+<h3 id="103">10.3 回调地址</h3>
+<p>固定为 <code>{base}/api/ai/mcp-oauth/callback</code>，需在外部 AS 侧预注册。</p>
+<p><code>base</code> 取对外基地址（含 contextPath）：有请求上下文按当前请求 Origin/Host 推导，无请求上下文（工具执行线程 / 定时任务）回退 <code>com.easytrack.pm.config.xml.url.home-temp</code>（如 <code>https://&lt;ET域名&gt;/pm</code>）——因此 <code>home-temp</code> 需配置为用户浏览器可达的对外地址；不再单独配置 <code>ai.mcp.oauth.callback-base</code>。</p>
+<p>该路径已加入平台登录白名单（<code>GlobalInterceptor</code>），安全边界由一次性 state（10 分钟）保证。</p>
+<h3 id="104-token">10.4 token 存储</h3>
+<ul>
+<li>用户级 token：<code>{dataRoot}/mcp-oauth-tokens/{companyId}.json</code>，按 <code>serverName + userId</code> 存；</li>
+<li>内存 Caffeine 缓存，写操作只标脏，<strong>每 2 秒合并落盘</strong>（原子写），避免并发互覆盖；</li>
+<li>access token 过期前 60 秒自动用 refresh token 刷新；401 时强制刷新一次，失败转为重新授权引导。</li>
+</ul>
+<h3 id="105">10.5 已知限制</h3>
+<ol>
+<li><strong>后台拉工具列表</strong>：能力注册没有用户上下文，会回退用 <code>client_credentials</code> 拉 <code>tools/list</code>。这要求外部 AS 同时支持两种 grant；只支持 authorization_code 的服务器，工具在能力列表里不可见，用户也就无法触发授权。</li>
+<li><strong>卡片渲染</strong>：当前工具结果返回 <code>needAuthorization</code> + <code>authorizeUrl</code>，由 AI 转述引导；前端 <code>ai.chat.element.ts</code> 识别该标记并渲染"去授权"按钮尚未接入。</li>
+<li><strong>会话数</strong>：用户级授权的 MCP 会话按 <code>server:company:userId</code> 隔离，数量随授权用户增长，沿用现有 <code>reset</code> 清理。</li>
+</ol>
+          </div>
+
+          <nav class="docs-pager-nav" aria-label="上下篇">
+            <a class="docs-pager prev" href="mcp-full.html"><span>上一篇</span><strong>MCP 接入指南（完整版）</strong></a>
+            <a class="docs-pager next" href="cli.html"><span>下一篇</span><strong>CLI 接入指南</strong></a>
+          </nav>
+        </article>
+
+      <aside class="docs-toc" aria-label="本页目录">
+        <div class="docs-toc-title">本页目录</div>
+        <ul class="docs-toc-list"><li><a href="#1">1. 适用场景</a></li><li><a href="#2">2. 客户端配置</a></li><li><a href="#3">3. 完整交互流程</a></li><li><a href="#4">4. 端点契约</a><ul class="docs-toc-list"><li><a href="#41-rfc-9728">4.1 受保护资源元数据（RFC 9728）</a></li><li><a href="#42-rfc-8414">4.2 授权服务器元数据（RFC 8414）</a></li><li><a href="#43-rfc-7591">4.3 动态客户端注册（RFC 7591）</a></li><li><a href="#44">4.4 授权端点</a></li><li><a href="#45-token">4.5 Token 端点</a></li></ul></li><li><a href="#5">5. 服务端实现说明</a><ul class="docs-toc-list"><li><a href="#51">5.1 代码结构</a></li><li><a href="#52">5.2 认证分流</a></li><li><a href="#53-access-token">5.3 access token</a></li><li><a href="#54">5.4 密钥</a></li><li><a href="#55">5.5 存储与生命周期</a></li><li><a href="#56-pkce">5.6 PKCE</a></li><li><a href="#57-refresh-token">5.7 refresh token 轮换</a></li><li><a href="#58">5.8 安全措施汇总</a></li><li><a href="#59">5.9 页面渲染</a></li></ul></li><li><a href="#6">6. 运维配置</a><ul class="docs-toc-list"><li><a href="#61">6.1 前端回跳契约（可选）</a></li></ul></li><li><a href="#7">7. 限制与已知问题</a></li><li><a href="#8">8. 排障</a></li><li><a href="#9">9. 验收清单</a></li><li><a href="#10-et-mcp-oauth">10. ET 作为 MCP 客户端接入外部 OAuth 服务器</a><ul class="docs-toc-list"><li><a href="#101">10.1 两种授权类型</a></li><li><a href="#102">10.2 用户级授权的交互</a></li><li><a href="#103">10.3 回调地址</a></li><li><a href="#104-token">10.4 token 存储</a></li><li><a href="#105">10.5 已知限制</a></li></ul></li></ul>
+      </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="index.html">文档中心</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="docs.js?v=20261223c" defer></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>
