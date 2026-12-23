@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI 引擎接入文档 — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
-  <meta name="description" content="在企业平台中接入 AI 能力的接口清单、鉴权约定与 SSE 流式协议。">
+  <meta name="description" content="在企业平台中接入 AI 能力的接口清单、鉴权约定、SSE 流式协议与拦截器链机制。">
   <meta property="og:title" content="AI 引擎接入文档 — 文档中心 — 易趋灵犀 EasyTrack Mind">
-  <meta property="og:description" content="在企业平台中接入 AI 能力的接口清单、鉴权约定与 SSE 流式协议。">
+  <meta property="og:description" content="在企业平台中接入 AI 能力的接口清单、鉴权约定、SSE 流式协议与拦截器链机制。">
   <meta property="og:type" content="article">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=20261223f">
-  <link rel="stylesheet" href="pygments.css?v=20261223f">
-  <link rel="stylesheet" href="docs.css?v=20261223f">
+  <link rel="stylesheet" href="../styles.css?v=20261223g">
+  <link rel="stylesheet" href="pygments.css?v=20261223g">
+  <link rel="stylesheet" href="docs.css?v=20261223g">
 </head>
 <body class="docs-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -115,7 +115,7 @@
               <span class="docs-cat-pill">集成与 API</span>
             </div>
             <h1>AI 引擎接入文档</h1>
-            <p class="docs-article-desc">在企业平台中接入 AI 能力的接口清单、鉴权约定与 SSE 流式协议。</p>
+            <p class="docs-article-desc">在企业平台中接入 AI 能力的接口清单、鉴权约定、SSE 流式协议与拦截器链机制。</p>
             <div class="docs-article-actions">
               <button class="docs-menu-btn" type="button" id="docsMenuToggle" aria-controls="docsSidebar" aria-expanded="false">☰ 文档目录</button>
               <a class="docs-dl" href="src/ai-engine.md" download>下载 Markdown</a>
@@ -245,7 +245,7 @@
 <tbody>
 <tr>
 <td><strong>AiChatInterceptor 生命周期拦截器</strong></td>
-<td>洋葱栈模型（进入正序、退出逆序，嵌套资源自动收尾）：请求级 <code>onChatStart</code> / <code>onChatEnd</code>、轮次级 <code>onRoundStart</code> / <code>onRoundEnd</code>、发送前 <code>onBeforeRequestSend</code>、响应后 <code>onResponseReceived</code>、流式逐帧 <code>onDelta</code>、工具级 <code>onToolCall</code> / <code>onToolCallResult</code>、结果级 <code>beforeResultReturn</code>、取消级 <code>onCancel</code>。全链路<strong>可修改</strong>（改请求体 / 工具参数 / 工具结果 / 最终 answer·think），<code>@Component</code> 实现类自动注入所有 AI 请求，并支持运行时 <code>context.addInterceptor()</code> / <code>removeInterceptor()</code> 动态增删；内置 12 个实现（会话裁剪 / 上下文快照 / 长期记忆 / 结构化输出 / 自评价 / 文档捕获 / Excel·文件推送 / 智能体审计等）</td>
+<td>洋葱栈模型（进入正序、退出逆序，嵌套资源自动收尾）：请求级 <code>onChatStart</code> / <code>onChatEnd</code>、轮次级 <code>onRoundStart</code> / <code>onRoundEnd</code>、发送前 <code>onBeforeRequestSend</code>、响应与错误 <code>onResponseReceived</code> / <code>onResponseError</code> / <code>onRequestError</code>、模型切换 <code>onModelSwitch</code>、流式逐帧 <code>onDelta</code>、工具级 <code>onToolCall</code> / <code>onToolCallResult</code>、结果级 <code>beforeResultReturn</code>、取消级 <code>onCancel</code>。全链路<strong>可修改</strong>（改请求体 / 工具参数 / 工具结果 / 最终 answer·think），支持 Spring Bean 与 Java 插件两种注册方式，并可用 <code>context.addInterceptor()</code> / <code>removeInterceptor()</code> 在运行时动态增删；内置 40 余个实现（上下文注入 / 会话裁剪 / 上下文快照 / 长期记忆 / 结构化输出 / 自评价 / 防呆 / 指标与请求快照审计等），完整机制见下文「3. 引擎执行机制：拦截器链」</td>
 </tr>
 <tr>
 <td><strong>结构化输出</strong></td>
@@ -327,14 +327,255 @@
 <p>另含：文档与产出（Word / PDF / HTML / EPUB、Excel 报表、文件上传下载）、可靠性保障（请求重试 + 抖动退避 + 并发信号量、SSE 心跳、签名防重放、异步流式执行）、运维可观测（能力注册表在线热刷新 <code>refreshRegistry</code>、能力清单实时发现 <code>getApis</code>）。</p>
 </blockquote>
 <hr />
-<h2 id="3">3. 接入前提</h2>
+<h2 id="3-aichatinterceptor">3. 引擎执行机制：拦截器链（AiChatInterceptor）</h2>
+<p>引擎把一次 AI 对话的完整生命周期抽象为一条<strong>拦截器链</strong>。对话页、IM、MCP / A2A、定时任务、消息触发、子智能体、CLI 等入口最终都经过这条链；上下文注入、会话裁剪、上下文快照、长期记忆、结构化输出、防呆、指标与审计等内置能力本身也是以拦截器形式挂在链上的。接入方需要往引擎里加入自定义逻辑时，优先实现 <code>AiChatInterceptor</code>。</p>
+<h3 id="31">3.1 生命周期与执行顺序</h3>
+<p>接口所有方法均为 <code>default</code> 空实现，按需覆盖：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>方法</th>
+<th>触发时机</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>请求开始</td>
+<td><code>onChatStart(ctx)</code></td>
+<td>整个请求开始，尚未调用模型</td>
+<td>初始化资源、注入全局上下文、前置校验</td>
+</tr>
+<tr>
+<td>轮次开始</td>
+<td><code>onRoundStart(ctx, round)</code></td>
+<td>每轮模型调用开始</td>
+<td>修改本轮 <code>AiRequestInput</code>（messages / tools / 模型参数）、注入动态上下文</td>
+</tr>
+<tr>
+<td>发送前</td>
+<td><code>onBeforeRequestSend(ctx, url, body, headers)</code></td>
+<td>请求体构建完成、HTTP 发送前</td>
+<td>原地修改请求体 <code>body</code> 或请求头 <code>headers</code>（如非标准鉴权头）</td>
+</tr>
+<tr>
+<td>响应到达</td>
+<td><code>onResponseReceived(ctx, statusCode, costMs)</code></td>
+<td>收到 HTTP 响应头后、解析流之前</td>
+<td>状态码与耗时监控</td>
+</tr>
+<tr>
+<td>响应错误</td>
+<td><code>onResponseError(ctx, statusCode, errorBody)</code></td>
+<td>收到非 2xx 响应</td>
+<td>采集错误码与错误体、告警</td>
+</tr>
+<tr>
+<td>请求错误</td>
+<td><code>onRequestError(ctx, error)</code></td>
+<td>网络异常、超时、重试耗尽、流中断</td>
+<td>记录异常、告警</td>
+</tr>
+<tr>
+<td>模型切换</td>
+<td><code>onModelSwitch(ctx, phase)</code></td>
+<td>故障转移或轮末切换模型前</td>
+<td>结算原模型段落的用量与结局</td>
+</tr>
+<tr>
+<td>流式帧</td>
+<td><code>onDelta(ctx, content, reasoningContent, toolMap)</code></td>
+<td>每条 SSE delta 推送前（高频）</td>
+<td>改写正文 / 思考内容、干预工具调用累积</td>
+</tr>
+<tr>
+<td>工具调用前</td>
+<td><code>onToolCall(ctx, round, toolCalls)</code></td>
+<td>工具执行前</td>
+<td>修改工具参数、拦截敏感调用</td>
+</tr>
+<tr>
+<td>工具执行后</td>
+<td><code>onToolCallResult(ctx, round, toolCalls)</code></td>
+<td>工具执行后</td>
+<td>修改工具结果、失败重试、审计</td>
+</tr>
+<tr>
+<td>轮次结束</td>
+<td><code>onRoundEnd(ctx, round, hasToolCalls)</code></td>
+<td>每轮结束</td>
+<td>累计 token、提前终止</td>
+</tr>
+<tr>
+<td>结果返回前</td>
+<td><code>beforeResultReturn(ctx, answer, think)</code></td>
+<td>最终答案返回前</td>
+<td>改写最终答案 / 思考文本、触发重答</td>
+</tr>
+<tr>
+<td>取消</td>
+<td><code>onCancel(ctx)</code></td>
+<td>客户端断开连接</td>
+<td>清理中间状态</td>
+</tr>
+<tr>
+<td>请求结束</td>
+<td><code>onChatEnd(ctx, success)</code></td>
+<td>整个请求结束（正常与异常均触发一次）</td>
+<td>清理、上报</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>执行顺序（洋葱栈）</strong>：</p>
+<ul>
+<li>进入类阶段（<code>onChatStart</code> → <code>onRoundStart</code> → 发送 / 流式 / 工具各阶段）按 <code>@Order</code> 升序执行（值越小越先进入）；</li>
+<li>收尾类阶段（<code>onToolCallResult</code>、<code>onRoundEnd</code>、<code>beforeResultReturn</code>、<code>onCancel</code>、<code>onChatEnd</code>）按逆序执行，保证嵌套资源按打开的相反顺序收尾；</li>
+<li>一次请求可包含多轮（模型返回工具调用后进入下一轮），轮次级方法每轮都会触发；</li>
+<li>单个拦截器抛出的异常会被捕获并记录日志，不会中断主流程。</li>
+</ul>
+<h3 id="32">3.2 注册方式与生效范围</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spring Bean</td>
+<td>实现 <code>AiChatInterceptor</code> 并标注 <code>@Component</code>，启动时自动收集，作用于所有公司；<code>@Order</code> 控制顺序</td>
+</tr>
+<tr>
+<td>Java 插件</td>
+<td>实现同一接口，插件加载时自动注册，无需 <code>@Component</code>；<code>plugin.json</code> 指定 <code>companyID</code> 时只对该公司生效</td>
+</tr>
+</tbody>
+</table></div>
+<p>控制注解：</p>
+<ul>
+<li><strong><code>@Order(n)</code></strong>：控制拦截器在链中的顺序；</li>
+<li><strong><code>@MatchesToolInvocationSource</code></strong>：限定适用的调用来源（<code>INTERNAL</code> / <code>MCP</code> / <code>CLI</code> / <code>A2A</code> / <code>SCHEDULE</code> / <code>MESSAGE_ACTION</code> 等）。不标注时只在主流程 <code>INTERNAL</code> 生效，特殊来源需要显式声明；</li>
+<li><strong><code>@ObservabilityOnly</code></strong>：标记纯观测型拦截器（只读上下文、不修改发给模型的内容，如指标、请求快照、生命周期事件）。<code>useSimpleAdapter=true</code> 的简单链路（内部解析 / 摘要等）默认不装配常规拦截器，但会装配标注此注解的观测型拦截器，避免观测盲区。会改动 prompt / messages / 工具集的拦截器不可标注。</li>
+</ul>
+<p>其它约定：</p>
+<ul>
+<li>结果缓存回放（命中同 key 缓存答案）不走模型，也不跑拦截器链；</li>
+<li>运行时可通过 <code>ctx.addInterceptor(interceptor)</code> / <code>ctx.removeInterceptor(interceptor)</code> 动态增删，只对当前请求生效；动态加入的拦截器从后续轮次开始触发，已经结束的阶段不会补调；</li>
+<li>拦截器内注入系统提示统一使用 <code>SystemPromptUtil.inject(...)</code>，不要手工往 <code>messages</code> 里塞。</li>
+</ul>
+<p>最小示例：</p>
+<div class="codehilite"><pre><span></span><code><span class="nd">@Component</span>
+<span class="nd">@Order</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">AuditInterceptor</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">AiChatInterceptor</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onToolCall</span><span class="p">(</span><span class="n">AiChatContext</span><span class="w"> </span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">round</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ToolCallRequest</span><span class="o">&gt;</span><span class="w"> </span><span class="n">calls</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 工具执行前：记录或修改参数</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onChatEnd</span><span class="p">(</span><span class="n">AiChatContext</span><span class="w"> </span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">success</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 请求结束：清理、上报</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>更完整的自定义拦截器示例、<code>SystemPromptUtil</code> 用法与插件打包方式见 <a href="./plugin-guide.html">插件开发指南</a> 的「对话拦截器：AiChatInterceptor」。</p>
+<h3 id="33">3.3 与其它扩展点的区别</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>扩展点</th>
+<th>作用范围</th>
+<th>触发时机</th>
+<th>典型场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AiChatInterceptor</code></td>
+<td>一次 AI 对话请求的完整生命周期</td>
+<td>请求 / 轮次 / 模型调用 / 流式帧 / 工具 / 结果各阶段</td>
+<td>上下文注入、审计、防呆、改写模型输入输出</td>
+</tr>
+<tr>
+<td><code>ApiHook</code> / <code>StaticApiHook</code></td>
+<td>每次 AI 执行 API / 工具</td>
+<td>执行前 <code>preHandle</code>、执行后 <code>postHandle</code>、异常 <code>onError</code>、能力描述增强 <code>enhanceDetail</code></td>
+<td>参数校验、结果脱敏、短路、补充参数说明</td>
+</tr>
+<tr>
+<td><code>HttpRequestInterceptor</code></td>
+<td>所有出站 HTTP API 请求（平台 API 与外部 API）</td>
+<td>HTTP 请求发出前</td>
+<td>统一追加签名头、身份透传、修改 URL / 参数</td>
+</tr>
+<tr>
+<td>请求钩子（脚本 API 的 <code>hook</code> 节点）</td>
+<td><code>/api</code> 业务接口的 HTTP 请求</td>
+<td>业务请求前 / 响应写出前</td>
+<td>业务接口级前置校验与响应改写，与 AI 对话生命周期无关</td>
+</tr>
+<tr>
+<td>ChatEvent / Webhook</td>
+<td>引擎事件对外投递</td>
+<td>对话各阶段事件产生时</td>
+<td>外部系统订阅 <code>answer_delta</code> / <code>tool_call</code> / <code>request_start</code> 等事件</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="34">3.4 内置拦截器</h3>
+<p>引擎内置 40 余个拦截器实现（含 1 个惰性上下文基类 <code>LazyContextInterceptor</code>）。按职责可分为：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>主要内置实现</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上下文注入</td>
+<td><code>MemoryContextInterceptor</code>、<code>ReferenceContextInterceptor</code>、<code>ConstraintLedgerInterceptor</code>、<code>ModelSystemPromptInterceptor</code>、<code>HookPromptContextInterceptor</code>、<code>SkillContextInterceptor</code>、<code>AppContextInterceptor</code>、<code>BootstrapContextInterceptor</code>、<code>McpContextInterceptor</code>、<code>McpClientContextInterceptor</code>、<code>A2aClientContextInterceptor</code>、<code>DevFileContextInterceptor</code>、<code>CapabilityPackInterceptor</code>、<code>SubAgentInterceptor</code>、<code>UnattendedModeInterceptor</code>、<code>SessionTitlePromptInterceptor</code></td>
+<td>按需把记忆、用户 @ 引用、会话约束、模型系统提示词、技能 / 自举 API / App / MCP / A2A / 开发文件 / 能力包等上下文注入本轮请求</td>
+</tr>
+<tr>
+<td>会话治理</td>
+<td><code>ConversationPruneInterceptor</code>、<code>ContextSnapshotInterceptor</code>、<code>SessionRoleGuardInterceptor</code>、<code>SupplementDeliveryInterceptor</code>、<code>PendingSubAgentWaitInterceptor</code>、<code>PersonalLicenseGuardInterceptor</code></td>
+<td>长会话裁剪与后台摘要、上下文快照恢复与保存、会话角色护栏、执行中补充输入与后台子 Agent 消息交付、个人版授权闸门</td>
+</tr>
+<tr>
+<td>质量与防呆</td>
+<td><code>EvaluationInterceptor</code>、<code>LoopGuardInterceptor</code>、<code>ExecuteGuardInterceptor</code>、<code>ToolFailureGuidanceInterceptor</code>、<code>LargeArgumentReminderInterceptor</code>、<code>ExecutionBudgetInterceptor</code>、<code>ThinkingBudgetInterceptor</code>、<code>VarRefInterceptor</code>、<code>StructuredOutputInterceptor</code>、<code>CapabilityBlacklistInterceptor</code></td>
+<td>自评价与自动重答、死循环熔断、执行防呆、工具失败纠偏、大参数提醒与引用注册、执行 / 思考预算收敛、结构化输出、能力黑名单</td>
+</tr>
+<tr>
+<td>输出与交付</td>
+<td><code>ExcelDownloadInterceptor</code>、<code>FileDownloadInterceptor</code>、<code>LinkBaseUrlInterceptor</code>、<code>SubAgentTraceInterceptor</code>、<code>AiResultCacheInterceptor</code>、<code>AsyncTaskNoticeInterceptor</code>、<code>AsyncTaskResultNotifyInterceptor</code></td>
+<td>文件 / Excel 自动下载、相对链接补全、子 Agent 过程回流、结果缓存写入、异步任务完成通知</td>
+</tr>
+<tr>
+<td>模型与可观测</td>
+<td><code>ModelCustomHeaderInterceptor</code>、<code>AiMetricInterceptor</code>、<code>RequestSnapshotInterceptor</code>、<code>ChatLifecycleEventInterceptor</code>、<code>CacheHitLogInterceptor</code>、<code>AgentExecLogInterceptor</code></td>
+<td>模型请求自定义头、运行指标埋点、请求快照、生命周期事件发射、缓存命中日志、智能体执行日志</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>内置实现随版本演进，以上为当前版本的主要实现；具体以运行版本的 <code>AiChatInterceptor</code> 实现类为准。</p>
+</blockquote>
+<hr />
+<h2 id="4">4. 接入前提</h2>
 <ol>
 <li><strong>用户登录</strong>：所有接口均需在<strong>已登录</strong>状态下调用，服务端会校验当前用户是否已登录，未登录返回 401。</li>
-<li><strong>请求头签名</strong>（必选）：AI 对话接口必须携带 <code>content-digest</code>（及 <code>content-date</code>）请求头，服务端<strong>强制校验</strong>，缺失或校验失败将拒绝请求，详见 <a href="#52-请求签名校验sha">5.2 请求签名校验</a>。</li>
+<li><strong>请求头签名</strong>（必选）：AI 对话接口必须携带 <code>content-digest</code>（及 <code>content-date</code>）请求头，服务端<strong>强制校验</strong>，缺失或校验失败将拒绝请求，详见 <a href="#62-请求签名校验sha">6.2 请求签名校验</a>。</li>
 <li><strong>模型配置</strong>：需在系统后台「智能体」模块中已配置可用的 AI Provider（模型网关），接入方通过 <code>provider</code> + <code>model</code> 字段指定。</li>
 </ol>
 <hr />
-<h2 id="4">4. 接口总览</h2>
+<h2 id="5">5. 接口总览</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -393,10 +634,10 @@
 <p>注：接口 6（addFiles）依赖系统 Wiki/知识库组件。</p>
 </blockquote>
 <hr />
-<h2 id="5">5. 通用约定</h2>
-<h3 id="51">5.1 登录鉴权</h3>
+<h2 id="6">6. 通用约定</h2>
+<h3 id="61">6.1 登录鉴权</h3>
 <p>接口通过会话上下文获取当前用户，无需在 body 中传用户信息。若未登录，接口返回 <strong>401</strong>（前端收到 401 后通常弹出登录框）。</p>
-<h3 id="52-sha">5.2 请求签名校验（sha）</h3>
+<h3 id="62-sha">6.2 请求签名校验（sha）</h3>
 <p><code>AiChatController</code> 在 <code>chat/completions</code>、<code>chatClean</code>、<code>chat/startTip</code> 中调用 <code>AiRequestShaCheckUtil.checkShaInput(param)</code> 进行签名校验，用于<strong>防篡改与防重放</strong>。</p>
 <p><strong>签名计算方式</strong>：</p>
 <div class="codehilite"><pre><span></span><code>dateString  = 当前时间 UTC 字符串（GMT 格式）
@@ -428,14 +669,14 @@ content-digest = SHA1_hex(raw)            // SHA-1 十六进制字符串
 <p>⚠️ <strong>必选校验（对接规范）</strong>：新接入方<strong>必须</strong>携带 <code>content-digest</code> 与 <code>content-date</code> 签名头；签名不匹配、或 <code>content-date</code> 时间与服务器差超过 30 分钟，请求将被拒绝。接入方必须保证请求体与签名 raw 串完全一致（字段顺序影响 SHA-1 结果）。</p>
 <p>💡 <strong>无兼容放行</strong>：对话接口强制校验签名，缺少 <code>content-date</code> 或 <code>content-digest</code>、签名不匹配、时间超限一律拒绝（返回「非法请求！」或「页面参数被非法篡改！」）。</p>
 </blockquote>
-<h3 id="53-sse-sse-client-id">5.3 SSE 会话标识 <code>sse-client-id</code></h3>
+<h3 id="63-sse-sse-client-id">6.3 SSE 会话标识 <code>sse-client-id</code></h3>
 <p><code>chat/completions</code> 支持请求头 <code>sse-client-id</code> 标识客户端会话：</p>
 <ul>
 <li>前端首次发起时生成一个 UUID 并复用于后续所有请求（用于定位/续接同一会话）；</li>
 <li>若未传，服务端自动生成一个 UUID；</li>
 <li>服务端在响应中会通过该标识关联上下文（见 <code>AiChatContext.bindRequestResponse</code>）。</li>
 </ul>
-<h3 id="54">5.4 响应内容类型</h3>
+<h3 id="64">6.4 响应内容类型</h3>
 <p>流式接口响应头：</p>
 <div class="codehilite"><pre><span></span><code>Content-Type: text/event-stream;charset=UTF-8
 Cache-Control: no-cache
@@ -445,13 +686,13 @@ X-Accel-Buffering: no
 
 <p><code>X-Accel-Buffering: no</code> 用于避免 Nginx 等反向代理缓冲导致流式不实时。</p>
 <hr />
-<h2 id="6-ai">6. 核心接口：AI 流式对话</h2>
-<h3 id="61">6.1 接口定义</h3>
+<h2 id="7-ai">7. 核心接口：AI 流式对话</h2>
+<h3 id="71">7.1 接口定义</h3>
 <div class="codehilite"><pre><span></span><code>POST /api/ai/chatController/chat/completions
 Content-Type: application/json
 </code></pre></div>
 
-<h3 id="62-airequestparam">6.2 请求体：<code>AiRequestParam</code></h3>
+<h3 id="72-airequestparam">7.2 请求体：<code>AiRequestParam</code></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -597,7 +838,7 @@ Content-Type: application/json
 <blockquote>
 <p>说明：示例保留引擎真实请求形态（<code>provider</code> 网关 + <code>reasoning_content</code> 思考过程 + 多轮 <code>tool_calls</code>/<code>tool</code> 闭环），已对网关地址、内部接口与业务数据做占位脱敏。</p>
 </blockquote>
-<h3 id="63-sse">6.3 SSE 流式响应协议</h3>
+<h3 id="73-sse">7.3 SSE 流式响应协议</h3>
 <p>每个 SSE 消息的 <code>data</code> 为一段 JSON，结构为统一帧 <code>ChatSseFrame</code>：</p>
 <div class="codehilite"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;事件类型&gt;"</span><span class="p">,</span><span class="w"> </span><span class="nt">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;事件数据&gt;"</span><span class="p">,</span><span class="w"> </span><span class="nt">"flag"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AiResponse"</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
@@ -627,7 +868,7 @@ Content-Type: application/json
 <blockquote>
 <p>前端务必校验 <code>flag === "AiResponse"</code> 后再处理，避免误消费其他来源的推送。</p>
 </blockquote>
-<h3 id="64-sseframetype">6.4 事件帧说明（<code>SseFrameType</code>）</h3>
+<h3 id="74-sseframetype">7.4 事件帧说明（<code>SseFrameType</code>）</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -702,7 +943,7 @@ Content-Type: application/json
 <blockquote>
 <p>协议细节：<code>server_error</code>、<code>error_over_times</code> 通过 <code>SseEmitter.event().name("error").data(frame)</code> 推送，即收到 <code>event: error</code>；其余事件以普通 <code>data</code> 推送。引擎内部每 30 秒发送心跳注释行（<code>: keep-alive</code>）保持长连接。</p>
 </blockquote>
-<h3 id="65-curl">6.5 完整接入示例（curl）</h3>
+<h3 id="75-curl">7.5 完整接入示例（curl）</h3>
 <div class="codehilite"><pre><span></span><code>curl<span class="w"> </span>-N<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s1">'http://&lt;host&gt;:8081/api/ai/chatController/chat/completions'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s1">'Cookie: &lt;登录态 Cookie&gt;'</span><span class="w"> </span><span class="se">\</span>
@@ -719,7 +960,7 @@ Content-Type: application/json
 <span class="s1">  }'</span>
 </code></pre></div>
 
-<h3 id="66-post-sse">6.6 完整接入示例（前端：POST + SSE）</h3>
+<h3 id="76-post-sse">7.6 完整接入示例（前端：POST + SSE）</h3>
 <blockquote>
 <p>⚠️ 浏览器原生 <code>EventSource</code> 仅支持 GET，引擎接口为 POST，因此前端需使用 <strong>fetch + ReadableStream</strong> 或现成的 <code>fetchEventSource</code>（<code>@microsoft/fetch-event-source</code>）库。以下为系统前端 <code>src/service/openai/chat.ai.service.ts</code> 的真实接入方式。</p>
 </blockquote>
@@ -783,7 +1024,7 @@ Content-Type: application/json
 <span class="p">});</span>
 </code></pre></div>
 
-<h3 id="67-java">6.7 服务端 Java 接入（复用引擎）</h3>
+<h3 id="77-java">7.7 服务端 Java 接入（复用引擎）</h3>
 <p>引擎内部也可被其他服务端模块直接调用：</p>
 <div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">com.easytrack.ai.agent.chatClient.chat.ETOpenAiChatClient</span><span class="p">;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">com.easytrack.ai.agent.chatClient.model.vo.AiChatConfig</span><span class="p">;</span>
@@ -851,14 +1092,14 @@ Content-Type: application/json
 </tbody>
 </table></div>
 <hr />
-<h2 id="7-chatclean">7. 精简对话接口 chatClean</h2>
+<h2 id="8-chatclean">8. 精简对话接口 chatClean</h2>
 <p>与 <code>chat/completions</code> 同构，但引擎以 <strong>clean 模式</strong> 执行：</p>
 <div class="codehilite"><pre><span></span><code>POST /api/ai/chatController/chatClean
 </code></pre></div>
 
 <p>差异点：请求内部以 <code>skipSystemPrompt=true</code> + <code>useSimpleAdapter=true</code> 构建 <code>AiChatConfig</code>，即 <strong>不注入引擎系统提示词、采用简化适配器</strong>。适合纯文本对话、无需系统能力的场景，响应仍为 SSE 流。</p>
 <hr />
-<h2 id="8-chatstarttip">8. 启动欢迎语 chat/startTip</h2>
+<h2 id="9-chatstarttip">9. 启动欢迎语 chat/startTip</h2>
 <p>同步接口，返回一段 AI 自我介绍欢迎语（≤150 字），用于前端对话框初始化展示：</p>
 <div class="codehilite"><pre><span></span><code>POST /api/ai/chatController/chat/startTip
 Content-Type: application/json
@@ -874,8 +1115,8 @@ Content-Type: application/json
 
 <p>服务端会强制注入"作为企业级智能业务助理介绍自己"的系统指令，并设置 <code>noContextSnapshotStore=true</code>（不保存快照）。响应为 <code>BaseMvcResult&lt;String&gt;</code>，<code>data</code> 为欢迎语文本。</p>
 <hr />
-<h2 id="9">9. 能力发现与刷新</h2>
-<h3 id="91-getapis-ai">9.1 getApis：获取全部 AI 能力定义</h3>
+<h2 id="10">10. 能力发现与刷新</h2>
+<h3 id="101-getapis-ai">10.1 getApis：获取全部 AI 能力定义</h3>
 <div class="codehilite"><pre><span></span><code>POST /api/ai/chatController/getApis
 </code></pre></div>
 
@@ -887,7 +1128,7 @@ Content-Type: application/json
 <blockquote>
 <p>引擎内部采用<strong>三层能力架构</strong>：<code>search</code>（海选匹配）→ <code>get_api_detail</code>（精选取参）→ <code>execute_api_request</code>（执行）。AI 在对话中通过这组工具自主完成"理解需求 → 找 API → 取参数 → 执行"。</p>
 </blockquote>
-<h3 id="92-refreshregistry">9.2 refreshRegistry：手动刷新注册表</h3>
+<h3 id="102-refreshregistry">10.2 refreshRegistry：手动刷新注册表</h3>
 <div class="codehilite"><pre><span></span><code>POST /api/ai/chatController/refreshRegistry
 </code></pre></div>
 
@@ -900,8 +1141,8 @@ Content-Type: application/json
 <p>开发/运维场景使用：新增 <code>@Tool</code> 或 <code>@AiApiFunction</code> 能力后，服务端可通过该接口在线感知，无需重启。</p>
 </blockquote>
 <hr />
-<h2 id="10">10. 文件接口</h2>
-<h3 id="101-addfiles-ai">10.1 addFiles：上传 AI 附件</h3>
+<h2 id="11">11. 文件接口</h2>
+<h3 id="111-addfiles-ai">11.1 addFiles：上传 AI 附件</h3>
 <div class="codehilite"><pre><span></span><code>POST /api/ai/chatController/addFiles
 Content-Type: multipart/form-data
 </code></pre></div>
@@ -911,7 +1152,7 @@ Content-Type: multipart/form-data
 <li>流程：校验后缀（<code>AttachUtils.checkFileSuffix</code>）→ 写入 Wiki 知识库（空间类型 <code>ai_file</code>）→ 返回文件 ID 列表；</li>
 <li>返回：<code>BaseMvcResult&lt;List&lt;Integer&gt;&gt;</code>，<code>data</code> 为新建文档 ID 数组（作为附件引用）。</li>
 </ul>
-<h3 id="102-download-ai">10.2 download：下载 AI 工具生成的文件</h3>
+<h3 id="112-download-ai">11.2 download：下载 AI 工具生成的文件</h3>
 <div class="codehilite"><pre><span></span><code>GET /api/ai/chatController/download?fileId=xxx
 </code></pre></div>
 
@@ -920,7 +1161,7 @@ Content-Type: multipart/form-data
 <li>支持 Range 断点下载（<code>RangeDownFileUtil.normalDownFile</code>），按文件后缀设置 <code>Content-Type</code>。</li>
 </ul>
 <hr />
-<h2 id="11">11. 接入注意事项</h2>
+<h2 id="12">12. 接入注意事项</h2>
 <ol>
 <li><strong>流式连接保活</strong>：接口每 30 秒发送 <code>: keep-alive</code> 心跳注释，代理层（Cloudflare/Nginx）需避免在 100 秒内掐断空闲连接；反向代理需透传 <code>X-Accel-Buffering: no</code> 或等价关闭缓冲。</li>
 <li><strong>结束标识</strong>：SSE 中 <code>[DONE]</code> / <code>NONE</code> 表示对话结束，客户端需据此结束累积。</li>
@@ -943,7 +1184,7 @@ Content-Type: multipart/form-data
 
       <aside class="docs-toc" aria-label="本页目录">
         <div class="docs-toc-title">本页目录</div>
-        <ul class="docs-toc-list"><li><a href="#1">1. 概述</a></li><li><a href="#2">2. 引擎特征与亮点</a><ul class="docs-toc-list"><li><a href="#21">2.1 对话与流式</a></li><li><a href="#22">2.2 能力与工具体系</a></li><li><a href="#23">2.3 执行引擎</a></li><li><a href="#24">2.4 记忆与上下文</a></li><li><a href="#25">2.5 平台集成与生态</a></li></ul></li><li><a href="#3">3. 接入前提</a></li><li><a href="#4">4. 接口总览</a></li><li><a href="#5">5. 通用约定</a><ul class="docs-toc-list"><li><a href="#51">5.1 登录鉴权</a></li><li><a href="#52-sha">5.2 请求签名校验（sha）</a></li><li><a href="#53-sse-sse-client-id">5.3 SSE 会话标识 sse-client-id</a></li><li><a href="#54">5.4 响应内容类型</a></li></ul></li><li><a href="#6-ai">6. 核心接口：AI 流式对话</a><ul class="docs-toc-list"><li><a href="#61">6.1 接口定义</a></li><li><a href="#62-airequestparam">6.2 请求体：AiRequestParam</a></li><li><a href="#63-sse">6.3 SSE 流式响应协议</a></li><li><a href="#64-sseframetype">6.4 事件帧说明（SseFrameType）</a></li><li><a href="#65-curl">6.5 完整接入示例（curl）</a></li><li><a href="#66-post-sse">6.6 完整接入示例（前端：POST + SSE）</a></li><li><a href="#67-java">6.7 服务端 Java 接入（复用引擎）</a></li></ul></li><li><a href="#7-chatclean">7. 精简对话接口 chatClean</a></li><li><a href="#8-chatstarttip">8. 启动欢迎语 chat/startTip</a></li><li><a href="#9">9. 能力发现与刷新</a><ul class="docs-toc-list"><li><a href="#91-getapis-ai">9.1 getApis：获取全部 AI 能力定义</a></li><li><a href="#92-refreshregistry">9.2 refreshRegistry：手动刷新注册表</a></li></ul></li><li><a href="#10">10. 文件接口</a><ul class="docs-toc-list"><li><a href="#101-addfiles-ai">10.1 addFiles：上传 AI 附件</a></li><li><a href="#102-download-ai">10.2 download：下载 AI 工具生成的文件</a></li></ul></li><li><a href="#11">11. 接入注意事项</a></li></ul>
+        <ul class="docs-toc-list"><li><a href="#1">1. 概述</a></li><li><a href="#2">2. 引擎特征与亮点</a><ul class="docs-toc-list"><li><a href="#21">2.1 对话与流式</a></li><li><a href="#22">2.2 能力与工具体系</a></li><li><a href="#23">2.3 执行引擎</a></li><li><a href="#24">2.4 记忆与上下文</a></li><li><a href="#25">2.5 平台集成与生态</a></li></ul></li><li><a href="#3-aichatinterceptor">3. 引擎执行机制：拦截器链（AiChatInterceptor）</a><ul class="docs-toc-list"><li><a href="#31">3.1 生命周期与执行顺序</a></li><li><a href="#32">3.2 注册方式与生效范围</a></li><li><a href="#33">3.3 与其它扩展点的区别</a></li><li><a href="#34">3.4 内置拦截器</a></li></ul></li><li><a href="#4">4. 接入前提</a></li><li><a href="#5">5. 接口总览</a></li><li><a href="#6">6. 通用约定</a><ul class="docs-toc-list"><li><a href="#61">6.1 登录鉴权</a></li><li><a href="#62-sha">6.2 请求签名校验（sha）</a></li><li><a href="#63-sse-sse-client-id">6.3 SSE 会话标识 sse-client-id</a></li><li><a href="#64">6.4 响应内容类型</a></li></ul></li><li><a href="#7-ai">7. 核心接口：AI 流式对话</a><ul class="docs-toc-list"><li><a href="#71">7.1 接口定义</a></li><li><a href="#72-airequestparam">7.2 请求体：AiRequestParam</a></li><li><a href="#73-sse">7.3 SSE 流式响应协议</a></li><li><a href="#74-sseframetype">7.4 事件帧说明（SseFrameType）</a></li><li><a href="#75-curl">7.5 完整接入示例（curl）</a></li><li><a href="#76-post-sse">7.6 完整接入示例（前端：POST + SSE）</a></li><li><a href="#77-java">7.7 服务端 Java 接入（复用引擎）</a></li></ul></li><li><a href="#8-chatclean">8. 精简对话接口 chatClean</a></li><li><a href="#9-chatstarttip">9. 启动欢迎语 chat/startTip</a></li><li><a href="#10">10. 能力发现与刷新</a><ul class="docs-toc-list"><li><a href="#101-getapis-ai">10.1 getApis：获取全部 AI 能力定义</a></li><li><a href="#102-refreshregistry">10.2 refreshRegistry：手动刷新注册表</a></li></ul></li><li><a href="#11">11. 文件接口</a><ul class="docs-toc-list"><li><a href="#111-addfiles-ai">11.1 addFiles：上传 AI 附件</a></li><li><a href="#112-download-ai">11.2 download：下载 AI 工具生成的文件</a></li></ul></li><li><a href="#12">12. 接入注意事项</a></li></ul>
       </aside>
       </div>
     </div>
@@ -996,7 +1237,7 @@ Content-Type: multipart/form-data
     </div>
   </footer>
 
-  <script src="docs.js?v=20261223f" defer></script>
+  <script src="docs.js?v=20261223g" defer></script>
   <script src="../app.js" defer></script>
 </body>
 </html>
