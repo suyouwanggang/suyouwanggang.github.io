@@ -160,7 +160,7 @@
 <ol>
 <li>选对应形态的模板，复制到现场 <code>homedir/config/config.yml</code> 合并（同名键覆盖）；</li>
 <li>替换所有 <code>&lt;...&gt;</code> 占位符；<strong>不要把真实密钥/内网地址提交到仓库</strong>；</li>
-<li>多节点要求除 <code>ai.config.server-url</code>（可按节点填服务端本机可达的地址，内网/回环优先，或统一填服务端可稳定访问的入口）外配置一致 + 网关按登录用户做会话粘性（工作区仍是节点本地）；</li>
+<li>多节点要求除 <code>ai.config.server-url</code>（可按节点填服务端本机可达的地址，内网/回环优先，或统一填服务端可稳定访问的入口）外配置一致；仅无 Redis 的 <code>shared-disk.yml</code> 需要网关按登录用户做会话粘性，含 Redis 的模板网关无需粘性；</li>
 <li>改完重启（数值类配置启动绑定）；</li>
 <li>按手册「上线验证」逐项验证。</li>
 </ol>
