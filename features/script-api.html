@@ -83,16 +83,28 @@
       <div class="container feature-layout">
         <article class="feature-main">
           
-      <figure class="shot-card">
+      <figure class="shot-card shot-carousel" data-shot-carousel tabindex="0" aria-label="特性截图轮播">
         <div class="shot-window">
           <div class="shot-bar" aria-hidden="true">
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            <span class="shot-url">127.0.0.1:8000/pm/</span>
-            <span class="shot-tag">真实界面</span>
+            <span class="shot-url" data-shot-url>灵犀 · 管理后台 / 脚本 API</span>
+            <span class="shot-tag" data-shot-tag>真实界面</span>
+            <span class="shot-count" data-shot-count aria-hidden="true">1 / 3</span>
           </div>
-          <img src="../assets/screens/scripts.webp" width="1440" height="900" alt="易趋灵犀脚本页：列出抓取网页正文、本地语音合成、网页拍摄三个脚本 API" loading="eager">
+          <div class="shot-viewport">
+            <div class="shot-slide is-active" data-shot-slide data-url="灵犀 · 管理后台 / 脚本 API" data-tag="真实界面" data-title="脚本 API 文件页" data-caption="脚本 API 以文件形式管理脚本代码，右侧 AI 助手给出能力简介与擅长方向，还能直接提出修改建议。"><img src="../assets/screens/script-files.webp" width="1440" height="900" alt="脚本 API「WBS计划分析与报告」文件页：main.py 与 wbs_ 开头脚本，右侧 AI 助手显示能力简介与擅长做什么" loading="eager" decoding="async"></div>
+            <div class="shot-slide" data-shot-slide data-url="灵犀 · 管理后台 / 脚本 API" data-tag="真实界面" data-title="脚本 API 属性" data-caption="每个脚本 API 都有名称、编码、描述与补充说明，作为参与能力检索的依据。"><img src="../assets/screens/script-detail.webp" width="1440" height="900" alt="脚本 API「WBS计划分析与报告」属性页：名称、编码、描述、补充说明，右侧 AI 助手提供改脚本建议" loading="lazy" decoding="async"></div>
+            <div class="shot-slide" data-shot-slide data-url="灵犀 · 管理后台 / 脚本 API" data-tag="真实界面" data-title="脚本 API 接入指南" data-caption="接入指南说明脚本 API 的定位：存在于系统中的脚本能力，由 AI 编排生成并经管理员确认发布，与系统 API、自定义 API、本地工具、Skill 各司其职。"><img src="../assets/screens/script-guide.webp" width="1440" height="900" alt="脚本 API 接入指南抽屉：脚本 API 定位表、创建与修改方式说明" loading="lazy" decoding="async"></div>
+          </div>
+            <button class="shot-arrow prev" type="button" data-shot-prev aria-label="上一张"><span aria-hidden="true">‹</span></button>
+            <button class="shot-arrow next" type="button" data-shot-next aria-label="下一张"><span aria-hidden="true">›</span></button>
         </div>
-        <figcaption><strong>脚本页</strong><span>全新实例内置 3 个脚本型 API：抓取网页正文、本地语音合成与网页拍摄，均带功能说明和参数定义。</span></figcaption>
+        <figcaption data-shot-caption><strong>脚本 API 文件页</strong><span>脚本 API 以文件形式管理脚本代码，右侧 AI 助手给出能力简介与擅长方向，还能直接提出修改建议。</span></figcaption>
+        <div class="shot-thumbs" role="group" aria-label="截图缩略图">
+            <button class="shot-thumb is-active" type="button" data-shot-index="0" aria-label="查看第 1 张：脚本 API 文件页" aria-current="true"><img src="../assets/screens/script-files.webp" alt="" loading="lazy" decoding="async"></button>
+            <button class="shot-thumb" type="button" data-shot-index="1" aria-label="查看第 2 张：脚本 API 属性"><img src="../assets/screens/script-detail.webp" alt="" loading="lazy" decoding="async"></button>
+            <button class="shot-thumb" type="button" data-shot-index="2" aria-label="查看第 3 张：脚本 API 接入指南"><img src="../assets/screens/script-guide.webp" alt="" loading="lazy" decoding="async"></button>
+        </div>
       </figure>
     
           <div class="doc" id="doc">
@@ -189,6 +201,70 @@
       <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
     </div>
   </footer>
+
+  
+  <script>
+  (function () {
+    var root = document.querySelector("[data-shot-carousel]");
+    if (!root || !root.classList.contains("shot-carousel")) return;
+    var slides = Array.prototype.slice.call(root.querySelectorAll("[data-shot-slide]"));
+    var thumbs = Array.prototype.slice.call(root.querySelectorAll(".shot-thumb"));
+    var urlEl = root.querySelector("[data-shot-url]");
+    var tagEl = root.querySelector("[data-shot-tag]");
+    var countEl = root.querySelector("[data-shot-count]");
+    var capEl = root.querySelector("[data-shot-caption]");
+    var prev = root.querySelector("[data-shot-prev]");
+    var next = root.querySelector("[data-shot-next]");
+    var viewport = root.querySelector(".shot-viewport");
+    var cur = 0;
+    function show(n) {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle("is-active", i === cur); });
+      thumbs.forEach(function (t, i) {
+        var on = i === cur;
+        t.classList.toggle("is-active", on);
+        if (on) { t.setAttribute("aria-current", "true"); } else { t.removeAttribute("aria-current"); }
+      });
+      var s = slides[cur];
+      if (urlEl) urlEl.textContent = s.getAttribute("data-url") || "";
+      if (tagEl) tagEl.textContent = s.getAttribute("data-tag") || "";
+      if (countEl) countEl.textContent = (cur + 1) + " / " + slides.length;
+      if (capEl) {
+        capEl.textContent = "";
+        var st = document.createElement("strong");
+        st.textContent = s.getAttribute("data-title") || "";
+        var sp = document.createElement("span");
+        sp.textContent = s.getAttribute("data-caption") || "";
+        capEl.appendChild(st);
+        capEl.appendChild(sp);
+      }
+    }
+    if (prev) prev.addEventListener("click", function () { show(cur - 1); });
+    if (next) next.addEventListener("click", function () { show(cur + 1); });
+    thumbs.forEach(function (t) {
+      t.addEventListener("click", function () { show(Number(t.getAttribute("data-shot-index"))); });
+    });
+    root.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+    });
+    var sx = null, sy = null;
+    if (viewport) {
+      viewport.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      }, { passive: true });
+      viewport.addEventListener("touchend", function (e) {
+        if (sx === null) return;
+        var dx = e.changedTouches[0].clientX - sx;
+        var dy = e.changedTouches[0].clientY - sy;
+        sx = null; sy = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    }
+  })();
+  </script>
 
   <script src="../app.js" defer></script>
 </body>
