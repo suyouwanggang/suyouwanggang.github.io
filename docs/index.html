@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文档中心 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="易趋灵犀与 et-ai 引擎文档中心：快速上手、模型接入、插件开发、集成与 API、部署实施。">
+  <meta property="og:title" content="文档中心 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="易趋灵犀与 et-ai 引擎文档中心：快速上手、模型接入、插件开发、集成与 API、部署实施。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+  <link rel="stylesheet" href="pygments.css?v=20261223c">
+  <link rel="stylesheet" href="docs.css?v=20261223c">
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="index.html" class="active" aria-current="page">文档</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="docs-hero">
+      <div class="container docs-container">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="../index.html">首页</a><span aria-hidden="true">/</span><span>文档中心</span>
+        </nav>
+        <p class="eyebrow">DOCUMENTATION</p>
+        <h1>文档中心</h1>
+        <p class="docs-lead">快速上手、模型接入、插件开发、集成 API 与部署实施，按主题整理的易趋灵犀与 et-ai 引擎文档。</p>
+        <div class="docs-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          <input type="search" id="docsFilter" placeholder="搜索文档，例如：模型接入、插件、MCP、OAuth、Docker" aria-label="搜索文档" autocomplete="off">
+        </div>
+        <p class="docs-stats">20 篇文档 · 4 个分类</p>
+      </div>
+    </section>
+
+    <section class="docs-body">
+      <div class="container docs-container">
+        <p class="docs-empty" id="docsEmpty" hidden>没有找到匹配的文档，换个关键词试试。</p>
+      <section class="docs-cat" id="cat-start" data-docs-cat>
+        <div class="docs-cat-head">
+          <h2>快速上手</h2>
+          <p>下载启动易趋灵犀，接入自己的模型。</p>
+        </div>
+        <div class="docs-grid">
+          <a class="doc-card" href="quick-start.html" data-search="快速开始 下载安装易趋灵犀，完成首次启动、登录与模型接入。 下载 安装 启动 登录 run.bat run.sh 快速开始 入门 快速上手">
+            <div class="doc-card-meta"><span class="doc-badge ed-standalone">独立版</span></div>
+            <h3>快速开始</h3>
+            <p>下载安装易趋灵犀，完成首次启动、登录与模型接入。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="doc-card" href="model-config.html" data-search="模型接入 自备 api key 接入自有或第三方模型：字段说明、接入步骤与测试验证。 byok api key 模型 接口地址 模型代码 baseurl 上下文窗口 chat_completions responses anthropic 快速上手">
+            <div class="doc-card-meta"><span class="doc-badge ed-standalone">独立版</span></div>
+            <h3>模型接入</h3>
+            <p>自备 API Key 接入自有或第三方模型：字段说明、接入步骤与测试验证。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+      <section class="docs-cat" id="cat-dev" data-docs-cat>
+        <div class="docs-cat-head">
+          <h2>扩展开发</h2>
+          <p>用插件扩展工具、拦截器与 API 钩子，含三种运行时的完整示例。</p>
+        </div>
+        <div class="docs-grid">
+          <a class="doc-card" href="plugin-guide.html" data-search="插件开发指南 用一个目录加 plugin.json 扩展工具、拦截器与 api 钩子，支持 python、node、java 三种运行时。 插件 plugin plugin.json 工具 拦截器 hook et_api 扩展 python node java 扩展开发">
+            <div class="doc-card-meta"><span class="doc-badge ed-both">独立版 / 企业版</span></div>
+            <h3>插件开发指南</h3>
+            <p>用一个目录加 plugin.json 扩展工具、拦截器与 API 钩子，支持 Python、Node、Java 三种运行时。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="doc-card" href="plugin-python.html" data-search="python 插件示例 python 运行时全部扩展点的示例插件：工具、确认、管理员限定、api 钩子与 et_api。 插件 python 示例 plugin python hooks requireconfirm requireadmin 扩展开发">
+            <div class="doc-card-meta"><span class="doc-badge ed-both">独立版 / 企业版</span></div>
+            <h3>Python 插件示例</h3>
+            <p>Python 运行时全部扩展点的示例插件：工具、确认、管理员限定、API 钩子与 et_api。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="doc-card" href="plugin-node.html" data-search="node 插件示例 node 运行时示例插件：多个工具、敏感操作确认、管理员限定与 api 钩子。 插件 node 示例 plugin node js hooks requireconfirm requireadmin 扩展开发">
+            <div class="doc-card-meta"><span class="doc-badge ed-both">独立版 / 企业版</span></div>
+            <h3>Node 插件示例</h3>
+            <p>Node 运行时示例插件：多个工具、敏感操作确认、管理员限定与 API 钩子。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="doc-card" href="plugin-java.html" data-search="java 插件示例 java 运行时示例插件：maven 工程结构与引擎类依赖说明。 插件 java 示例 plugin maven jar 引擎 依赖 扩展开发">
+            <div class="doc-card-meta"><span class="doc-badge ed-both">独立版 / 企业版</span></div>
+            <h3>Java 插件示例</h3>
+            <p>Java 运行时示例插件：Maven 工程结构与引擎类依赖说明。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+      <section class="docs-cat" id="cat-integration" data-docs-cat>
+        <div class="docs-cat-head">
+          <h2>集成与 API</h2>
+          <p>MCP、CLI、事件订阅、自定义 API 与 AI 引擎接口。</p>
+        </div>
+        <div class="docs-grid">
+          <a class="doc-card" href="mcp.html" data-search="mcp 接入指南（独立版） 外部客户端连接独立版 mcp 服务，以及独立版连接外部 mcp 服务器。 mcp 接入 客户端 服务端 独立版 stdio 令牌 配置 集成与 api">
+            <div class="doc-card-meta"><span class="doc-badge ed-standalone">独立版</span></div>
+            <h3>MCP 接入指南（独立版）</h3>
+            <p>外部客户端连接独立版 MCP 服务，以及独立版连接外部 MCP 服务器。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="doc-card" href="mcp-full.html" data-search="mcp 接入指南（完整版） 完整版 mcp 服务端与客户端双向接入：认证方式、协议与配置。 mcp 接入 完整版 服务端 客户端 认证 oauth 令牌 im 集成与 api">
+            <div class="doc-card-meta"><span class="doc-badge ed-enterprise">企业版</span></div>
+            <h3>MCP 接入指南（完整版）</h3>
+            <p>完整版 MCP 服务端与客户端双向接入：认证方式、协议与配置。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="doc-card" href="oauth.html" data-search="mcp oauth 2.1 接入说明 et 作为授权服务器与资源服务器，为仅支持标准 oauth 的 mcp 客户端提供零配置接入。 mcp oauth 2.1 pkce 授权服务器 资源服务器 发现 动态注册 token 集成与 api">
+            <div class="doc-card-meta"><span class="doc-badge ed-enterprise">企业版</span></div>
+            <h3>MCP OAuth 2.1 接入说明</h3>
+            <p>ET 作为授权服务器与资源服务器，为仅支持标准 OAuth 的 MCP 客户端提供零配置接入。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="doc-card" href="cli.html" data-search="cli 接入指南 使用 ppm-cli 登录、查询并执行能力，适合脚本与 ci 集成。 cli ppm-cli 命令行 登录 令牌 脚本 ci 能力 集成与 api">
+            <div class="doc-card-meta"><span class="doc-badge ed-enterprise">企业版</span></div>
+            <h3>CLI 接入指南</h3>
+            <p>使用 ppm-cli 登录、查询并执行能力，适合脚本与 CI 集成。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="doc-card" href="chat-event.html" data-search="chatevent 事件契约 把 ai 行为实时外送到合规审计、风控或自建监控：事件结构、订阅与 hmac 签名。 chatevent 事件 webhook 订阅 sse hmac 签名 审计 监控 集成与 api">
+            <div class="doc-card-meta"><span class="doc-badge ed-enterprise">企业版</span></div>
+            <h3>ChatEvent 事件契约</h3>
+            <p>把 AI 行为实时外送到合规审计、风控或自建监控：事件结构、订阅与 HMAC 签名。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="doc-card" href="custom-api.html" data-search="自定义 api 工作流程 配置自定义 api 项目、认证与请求流程，供模型与脚本复用。 自定义 api 工作流 项目 baseurl 认证 请求头 变量 集成与 api">
+            <div class="doc-card-meta"><span class="doc-badge ed-both">独立版 / 企业版</span></div>
+            <h3>自定义 API 工作流程</h3>
+            <p>配置自定义 API 项目、认证与请求流程，供模型与脚本复用。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="doc-card" href="ai-engine.html" data-search="ai 引擎接入文档 在企业平台中接入 ai 能力的接口清单、鉴权约定与 sse 流式协议。 ai 引擎 api 接口 sse 流式 鉴权 会话 请求 响应 集成与 api">
+            <div class="doc-card-meta"><span class="doc-badge ed-enterprise">企业版</span></div>
+            <h3>AI 引擎接入文档</h3>
+            <p>在企业平台中接入 AI 能力的接口清单、鉴权约定与 SSE 流式协议。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+      <section class="docs-cat" id="cat-deploy" data-docs-cat>
+        <div class="docs-cat-head">
+          <h2>部署实施</h2>
+          <p>本地模型、Docker 服务、部署配置、对象存储与 IM 接入。</p>
+        </div>
+        <div class="docs-grid">
+          <a class="doc-card" href="ollama.html" data-search="ollama 本地模型实施手册 在本地或内网安装并运行 ollama，为易趋灵犀提供开源模型服务。 ollama 本地模型 开源模型 安装 部署 模型服务 部署实施">
+            <div class="doc-card-meta"><span class="doc-badge ed-both">独立版 / 企业版</span></div>
+            <h3>Ollama 本地模型实施手册</h3>
+            <p>在本地或内网安装并运行 Ollama，为易趋灵犀提供开源模型服务。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="doc-card" href="docker.html" data-search="docker 服务实施手册 安装沙箱与文档转换两个 docker 服务，含镜像导入与验证。 docker 沙箱 镜像 文档转换 pandoc mermaid 实施 部署实施">
+            <div class="doc-card-meta"><span class="doc-badge ed-enterprise">企业版</span></div>
+            <h3>Docker 服务实施手册</h3>
+            <p>安装沙箱与文档转换两个 Docker 服务，含镜像导入与验证。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="doc-card" href="deploy-config.html" data-search="部署推荐配置 单机、多节点共享盘、redis 与 s3 等部署形态的配置建议。 部署 配置 config.yml 单机 集群 共享盘 redis s3 多节点 部署实施">
+            <div class="doc-card-meta"><span class="doc-badge ed-enterprise">企业版</span></div>
+            <h3>部署推荐配置</h3>
+            <p>单机、多节点共享盘、Redis 与 S3 等部署形态的配置建议。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="doc-card" href="s3.html" data-search="对象存储（s3 兼容）实施手册 接入 seaweedfs、ceph rgw、garage 或云 oss/s3 存储产出物。 对象存储 s3 minio seaweedfs garage ceph 部署 存储 部署实施">
+            <div class="doc-card-meta"><span class="doc-badge ed-enterprise">企业版</span></div>
+            <h3>对象存储（S3 兼容）实施手册</h3>
+            <p>接入 SeaweedFS、Ceph RGW、Garage 或云 OSS/S3 存储产出物。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="doc-card" href="im.html" data-search="im 接入手册（钉钉 / 飞书） 把钉钉、飞书或企业微信接入为 et-ai 客户端，含前提、配置、验证与排障。 im 钉钉 飞书 企业微信 机器人 身份 接入 排障 部署实施">
+            <div class="doc-card-meta"><span class="doc-badge ed-enterprise">企业版</span></div>
+            <h3>IM 接入手册（钉钉 / 飞书）</h3>
+            <p>把钉钉、飞书或企业微信接入为 ET-AI 客户端，含前提、配置、验证与排障。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="doc-card" href="capability-import.html" data-search="ai 能力包导入实施手册 把开发环境配置好的智能体、skill、自定义 api 与 mcp 迁移到正式环境。 能力包 导入 导出 迁移 实施 智能体 skill mcp 部署实施">
+            <div class="doc-card-meta"><span class="doc-badge ed-enterprise">企业版</span></div>
+            <h3>AI 能力包导入实施手册</h3>
+            <p>把开发环境配置好的智能体、Skill、自定义 API 与 MCP 迁移到正式环境。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="doc-card" href="config-templates.html" data-search="部署配置模板 按部署形态划分的最小差异配置模板与使用方式。 配置模板 standalone shared-disk shared-disk-redis s3-redis yml 部署实施">
+            <div class="doc-card-meta"><span class="doc-badge ed-enterprise">企业版</span></div>
+            <h3>部署配置模板</h3>
+            <p>按部署形态划分的最小差异配置模板与使用方式。</p>
+            <span class="doc-card-more">阅读文档 <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+        <aside class="docs-note">
+          <h2>关于 Java API（Javadoc）</h2>
+          <p>本站收录插件开发指南与 Python / Node / Java 三语言示例，不发布完整 Javadoc。Java 插件依赖引擎类，引擎 jar 请向实施人员索取，并按当前部署版本编译；扩展接口说明以《插件开发指南》为准。</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="index.html">文档中心</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="docs.js?v=20261223c" defer></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>
