@@ -2411,6 +2411,13 @@ ul, ol {
   font-size: 0.9rem;
 }
 
+.daily-cta {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
 .daily-nav {
   margin-top: auto;
   padding-top: 16px;
