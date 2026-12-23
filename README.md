@@ -3,7 +3,7 @@
 易趋 EasyTrack 出品的个人独立版 AI 智能体工作台：基于易趋 AI 引擎 `et-ai`，用 GraalVM Native Image 编译为原生可执行文件，前端内嵌、SQLite 存储，无需安装 Java、Docker 或外部数据库。
 
 - 易趋 EasyTrack 官网：<https://www.etppm.com/>
-- 推广与下载页：<https://suyouwanggang.github.io/pm-ai/>
+- 推广与下载页：<https://suyouwanggang.github.io/>
 - GitHub Releases：<https://github.com/suyouwanggang/pm-ai/releases>
 
 ## 易趋 EasyTrack、et-ai 与易趋灵犀
