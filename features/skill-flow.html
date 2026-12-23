@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>把多步流程沉淀成一个 Skill — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="用目录、说明和脚本把固定做法沉淀下来，注册后在对话里被检索和复用。">
+  <meta property="og:title" content="把多步流程沉淀成一个 Skill — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="用目录、说明和脚本把固定做法沉淀下来，注册后在对话里被检索和复用。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../feature.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="../index.html#verify">校验</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="feature-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="../index.html">首页</a><span>/</span>
+          <a href="../index.html#daily">每日灵犀</a><span>/</span>
+          <span aria-current="page">把多步流程沉淀成一个 Skill</span>
+        </nav>
+        <div class="feature-hero-grid">
+          <div class="feature-hero-copy">
+            <div class="feature-badges">
+              <span class="f-badge">Skill</span>
+              <span class="f-badge tag">流程复用</span>
+              <span class="f-issue">每日灵犀 · 第 02 期</span>
+            </div>
+            <h1>把多步流程沉淀成一个 Skill</h1>
+            <p class="feature-lead">用目录、说明和脚本把固定做法沉淀下来，注册后在对话里被检索和复用。</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#doc">阅读完整文档</a>
+              <a class="btn btn-ghost" href="../index.html#download">下载体验</a>
+            </div>
+          </div>
+          <aside class="feature-facts" aria-label="特性信息">
+            <div><span>分类</span><strong>Skill</strong></div>
+            <div><span>标签</span><strong>流程复用</strong></div>
+            <div><span>阅读</span><strong>4 分钟</strong></div>
+            <div><span>版本</span><strong>v1.0.0</strong></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-body">
+      <div class="container feature-layout">
+        <article class="feature-main">
+          
+      <figure class="shot-card">
+        <div class="shot-window">
+          <div class="shot-bar" aria-hidden="true">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="shot-url">127.0.0.1:8000/pm/</span>
+            <span class="shot-tag">真实界面</span>
+          </div>
+          <img src="../assets/screens/tools.webp" width="1440" height="900" alt="工具管理页中可见与技能资源相关的工具" loading="eager">
+        </div>
+        <figcaption><strong>工具与技能协同</strong><span>技能说明与脚本由平台统一扫描和调度；在工具矩阵中可以看到与技能资源读取相关的工具。</span></figcaption>
+      </figure>
+    
+          <div class="doc" id="doc">
+            <section class="doc-section" id="use-case"><h2>适用场景</h2><ul class="doc-list"><li>固定套路的多步骤任务：PPT 生成、PDF 处理、Mermaid 图表、固定格式报告。</li><li>需要反复向模型解释同一套步骤、口径或模板，希望一次沉淀、长期复用。</li><li>流程里既有说明性知识（怎么判断、怎么排版），又有可执行脚本或模板文件。</li><li>希望不同对话、不同用户得到一致的处理方式，减少遗漏与随意发挥。</li></ul></section><section class="doc-section" id="how-it-works"><h2>工作原理</h2><p>Skill 不是单一函数，而是把「说明 + 脚本/资源 + 固定步骤」打成一个可复用的包。平台启动时扫描技能目录并注册；对话中先按用户意图检索，命中后模型读取技能说明，按说明中的步骤调用脚本或已有工具，最终产出结果。</p><p>与提示词相比，Skill 把做法放在可维护的目录里，并通过统一检索按需进入上下文；与单个 Tool 相比，Skill 描述的是完整流程，而不是一个原子动作。</p></section><section class="doc-section" id="how-to"><h2>如何沉淀一个 Skill</h2><ol class="doc-steps"><li><strong>拆解流程</strong>先手动跑通一遍，写清输入、关键判断、步骤顺序、产出格式和失败处理。</li><li><strong>准备目录</strong>为技能建立独立目录，放一份说明文档，以及需要的脚本、模板或参考资源。</li><li><strong>写清说明</strong>说明里写适用场景、输入输出、步骤与约束，语言面向执行，避免空泛描述。</li><li><strong>注册验证</strong>重启或刷新后，在对话中用真实任务描述触发，确认技能能被检索到并按步骤执行。</li><li><strong>迭代收敛</strong>根据失败案例补充约束与示例，删除重复或无效步骤，让流程稳定复现。</li></ol></section><section class="doc-section" id="compare"><h2>与 Tool、Agent 的区别</h2><dl class="doc-kv"><div><dt>Tool</dt><dd>单一、原子的动作，例如读文件、查数据、发请求。模型直接选一个工具调用。</dd></div><div><dt>Skill</dt><dd>多步流程与做法沉淀，包含说明、脚本和资源，解决「这类事通常怎么做」。</dd></div><div><dt>Agent</dt><dd>带有角色与任务边界的主体，可接收目标、自主规划并分派子任务。</dd></div><div><dt>组合方式</dt><dd>Skill 的步骤里可以调用 Tool 与脚本；复杂任务也可以由 Agent 选择并执行 Skill。</dd></div></dl><p>选型时先问：这是一次动作，还是一套做法？一次动作做成 Tool；一套可复用做法做成 Skill；需要角色和目标自主推进时交给 Agent。</p></section><section class="doc-section" id="notes"><h2>注意事项</h2><div class="doc-callout"><p><strong>说明要能独立读懂。</strong>模型拿到技能说明时不应依赖对话之外的隐含前提，输入、步骤和输出格式都要写全。</p><p><strong>脚本要有明确边界。</strong>脚本只接收明确参数、返回可解析结果；涉及外部请求或写操作时说明影响与限制。</p></div><ul class="doc-list"><li>技能说明同样进入模型上下文，只写行为指令，不写实现理由与排查旁白。</li><li>先跑通再沉淀，避免把还不稳定的步骤固化成技能。</li><li>技能需要调用有副作用的工具时，确认卡片依然生效。</li></ul></section>
+          </div>
+          <nav class="feature-pager" aria-label="上一篇与下一篇">
+            <a class="pager-link prev" href="tool-annotation.html">
+              <span>← 上一篇 · Tool</span>
+              <strong>用 @Tool 把一个动作注册成工具</strong>
+            </a>
+            <a class="pager-link next" href="script-api.html">
+              <span>下一篇 · 脚本 →</span>
+              <strong>把脚本封装成可检索的 API</strong>
+            </a>
+          </nav>
+        </article>
+
+        <aside class="feature-side">
+          <div class="side-card toc-card">
+            <h3>本页目录</h3>
+            <ol><li><a href="#use-case">适用场景</a></li><li><a href="#how-it-works">工作原理</a></li><li><a href="#how-to">如何沉淀一个 Skill</a></li><li><a href="#compare">与 Tool、Agent 的区别</a></li><li><a href="#notes">注意事项</a></li></ol>
+          </div>
+          <div class="side-card">
+            <h3>相关特性</h3>
+            <div class="related-list"><a href="script-api.html">把脚本封装成可检索的 API</a><a href="sub-agent.html">把复杂任务拆给子 Agent</a><a href="schedule-task.html">让重复工作按周期自动执行</a></div>
+          </div>
+          <div class="side-card side-cta">
+            <h3>想亲手试试？</h3>
+            <p>下载 v1.0.0，本地几分钟内跑起来。</p>
+            <a class="btn btn-primary btn-block" href="../index.html#download">下载易趋灵犀</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="feature-cta">
+      <div class="container">
+        <div class="feature-cta-inner">
+          <div>
+            <h2>每天认识一个具体特性</h2>
+            <p>回到「每日灵犀」看看今天的内容，或继续浏览全部特性文档。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="../index.html#daily">回到每日灵犀</a>
+            <a class="btn btn-ghost" href="../index.html#features">全部特性</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>
