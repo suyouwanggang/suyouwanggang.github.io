@@ -86,6 +86,14 @@ cd pm-ai-linux-x64
 - `assets/screens/tools.webp`：工具矩阵
 - `assets/screens/scripts.webp`：脚本型 API
 - `assets/screens/monitor.webp`：运行监控
+- `assets/screens/api-ext.webp`：扩展 / API 项目
+- `assets/screens/mcp.webp`：MCP 服务器
+- `assets/screens/a2a.webp`：A2A 远程智能体
+- `assets/screens/schedule.webp`：定时任务
+- `assets/screens/agent.webp`：智能体
+- `assets/screens/model-config.webp`：模型接入
+- `assets/screens/connector.webp`：连接器
+- `assets/screens/release.webp`：GitHub Release 页面
 
 ## 校验
 
@@ -109,13 +117,16 @@ Windows 可使用 `certutil -hashfile pm-ai-win-x64.zip SHA256` 核对摘要。
 
 包内附带通用试用授权 `license/license.lic`，不绑定机器，有效期 2026-12-23 至 2027-02-21（60 天），覆盖日常对话、Skill、定时任务、AIGC、插件等常用能力。试用到期或需要正式授权，请联系发布者获取正式授权文件并替换程序目录 `license/` 下的 `license.lic`。
 
-## 每日更新机制
+## 每日灵犀怎么更新
 
-网站「每日灵犀」栏目按北京时间从 `daily.json` 自动轮换：同一天所有访客看到同一条能力/特性，次日零点自动切换；`changelog` 数组用于展示版本动态。
+「每日灵犀」每天介绍一个具体特性：同一天打开网站看到的是同一条内容，第二天自动换成下一条。每条特性都可以点进详情页，查看真实截图、完整文档、相关特性与前后导航。
 
-- 新增每日内容：编辑 `daily.json` 的 `items` 数组
-- 发布新版本：在 `changelog` 顶部追加一条记录
-- 无需后端、无需构建，也不需要每天提交代码；页面会自动按日期计算
+维护说明（给更新网站的人）：
+
+- 新增一条特性：在 `daily.json` 的 `items` 中添加条目，并在 `features/` 下创建对应 `<id>.html` 详情页
+- 修改已有特性的截图或文档：编辑对应 `features/<id>.html`；详情页样式在 `feature.css`
+- 发布新版本：在 `changelog` 顶部追加一条动态
+- 页面不需要后端或构建步骤，也不需要每天提交代码；同一天内容固定，跨天自动切换
 
 ## 本站开发
 
