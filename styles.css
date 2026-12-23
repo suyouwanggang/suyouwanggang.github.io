@@ -1592,6 +1592,254 @@ ul, ol {
   color: var(--text-soft);
 }
 
+/* Engine diagrams */
+.engine-figure {
+  margin: 0 0 28px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: linear-gradient(160deg, rgba(17, 25, 45, 0.82), rgba(8, 13, 26, 0.88));
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+
+.engine-figure-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 22px 0;
+}
+
+.figure-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  background: rgba(110, 231, 255, 0.08);
+  border: 1px solid rgba(110, 231, 255, 0.22);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.engine-figure-head h3 {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.figure-note {
+  margin-left: auto;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+.dg-scroll {
+  padding: 8px 14px 14px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dg-swipe-hint {
+  display: none;
+  padding: 0 16px 12px;
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--text-dim);
+}
+
+.dg-svg {
+  display: block;
+  width: 100%;
+  min-width: 880px;
+  height: auto;
+  font-family: var(--font-sans);
+}
+
+.dg-svg text {
+  font-family: var(--font-sans);
+}
+
+.dg-layer {
+  fill: rgba(13, 20, 38, 0.78);
+  stroke: rgba(148, 163, 184, 0.22);
+  stroke-width: 1;
+}
+
+.dg-layer-core {
+  stroke: rgba(110, 231, 255, 0.42);
+  stroke-width: 1.2;
+}
+
+.dg-box {
+  fill: #0d1426;
+  fill-opacity: 0.78;
+  stroke: #94a3b8;
+  stroke-opacity: 0.24;
+  stroke-width: 1;
+}
+
+.dg-box-accent {
+  fill: #5b7cff;
+  fill-opacity: 0.08;
+  stroke: #5b7cff;
+  stroke-opacity: 0.34;
+  stroke-width: 1;
+}
+
+.dg-box-model {
+  fill: #a78bfa;
+  fill-opacity: 0.08;
+  stroke: #a78bfa;
+  stroke-opacity: 0.38;
+  stroke-width: 1;
+}
+
+.dg-chip {
+  fill: #0d1426;
+  fill-opacity: 0.74;
+  stroke: #94a3b8;
+  stroke-opacity: 0.24;
+  stroke-width: 1;
+}
+
+.dg-pill-1 {
+  fill: #6ee7ff;
+  fill-opacity: 0.09;
+  stroke: #6ee7ff;
+  stroke-opacity: 0.34;
+}
+
+.dg-pill-2 {
+  fill: #5b7cff;
+  fill-opacity: 0.12;
+  stroke: #5b7cff;
+  stroke-opacity: 0.42;
+}
+
+.dg-pill-3 {
+  fill: #fbbf24;
+  fill-opacity: 0.09;
+  stroke: #fbbf24;
+  stroke-opacity: 0.36;
+}
+
+.dg-pill-4 {
+  fill: #f472b6;
+  fill-opacity: 0.09;
+  stroke: #f472b6;
+  stroke-opacity: 0.34;
+}
+
+.dg-step {
+  fill: #0d1426;
+  fill-opacity: 0.78;
+  stroke: #6ee7ff;
+  stroke-opacity: 0.24;
+  stroke-width: 1;
+}
+
+.dg-step-warn {
+  fill: #fbbf24;
+  fill-opacity: 0.05;
+  stroke: #fbbf24;
+  stroke-opacity: 0.36;
+}
+
+.dg-start {
+  fill: #6ee7ff;
+  fill-opacity: 0.1;
+  stroke: #6ee7ff;
+  stroke-opacity: 0.4;
+  stroke-width: 1;
+}
+
+.dg-diamond {
+  fill: #a78bfa;
+  fill-opacity: 0.1;
+  stroke: #a78bfa;
+  stroke-opacity: 0.48;
+  stroke-width: 1.2;
+}
+
+.dg-loop-tag {
+  fill: #0a1020;
+  stroke: #6ee7ff;
+  stroke-opacity: 0.26;
+}
+
+.dg-heading {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #6ee7ff;
+}
+
+.dg-subhead {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #6ee7ff;
+}
+
+.dg-subhead-violet {
+  font-size: 15px;
+  font-weight: 800;
+  fill: #a78bfa;
+}
+
+.dg-box-title {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #eef3fb;
+}
+
+.dg-box-sub {
+  font-size: 11.5px;
+  fill: #b6c2d6;
+}
+
+.dg-mini {
+  font-size: 10.5px;
+  fill: #7f8da5;
+}
+
+.dg-chip-text {
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: #eef3fb;
+}
+
+.dg-pill-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: #eef3fb;
+}
+
+.dg-label {
+  font-size: 11px;
+  font-weight: 600;
+  fill: #6ee7ff;
+}
+
+.dg-arrow {
+  fill: none;
+  stroke: #6ee7ff;
+  stroke-width: 1.7;
+  stroke-opacity: 0.75;
+  stroke-linecap: round;
+}
+
+.dg-arrow-violet {
+  fill: none;
+  stroke: #a78bfa;
+  stroke-width: 1.7;
+  stroke-opacity: 0.75;
+  stroke-linecap: round;
+}
+
+.dg-caption {
+  font-size: 11px;
+  fill: #7f8da5;
+}
+
 .defs-block {
   margin-bottom: 52px;
 }
@@ -2260,6 +2508,24 @@ ul, ol {
 
   .defs-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .engine-figure-head {
+    gap: 8px;
+    padding: 14px 16px 0;
+  }
+
+  .figure-note {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .dg-scroll {
+    padding: 6px 8px 10px;
+  }
+
+  .dg-swipe-hint {
+    display: block;
   }
 
   .cta-inner {
