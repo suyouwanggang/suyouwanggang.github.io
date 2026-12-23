@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>下载前先校验 SHA-256 与 GPG 签名 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="每次发布同时提供 SHA256SUMS.txt、SHA256SUMS.txt.asc 与发布公钥。">
+  <meta property="og:title" content="下载前先校验 SHA-256 与 GPG 签名 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="每次发布同时提供 SHA256SUMS.txt、SHA256SUMS.txt.asc 与发布公钥。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../feature.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="../index.html#verify">校验</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="feature-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="../index.html">首页</a><span>/</span>
+          <a href="../index.html#daily">每日灵犀</a><span>/</span>
+          <span aria-current="page">下载前先校验 SHA-256 与 GPG 签名</span>
+        </nav>
+        <div class="feature-hero-grid">
+          <div class="feature-hero-copy">
+            <div class="feature-badges">
+              <span class="f-badge">安全</span>
+              <span class="f-badge tag">先验签再安装</span>
+              <span class="f-issue">每日灵犀 · 第 14 期</span>
+            </div>
+            <h1>下载前先校验 SHA-256 与 GPG 签名</h1>
+            <p class="feature-lead">每次发布同时提供 SHA256SUMS.txt、SHA256SUMS.txt.asc 与发布公钥。</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#doc">阅读完整文档</a>
+              <a class="btn btn-ghost" href="../index.html#download">下载体验</a>
+            </div>
+          </div>
+          <aside class="feature-facts" aria-label="特性信息">
+            <div><span>分类</span><strong>安全</strong></div>
+            <div><span>标签</span><strong>先验签再安装</strong></div>
+            <div><span>阅读</span><strong>3 分钟</strong></div>
+            <div><span>版本</span><strong>v1.0.0</strong></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-body">
+      <div class="container feature-layout">
+        <article class="feature-main">
+          
+      <figure class="shot-card">
+        <div class="shot-window">
+          <div class="shot-bar" aria-hidden="true">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="shot-url">github.com/suyouwanggang/pm-ai/releases/tag/v1.0.0</span>
+            <span class="shot-tag">Release 页面</span>
+          </div>
+          <img src="../assets/screens/release.webp" width="1440" height="1000" alt="GitHub Release v1.0.0 页面：发布说明、下载文件与 SHA-256 表格" loading="eager">
+        </div>
+        <figcaption><strong>Release 发布页</strong><span>Release 页同时提供校验文件、签名与公钥；发布说明列出平台、大小与 SHA-256。</span></figcaption>
+      </figure>
+    
+          <div class="doc" id="doc">
+            <section class="doc-section" id="assets"><h2>发布物说明</h2><dl class="doc-kv"><div><dt><code>pm-ai-win-x64.zip</code></dt><dd>Windows x64 便携版。</dd></div><div><dt><code>pm-ai-linux-x64.tar.gz</code></dt><dd>Linux x64 版本（glibc ≥ 2.34）。</dd></div><div><dt><code>SHA256SUMS.txt</code></dt><dd>各发布包的 SHA-256 摘要清单。</dd></div><div><dt><code>SHA256SUMS.txt.asc</code></dt><dd>对摘要清单的 GPG 分离签名。</dd></div><div><dt><code>pm-ai-release-key.asc</code></dt><dd>发布公钥，用于验证签名。</dd></div><div><dt><code>update.json</code></dt><dd>版本与更新信息。</dd></div></dl></section><section class="doc-section" id="how-to"><h2>校验步骤</h2><ol class="doc-steps"><li><strong>导入公钥</strong>下载发布公钥并导入本地 GPG：<code>gpg --import pm-ai-release-key.asc</code>。</li><li><strong>核对指纹</strong>确认公钥指纹为 <code>679829F19AFCF57309AD1E385D817847771C01F2</code>。</li><li><strong>验证签名</strong>执行 <code>gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt</code>，确认显示 Good signature。</li><li><strong>校验文件</strong>Linux / macOS 执行 <code>sha256sum -c SHA256SUMS.txt</code>；Windows 用 <code>certutil -hashfile pm-ai-win-x64.zip SHA256</code> 与清单比对。</li></ol><pre class="doc-code" data-lang="Shell"><code>gpg --import pm-ai-release-key.asc
+gpg --fingerprint 679829F19AFCF57309AD1E385D817847771C01F2
+gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
+sha256sum -c SHA256SUMS.txt</code></pre></section><section class="doc-section" id="why"><h2>为什么要先验签再算哈希</h2><p>只核对 SHA-256 只能说明文件与清单一致，无法证明清单本身没有被替换。先用公钥验证 <code>SHA256SUMS.txt.asc</code>，确认清单确实来自发布者，再用清单校验安装包，才能确认下载文件未被篡改。</p></section><section class="doc-section" id="notes"><h2>注意事项</h2><div class="doc-callout"><p><strong>认准指纹。</strong>导入公钥后必须核对指纹完整一致，不要只凭文件名或邮件里的链接判断公钥可信。</p><p><strong>签名只证明来源与完整性。</strong>校验通过不代表文件一定没有漏洞；仍需从官方 Release 下载并关注版本说明。</p></div><ul class="doc-list"><li>如果签名校验失败，不要运行安装包，重新从 Release 下载公钥与校验文件。</li><li>Windows 没有自带 gpg 时，可先只做 SHA-256 比对，并在可信环境完成签名验证。</li><li>不要从第三方转载站下载安装包；第三方文件即使哈希相同也需谨慎确认来源。</li></ul></section>
+          </div>
+          <nav class="feature-pager" aria-label="上一篇与下一篇">
+            <a class="pager-link prev" href="single-binary.html">
+              <span>← 上一篇 · 交付</span>
+              <strong>一个原生可执行文件，解压就能启动</strong>
+            </a>
+            <a class="pager-link next" href="tool-annotation.html">
+              <span>下一篇 · Tool →</span>
+              <strong>用 @Tool 把一个动作注册成工具</strong>
+            </a>
+          </nav>
+        </article>
+
+        <aside class="feature-side">
+          <div class="side-card toc-card">
+            <h3>本页目录</h3>
+            <ol><li><a href="#assets">发布物说明</a></li><li><a href="#how-to">校验步骤</a></li><li><a href="#why">为什么要先验签再算哈希</a></li><li><a href="#notes">注意事项</a></li></ol>
+          </div>
+          <div class="side-card">
+            <h3>相关特性</h3>
+            <div class="related-list"><a href="single-binary.html">一个原生可执行文件，解压就能启动</a><a href="local-data.html">SQLite 与数据目录，备份迁移都看得见</a><a href="byok.html">模型自由接入，不绑供应商</a></div>
+          </div>
+          <div class="side-card side-cta">
+            <h3>想亲手试试？</h3>
+            <p>下载 v1.0.0，本地几分钟内跑起来。</p>
+            <a class="btn btn-primary btn-block" href="../index.html#download">下载易趋灵犀</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="feature-cta">
+      <div class="container">
+        <div class="feature-cta-inner">
+          <div>
+            <h2>每天认识一个具体特性</h2>
+            <p>回到「每日灵犀」看看今天的内容，或继续浏览全部特性文档。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="../index.html#daily">回到每日灵犀</a>
+            <a class="btn btn-ghost" href="../index.html#features">全部特性</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>
