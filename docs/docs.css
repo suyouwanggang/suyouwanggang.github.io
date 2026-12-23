@@ -15,18 +15,16 @@
 .docs-hero::before {
   content: "";
   position: absolute;
-  inset: -60% -10% auto -10%;
-  height: 480px;
-  background: radial-gradient(circle at 35% 45%, rgba(91, 124, 255, 0.22), transparent 62%);
+  inset: 0;
+  background: radial-gradient(ellipse 60% 140% at 25% 20%, rgba(91, 124, 255, 0.22), transparent 68%);
   pointer-events: none;
 }
 
 .docs-hero::after {
   content: "";
   position: absolute;
-  inset: auto -10% -80% 50%;
-  height: 420px;
-  background: radial-gradient(circle at 50% 50%, rgba(110, 231, 255, 0.12), transparent 62%);
+  inset: 0;
+  background: radial-gradient(ellipse 45% 110% at 80% 90%, rgba(110, 231, 255, 0.12), transparent 68%);
   pointer-events: none;
 }
 
