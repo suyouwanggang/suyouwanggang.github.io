@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>对象存储（S3 兼容）实施手册 — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="接入 SeaweedFS、Ceph RGW、Garage 或云 OSS/S3 存储产出物。">
+  <meta property="og:title" content="对象存储（S3 兼容）实施手册 — 文档中心 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="接入 SeaweedFS、Ceph RGW、Garage 或云 OSS/S3 存储产出物。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+  <link rel="stylesheet" href="pygments.css?v=20261223c">
+  <link rel="stylesheet" href="docs.css?v=20261223c">
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="index.html" class="active" aria-current="page">文档</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container docs-container">
+      <nav class="breadcrumb docs-crumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+        <a href="index.html">文档中心</a><span aria-hidden="true">/</span>
+        <a href="index.html#cat-deploy">部署实施</a><span aria-hidden="true">/</span>
+        <span>对象存储（S3 兼容）实施手册</span>
+      </nav>
+
+      <div class="docs-layout">
+        <aside class="docs-sidebar" id="docsSidebar" aria-label="文档导航">
+          <div class="docs-sidebar-head">
+            <span>文档目录</span>
+            <button class="docs-sidebar-close" type="button" id="docsSidebarClose" aria-label="关闭文档目录">×</button>
+          </div>
+      <nav class="docs-nav" aria-label="文档目录">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">快速上手</div>
+          <ul>
+            <li><a href="quick-start.html">快速开始</a></li>
+            <li><a href="model-config.html">模型接入</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">扩展开发</div>
+          <ul>
+            <li><a href="plugin-guide.html">插件开发指南</a></li>
+            <li><a href="plugin-python.html">Python 插件示例</a></li>
+            <li><a href="plugin-node.html">Node 插件示例</a></li>
+            <li><a href="plugin-java.html">Java 插件示例</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">集成与 API</div>
+          <ul>
+            <li><a href="mcp.html">MCP 接入指南（独立版）</a></li>
+            <li><a href="mcp-full.html">MCP 接入指南（完整版）</a></li>
+            <li><a href="oauth.html">MCP OAuth 2.1 接入说明</a></li>
+            <li><a href="cli.html">CLI 接入指南</a></li>
+            <li><a href="chat-event.html">ChatEvent 事件契约</a></li>
+            <li><a href="custom-api.html">自定义 API 工作流程</a></li>
+            <li><a href="ai-engine.html">AI 引擎接入文档</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">部署实施</div>
+          <ul>
+            <li><a href="ollama.html">Ollama 本地模型实施手册</a></li>
+            <li><a href="docker.html">Docker 服务实施手册</a></li>
+            <li><a href="deploy-config.html">部署推荐配置</a></li>
+            <li><a class="is-active" aria-current="page" href="s3.html">对象存储（S3 兼容）实施手册</a></li>
+            <li><a href="im.html">IM 接入手册（钉钉 / 飞书）</a></li>
+            <li><a href="capability-import.html">AI 能力包导入实施手册</a></li>
+            <li><a href="config-templates.html">部署配置模板</a></li>
+          </ul>
+        </div>
+      </nav>
+        </aside>
+        <div class="docs-backdrop" id="docsBackdrop"></div>
+
+        <article class="docs-article">
+          <header class="docs-article-head">
+            <div class="docs-article-meta">
+              <span class="doc-badge ed-enterprise">企业版</span>
+              <span class="docs-cat-pill">部署实施</span>
+            </div>
+            <h1>对象存储（S3 兼容）实施手册</h1>
+            <p class="docs-article-desc">接入 SeaweedFS、Ceph RGW、Garage 或云 OSS/S3 存储产出物。</p>
+            <div class="docs-article-actions">
+              <button class="docs-menu-btn" type="button" id="docsMenuToggle" aria-controls="docsSidebar" aria-expanded="false">☰ 文档目录</button>
+              <a class="docs-dl" href="src/s3.md" download>下载 Markdown</a>
+            </div>
+          </header>
+
+          <div class="docs-content">
+<p>目标：为 ET-AI 的 P1 对象存储提供 S3 兼容服务，承接 AI 产出物（<code>artifact/{fileId}</code>）与临时中转（<code>temp/{fileId}</code>）。</p>
+<h2 id="0">0. 选型说明</h2>
+<ul>
+<li><strong>MinIO 开源版已归档</strong>：官方停止维护与二进制分发，存量环境可继续用，不建议新项目首选；</li>
+<li>推荐 S3 兼容替代：<strong>SeaweedFS</strong>（部署最简单）、<strong>Garage</strong>（Rust，轻量）、<strong>Ceph RGW</strong>（重）、云厂商 OSS/S3；</li>
+<li>ET-AI 只依赖标准 S3 协议（PUT/GET/HEAD/DELETE），换实现不改代码。</li>
+</ul>
+<h2 id="1">1. 前置检查</h2>
+<div class="codehilite"><pre><span></span><code>docker<span class="w"> </span>version
+docker<span class="w"> </span>images<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-iE<span class="w"> </span><span class="s2">"seaweedfs|garage|minio"</span>
+netstat<span class="w"> </span>-ano<span class="w"> </span><span class="p">|</span><span class="w"> </span>findstr<span class="w"> </span><span class="s2">":9000 :8333 :9002"</span>
+</code></pre></div>
+
+<p>端口示例：SeaweedFS S3 网关 <code>8333</code>；MinIO API <code>9000</code>、控制台 <code>9002</code>（9001 常被占用）。</p>
+<h2 id="2">2. 部署示例</h2>
+<h3 id="21-seaweedfs">2.1 SeaweedFS（推荐，一条命令）</h3>
+<div class="codehilite"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>et-s3<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-p<span class="w"> </span><span class="m">8333</span>:8333<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span>et-s3-data:/data<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>chrislusf/seaweedfs<span class="w"> </span>server<span class="w"> </span>-s3<span class="w"> </span>-dir<span class="o">=</span>/data
+</code></pre></div>
+
+<p>S3 endpoint：<code>http://127.0.0.1:8333</code>（默认匿名可读写，生产需配鉴权）。</p>
+<h3 id="22-minio">2.2 MinIO（存量环境）</h3>
+<div class="codehilite"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>et-minio<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-p<span class="w"> </span><span class="m">9000</span>:9000<span class="w"> </span>-p<span class="w"> </span><span class="m">9002</span>:9001<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">MINIO_ROOT_USER</span><span class="o">=</span>etadmin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">MINIO_ROOT_PASSWORD</span><span class="o">=</span>etadmin123<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span>et-minio-data:/data<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>minio/minio<span class="w"> </span>server<span class="w"> </span>/data<span class="w"> </span>--console-address<span class="w"> </span><span class="s2">":9001"</span>
+</code></pre></div>
+
+<h3 id="23-garage-layout">2.3 Garage（需要配置文件与 layout 初始化）</h3>
+<div class="codehilite"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>et-garage<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-p<span class="w"> </span><span class="m">3900</span>:3900<span class="w"> </span>-p<span class="w"> </span><span class="m">3901</span>:3901<span class="w"> </span>-p<span class="w"> </span><span class="m">3902</span>:3902<span class="w"> </span>-p<span class="w"> </span><span class="m">3903</span>:3903<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span>et-garage-data:/var/lib/garage<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span>D:/work/ppm/garage.toml:/etc/garage.toml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>dxflrs/garage:v1.0.1
+<span class="c1"># 首次需执行：garage layout assign / apply，再创建 key 与 bucket</span>
+</code></pre></div>
+
+<p>Garage 的 S3 endpoint 默认为 <code>http://127.0.0.1:3900</code>，需要先初始化 layout 与访问密钥，步骤较长，按需选用。</p>
+<h2 id="3">3. 健康检查</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># SeaweedFS</span>
+curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">"%{http_code}\n"</span><span class="w"> </span>http://127.0.0.1:8333/
+<span class="c1"># MinIO</span>
+curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">"%{http_code}\n"</span><span class="w"> </span>http://127.0.0.1:9000/minio/health/live
+</code></pre></div>
+
+<h2 id="4-bucket">4. 创建 bucket</h2>
+<ul>
+<li>MinIO：控制台建 <code>et-ai</code>；</li>
+<li>SeaweedFS：无需预建，ET-AI 启动时 <code>S3AiBlobStore.init()</code> 会检测并自动创建 bucket。</li>
+</ul>
+<h2 id="45-s3-jar">4.5 构建并部署 S3 扩展 jar</h2>
+<p>S3 实现不在主产品默认构建里，需要单独构建扩展 jar：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 在 S3 扩展模块目录执行（需已构建 et-ai，提供 AiBlobStore 接口）</span>
+mvn<span class="w"> </span>package
+<span class="c1"># 产物：thin et-ai-s3-12.8.0-SNAPSHOT.jar + target/lib/ 依赖目录</span>
+</code></pre></div>
+
+<p>部署：</p>
+<ol>
+<li>把 <code>et-ai-s3-*.jar</code> 和 <code>target/lib/</code> 下<strong>产品缺失的</strong> jar 放到主产品 <code>lib/</code>：
+   - 需要复制：<code>minio</code>、<code>okhttp</code>、<code>okio</code>、<code>kotlin-stdlib*</code>、<code>snappy-java</code>、<code>simple-xml-safe</code>；
+   - <strong>不要复制</strong>产品已有的：<code>guava</code>、<code>jackson-*</code>、<code>commons-*</code>、<code>checker-qual</code>、<code>error_prone_annotations</code>、<code>jsr305</code>、<code>failureaccess</code>、<code>listenablefuture</code>、<code>j2objc-annotations</code>（重复类会按 classpath 顺序加载，版本不一致时行为不确定）；</li>
+<li>启动脚本加 <code>-Dloader.path=lib</code>（主产品 <code>layout=ZIP</code>，即 PropertiesLauncher，支持外部 jar）；</li>
+<li>不启用对象存储时不需要这些 jar，也不需要 minio 依赖；</li>
+<li>独立版不需要。</li>
+</ol>
+<blockquote>
+<p>为什么不是 shade 单 jar：okhttp/kotlin/snappy 产品以后可能也会用，单 jar 内嵌一份会与产品版本重复；thin + 挑选部署可以让产品统一管理共享依赖。</p>
+</blockquote>
+<h2 id="5-et-ai">5. ET-AI 配置</h2>
+<p><code>homedir/config/config.yml</code>（<code>ai:</code> 下）：</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">ai</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">storage</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3</span>
+<span class="w">    </span><span class="nt">backfill-on-startup</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">backfill-delay-seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300</span>
+<span class="w">    </span><span class="nt">s3</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">endpoint</span><span class="p">:</span><span class="w"> </span><span class="s">'http://127.0.0.1:8333'</span>
+<span class="w">      </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="s">'et-ai'</span>
+<span class="w">      </span><span class="nt">access-key</span><span class="p">:</span><span class="w"> </span><span class="s">''</span>
+<span class="w">      </span><span class="nt">secret-key</span><span class="p">:</span><span class="w"> </span><span class="s">''</span>
+<span class="w">      </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="s">'us-east-1'</span>
+</code></pre></div>
+
+<p>重启后确认日志：</p>
+<div class="codehilite"><pre><span></span><code>[AI存储] S3 对象存储已启用: endpoint=http://127.0.0.1:8333, bucket=et-ai, region=us-east-1
+[AI文件] 元数据来源=db（ai_file_cache 为准）（存储类型=s3）
+</code></pre></div>
+
+<h2 id="6">6. 从本地存储迁移（回填）</h2>
+<p>前置：数据库已执行 <code>ai_file_cache</code> DDL（<code>db/ai_智能体_开发中_*.sql</code>）。</p>
+<ol>
+<li>设置 <code>backfill-on-startup: true</code> 并重启；</li>
+<li>回填在 <code>EasyTrackInitCompletedEvent</code> 之后按 <code>backfill-delay-seconds</code> 延迟执行（默认 300 秒），避免与启动预热抢 IO；</li>
+<li>日志：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>[AI文件] 回填已排期：300 秒后开始（backfill-on-startup=true）
+[AI文件] 开始回填历史文件索引...
+⚠ 历史文件回填完成：索引 N 个，上传对象 M 个，对象已存在 K 个，索引已存在跳过 J 个，失败 F 个。
+⚠【严重警告】回填是一次性的，请立即把 ai.storage.backfill-on-startup 改回 false 并重启。
+[AI文件] 回填任务结束，调度线程已关闭
+</code></pre></div>
+
+<ol start="4">
+<li>回填是增量的：DB 记录 + <code>exists</code> 确认才会跳过，失败的不写索引，下次重试；执行完调度线程自动关闭；</li>
+<li>看到完成告警后把 <code>backfill-on-startup</code> 改回 <code>false</code>。</li>
+</ol>
+<h2 id="7">7. 验收清单</h2>
+<ol>
+<li>生成一个产出物（如 AI 导出 Excel）；</li>
+<li>查 <code>ai_file_cache</code>：<code>object_key=artifact/{fileId}</code>、<code>storage_type=s3</code>；</li>
+<li>对象存储里能看到 <code>artifact/{fileId}</code>，大小与本地一致；</li>
+<li>删除本地 <code>{dataRoot}/aiCache/files/.../{fileId}_xxx</code>，再从前端下载同一 fileId，能从对象存储回源；</li>
+<li>音视频拖动进度条仍可播放（Range 206）。</li>
+</ol>
+<h2 id="8">8. 运维</h2>
+<ul>
+<li><strong>备份</strong>：备份 Docker 卷 + 数据库 <code>ai_file_cache</code>；</li>
+<li><strong>生命周期</strong>：在对象存储侧给 <code>artifact/</code>、<code>temp/</code> 配过期规则，与 ET-AI 的 <code>AiFileCacheCleaner</code>（每天 4:10）互为兜底；</li>
+<li><strong>升级</strong>：停容器、换镜像 tag、用同一卷重启；</li>
+<li><strong>反向代理</strong>：<code>proxy_request_buffering off</code>、<code>client_max_body_size</code> 按最大文件调大。</li>
+</ul>
+<h2 id="9">9. 常见问题</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker pull ... denied</code></td>
+<td>Docker Hub 不可达或镜像源未缓存</td>
+<td>开 VPN；或离线 <code>docker save/load</code></td>
+</tr>
+<tr>
+<td><code>docker run ... denied</code></td>
+<td>宿主目录未加入 Docker Desktop File Sharing</td>
+<td>改用命名卷</td>
+</tr>
+<tr>
+<td>上传大文件失败</td>
+<td>走 multipart，服务端不支持</td>
+<td>ET-AI 已用 5GiB 单次 PUT；确认服务端允许单 PUT</td>
+</tr>
+<tr>
+<td>回填报 <code>NPE: text</code></td>
+<td>最小替身缺少 <code>Last-Modified</code> 等头</td>
+<td>真实对象存储不会出现；替身需补标准头</td>
+</tr>
+<tr>
+<td>启动报 bucket 不可用</td>
+<td>endpoint 写错或容器未就绪</td>
+<td>先健康检查，再重启 ET-AI</td>
+</tr>
+<tr>
+<td>回填写入失败 <code>getETWebSpringApplicationContext() null</code></td>
+<td>回填早于 ET 就绪</td>
+<td>已改为事件驱动 + 延迟，确认版本包含 <code>AiFileCacheBackfillInitializer</code></td>
+</tr>
+</tbody>
+</table></div>
+          </div>
+
+          <nav class="docs-pager-nav" aria-label="上下篇">
+            <a class="docs-pager prev" href="deploy-config.html"><span>上一篇</span><strong>部署推荐配置</strong></a>
+            <a class="docs-pager next" href="im.html"><span>下一篇</span><strong>IM 接入手册（钉钉 / 飞书）</strong></a>
+          </nav>
+        </article>
+
+      <aside class="docs-toc" aria-label="本页目录">
+        <div class="docs-toc-title">本页目录</div>
+        <ul class="docs-toc-list"><li><a href="#0">0. 选型说明</a></li><li><a href="#1">1. 前置检查</a></li><li><a href="#2">2. 部署示例</a><ul class="docs-toc-list"><li><a href="#21-seaweedfs">2.1 SeaweedFS（推荐，一条命令）</a></li><li><a href="#22-minio">2.2 MinIO（存量环境）</a></li><li><a href="#23-garage-layout">2.3 Garage（需要配置文件与 layout 初始化）</a></li></ul></li><li><a href="#3">3. 健康检查</a></li><li><a href="#4-bucket">4. 创建 bucket</a></li><li><a href="#45-s3-jar">4.5 构建并部署 S3 扩展 jar</a></li><li><a href="#5-et-ai">5. ET-AI 配置</a></li><li><a href="#6">6. 从本地存储迁移（回填）</a></li><li><a href="#7">7. 验收清单</a></li><li><a href="#8">8. 运维</a></li><li><a href="#9">9. 常见问题</a></li></ul>
+      </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="index.html">文档中心</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="docs.js?v=20261223c" defer></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>
