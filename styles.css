@@ -2111,6 +2111,26 @@ ul, ol {
   }
 }
 
+@media (max-width: 1020px) and (min-width: 861px) {
+  .brand-sub {
+    display: none;
+  }
+
+  .site-nav {
+    gap: 0;
+  }
+
+  .site-nav a {
+    padding: 8px 7px;
+    font-size: 0.84rem;
+  }
+
+  .site-nav .nav-cta {
+    margin-left: 4px;
+    padding: 7px 10px;
+  }
+}
+
 @media (max-width: 860px) {
   .nav-toggle {
     display: inline-flex;
