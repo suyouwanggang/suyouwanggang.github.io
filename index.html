@@ -3,484 +3,509 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>pm-ai — 本地运行的 AI Agent 工作台</title>
-  <meta name="description" content="pm-ai 是本地运行的 AI Agent 工作台：GraalVM Native Image 编译为原生可执行文件，前端内嵌、SQLite 存储，无需安装 Java。支持工具调用、Skill、MCP/A2A，数据留在本机。">
-  <meta name="theme-color" content="#070b16">
-  <meta property="og:title" content="pm-ai — 本地运行的 AI Agent 工作台">
-  <meta property="og:description" content="一个可执行文件，完整 AI Agent 工作台。不装 Java、不起 Docker，数据留在本机。">
+  <title>易趋灵犀 EasyTrack Mind — 本地运行的 AI 智能体工作台</title>
+  <meta name="description" content="易趋灵犀（EasyTrack Mind）是易趋 EasyTrack 推出的个人独立版 AI 智能体工作台：基于易趋 AI 引擎 et-ai，打包为单个原生可执行文件，本地 SQLite 存储，支持 API / Tool / Agent / Skill / MCP / A2A / 脚本七类能力形态。">
+  <meta name="keywords" content="易趋灵犀,EasyTrack Mind,易趋,EasyTrack,AI Agent,本地智能体,pm-ai,项目管理 AI,GraalVM Native">
+  <meta property="og:title" content="易趋灵犀 EasyTrack Mind — 本地运行的 AI 智能体工作台">
+  <meta property="og:description" content="来自易趋 EasyTrack 的个人独立版 AI 智能体工作台。一个原生可执行文件，灵犀一点，想法直接落地。">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://suyouwanggang.github.io/pm-ai/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="#top" aria-label="pm-ai 首页">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-          <defs>
-            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#6ee7ff"/>
-              <stop offset="1" stop-color="#5b7cff"/>
-            </linearGradient>
-          </defs>
-          <rect x="2" y="2" width="28" height="28" rx="8" fill="url(#brandGrad)"/>
-          <path d="M9 21V11h5.2c2.4 0 4 1.5 4 3.7s-1.6 3.8-4 3.8H12V21H9zm3-5.7h2c1 0 1.7-.6 1.7-1.5S15 12.3 14 12.3h-2v3zM20.5 21v-7.6h2.7l1.6 4.8 1.6-4.8h2.6V21h-2.2v-4.5L25.2 21h-1.7l-1.6-4.5V21h-1.4z" fill="#06101f"/>
-        </svg>
-        <span>pm-ai</span>
-        <span class="version-pill">v1.0.0</span>
+      <a class="brand" href="#top" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
       </a>
-
       <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
         <span></span><span></span><span></span>
       </button>
-
       <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="#about">关于易趋</a>
         <a href="#features">特性</a>
+        <a href="#screens">界面实录</a>
+        <a href="#engine">引擎架构</a>
         <a href="#download">下载</a>
         <a href="#verify">校验</a>
-        <a href="#architecture">架构</a>
         <a href="#faq">FAQ</a>
-        <a class="nav-github" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.2 9.3 7.7 10.8.6.1.8-.2.8-.6v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.2-3-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3.1 1.2a10.7 10.7 0 0 1 5.6 0c2.2-1.5 3.1-1.2 3.1-1.2.6 1.5.2 2.6.1 2.9.8.8 1.2 1.8 1.2 3 0 4.3-2.6 5.2-5.1 5.5.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6a11.4 11.4 0 0 0 7.7-10.8C23.4 5.6 18.3.5 12 .5z"/></svg>
-          GitHub
-        </a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <div class="hero-copy reveal">
-          <div class="eyebrow">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            GraalVM Native Image · v1.0.0 已发布
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="orb orb-a"></span>
+        <span class="orb orb-b"></span>
+        <span class="orb orb-c"></span>
+        <span class="grid-mask"></span>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="pulse-dot"></span>易趋 EasyTrack 出品 · 个人独立版 <code>pm-ai</code> v1.0.0</p>
+          <h1 class="reveal" style="--d:.08s">易趋灵犀<span class="hero-line text-gradient">灵犀一点，想法直接落地</span></h1>
+          <p class="hero-lead reveal" style="--d:.16s">易趋 EasyTrack 推出的本地 AI 智能体工作台。基于易趋 AI 引擎，打包成<b>一个原生可执行文件</b>：不用装 JVM、不用 Docker、不用外部数据库，模型、技能、工具与数据都留在你自己的电脑里。</p>
+          <div class="hero-actions reveal" style="--d:.24s">
+            <a class="btn btn-primary" href="#download">下载 v1.0.0</a>
+            <a class="btn btn-ghost" href="#engine">看看引擎怎么跑</a>
           </div>
-          <h1>本地运行的<br><span class="text-gradient">AI Agent 工作台</span></h1>
-          <p class="hero-lead">
-            pm-ai 把完整的工作台编译成一个原生可执行文件：前端内嵌、SQLite 存储、工具调用与 MCP / A2A 接入开箱可用。双击运行，数据留在本机。
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/suyouwanggang/pm-ai/releases/latest/download/pm-ai-win-x64.zip">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M0 3.4 9.8 2v9.4H0V3.4zm10.9-1.6L24 0v11.4H10.9V1.8zM0 12.6h9.8V22L0 20.6v-8zm10.9 0H24V24l-13.1-1.8v-9.6z"/></svg>
-              下载 Windows 版
-            </a>
-            <a class="btn btn-secondary" href="https://github.com/suyouwanggang/pm-ai/releases/latest/download/pm-ai-linux-x64.tar.gz">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c-1.7 0-3 1.5-3 3.5 0 1.2.5 2.2 1.2 2.9-.3.5-.6 1.1-.8 1.8-1.4 1-3 2.7-3.8 5-.9 2.4-.5 4.7.8 5.9.7.6 1.6.9 2.5.9.6 0 1.2-.1 1.8-.3.4.2.8.3 1.3.3s.9-.1 1.3-.3c.6.2 1.2.3 1.8.3.9 0 1.8-.3 2.5-.9 1.3-1.2 1.7-3.5.8-5.9-.8-2.3-2.4-4-3.8-5-.2-.7-.5-1.3-.8-1.8.7-.7 1.2-1.7 1.2-2.9C15 3.5 13.7 2 12 2zm-1.7 3.4a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm3.4 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zM10 8.3c.7.2 1.3.3 2 .3s1.3-.1 2-.3c.8 1 1.8 2.3 2.4 4 .7 1.9.5 3.4-.3 4.1-.9.8-2.5.7-3.7-.3h-.8c-1.2 1-2.8 1.1-3.7.3-.8-.7-1-2.2-.3-4.1.6-1.7 1.6-3 2.4-4zm-3.4 4.1a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4zm10.8 0a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4z"/></svg>
-              下载 Linux 版
-            </a>
-            <a class="btn btn-ghost" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">
-              查看 GitHub
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <ul class="hero-meta" aria-label="产品要点">
-            <li>无需安装 Java</li>
-            <li>空白库开箱初始化</li>
-            <li>内置 60 天通用试用授权</li>
-          </ul>
+          <dl class="hero-facts reveal" style="--d:.32s">
+            <div><dt>零依赖</dt><dd>单个可执行文件</dd></div>
+            <div><dt>本地优先</dt><dd>SQLite 存储</dd></div>
+            <div><dt>随包试用</dt><dd>内置 60 天授权</dd></div>
+          </dl>
         </div>
 
-        <div class="hero-visual reveal" aria-hidden="true">
-          <div class="glow glow-a"></div>
-          <div class="glow glow-b"></div>
+        <div class="hero-visual reveal" style="--d:.2s" aria-label="易趋灵犀工作台界面示意">
+          <div class="glow-ring" aria-hidden="true"></div>
           <div class="app-window">
             <div class="window-bar">
-              <div class="window-dots"><i></i><i></i><i></i></div>
-              <div class="window-url">http://localhost:8000/pm/</div>
-              <div class="window-badge">本地模式</div>
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              <span class="window-url">127.0.0.1:8000/pm</span>
+              <span class="window-tag">本地运行</span>
             </div>
-            <div class="window-body">
-              <aside class="mock-sidebar">
-                <div class="mock-logo">
-                  <span class="mock-logo-mark">p</span>
-                  <span>pm-ai</span>
-                </div>
-                <div class="mock-new">＋ 新建对话</div>
-                <div class="mock-label">最近会话</div>
-                <div class="mock-session active"><span class="dot cyan"></span>周报脚本生成</div>
-                <div class="mock-session"><span class="dot violet"></span>接口文档整理</div>
-                <div class="mock-session"><span class="dot green"></span>数据看板原型</div>
-                <div class="mock-session"><span class="dot amber"></span>会议纪要拆解</div>
-                <div class="mock-sidebar-foot">
-                  <span class="status-led"></span>
-                  SQLite · 仅本机
-                </div>
+            <div class="app-body">
+              <aside class="app-side">
+                <div class="app-logo"><span class="app-logo-mark">灵</span><span>灵犀 AI</span></div>
+                <div class="side-item active">开启新对话</div>
+                <div class="side-item">智能体</div>
+                <div class="side-item">AI 文件</div>
+                <div class="side-item">我的记忆</div>
+                <div class="side-item">AI 任务</div>
+                <div class="side-label">全部会话</div>
+                <div class="side-skeleton"></div>
+                <div class="side-skeleton short"></div>
               </aside>
-              <div class="mock-main">
-                <div class="mock-head">
-                  <div>
-                    <div class="mock-title">周报脚本生成</div>
-                    <div class="mock-sub">工具调用 · Skill</div>
-                  </div>
-                  <div class="mock-avatar">PM</div>
-                </div>
-                <div class="mock-chat">
-                  <div class="msg user">帮我读取本周的 Excel 数据，汇总后生成一份周报。</div>
-                  <div class="msg-badge">
-                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.6 8 12 11.7 5.4 8 12 4.3zM5 9.8l6 3.4v6.5l-6-3.3V9.8zm14 0v6.6l-6 3.3v-6.5l6-3.4z"/></svg>
-                    已调用 Skill：excel-report
-                  </div>
-                  <div class="msg assistant">
-                    <div class="msg-line long"></div>
-                    <div class="msg-line medium"></div>
-                    <div class="result-card">
-                      <div class="result-icon">✓</div>
-                      <div>
-                        <div class="result-title">周报已生成</div>
-                        <div class="result-desc">共汇总 24 条任务 · 3 个风险项</div>
-                      </div>
+              <div class="app-main">
+                <div class="chat-stream">
+                  <div class="bubble user">帮我梳理本周项目风险，并生成一份汇报清单</div>
+                  <div class="bubble ai">
+                    <div class="trace">
+                      <span class="trace-chip">理解意图</span>
+                      <span class="trace-chip">检索能力</span>
+                      <span class="trace-chip">调用工具</span>
+                      <span class="trace-chip pulse">生成结果</span>
                     </div>
-                    <div class="msg-line short"></div>
+                    <div class="ai-lines">
+                      <div class="ai-line" style="--w:86%;--delay:0s"></div>
+                      <div class="ai-line" style="--w:72%;--delay:.35s"></div>
+                      <div class="ai-line" style="--w:91%;--delay:.7s"></div>
+                      <div class="ai-line short" style="--w:46%;--delay:1.05s"></div>
+                    </div>
+                    <div class="typing"><span class="caret"></span><span class="typing-text">正在整理风险清单并输出文件…</span></div>
                   </div>
-                  <div class="mock-input">
-                    <span>输入指令，或 @ 引用文件…</span>
-                    <div class="send-btn">↑</div>
+                  <div class="bubble ai small">
+                    <div class="deliver-row"><span class="file-ico">XLSX</span><span>本周项目风险清单.xlsx</span><span class="ok">已生成</span></div>
                   </div>
+                </div>
+                <div class="chat-input">
+                  <span>描述你的任务，或 @ 引用文件与能力…</span>
+                  <span class="send-btn" aria-hidden="true">↑</span>
                 </div>
               </div>
             </div>
           </div>
+          <div class="float-card fc-1"><b>Tool</b><span>本地工具已注册</span></div>
+          <div class="float-card fc-2"><b>Skill</b><span>流程一键复用</span></div>
+          <div class="float-card fc-3"><b>Schedule</b><span>定时自动执行</span></div>
         </div>
       </div>
 
+      <div class="container stats-strip reveal">
+        <div class="stat"><strong><span class="counter" data-count="1">1</span></strong><span>原生可执行文件</span></div>
+        <div class="stat"><strong><span class="counter" data-count="0">0</span></strong><span>JVM / Docker 依赖</span></div>
+        <div class="stat"><strong><span class="counter" data-count="7">0</span></strong><span>能力形态统一调度</span></div>
+        <div class="stat"><strong><span class="counter" data-count="60">0</span><small>天</small></strong><span>公开包内置试用</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
       <div class="container">
-        <div class="stats-strip reveal">
-          <div class="stat">
-            <strong>1</strong>
-            <span>个原生可执行文件</span>
+        <div class="section-head reveal">
+          <p class="kicker">About · 关于易趋</p>
+          <h2>易趋 EasyTrack 与易趋灵犀</h2>
+          <p>易趋灵犀不是凭空出现的新玩具，它来自易趋 EasyTrack 多年企业级项目管理实践与 AI 引擎积累，面向个人用户做的一次「轻装独立」交付。</p>
+        </div>
+
+        <div class="about-grid">
+          <article class="about-card reveal">
+            <div class="about-badge company">01</div>
+            <h3>易趋 EasyTrack</h3>
+            <p>企业级项目管理平台。长期服务于项目组合、研发管理、合同、工时、预算与协同等企业场景，官方对外站点：</p>
+            <a class="text-link" href="https://www.etppm.com/" target="_blank" rel="noopener">www.etppm.com <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="about-card reveal" style="--d:.1s">
+            <div class="about-badge engine">02</div>
+            <h3>易趋 AI 引擎 et-ai</h3>
+            <p>沉淀在企业平台里的 AI 内核：负责对话主循环、拦截器链、能力注册与分发、确认与留痕。七类能力形态在同一套机制下被检索、调度与观测。</p>
+            <ul class="mini-tags">
+              <li>对话主循环</li><li>拦截器链</li><li>能力注册中心</li><li>执行留痕</li>
+            </ul>
+          </article>
+          <article class="about-card reveal" style="--d:.2s">
+            <div class="about-badge lingxi">03</div>
+            <h3>易趋灵犀 EasyTrack Mind</h3>
+            <p>把易趋 AI 引擎封装成个人独立版（仓库名 <code>pm-ai</code>）：原生可执行文件、本地 SQLite、前端内嵌，Windows / Linux 解压即用，模型与数据由自己掌握。</p>
+            <ul class="mini-tags">
+              <li>单文件运行</li><li>本地数据</li><li>个人工作台</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="relation-panel reveal">
+          <div class="relation-title">三者的关系</div>
+          <div class="relation-flow" aria-label="易趋 EasyTrack、易趋 AI 引擎与易趋灵犀的关系">
+            <div class="rel-node">
+              <span class="rel-k">企业平台</span>
+              <strong>易趋 EasyTrack</strong>
+              <small>业务场景 · 能力沉淀</small>
+            </div>
+            <div class="rel-arrow" aria-hidden="true"><span class="flow-dash"></span><em>沉淀 &amp; 接入</em></div>
+            <div class="rel-node core">
+              <span class="rel-k">共享内核</span>
+              <strong>易趋 AI 引擎 et-ai</strong>
+              <small>主循环 · 拦截器 · 能力调度</small>
+            </div>
+            <div class="rel-arrow" aria-hidden="true"><span class="flow-dash"></span><em>本地封装</em></div>
+            <div class="rel-node">
+              <span class="rel-k">个人独立版</span>
+              <strong>易趋灵犀</strong>
+              <small>pm-ai · 原生可执行文件</small>
+            </div>
           </div>
-          <div class="stat">
-            <strong>0</strong>
-            <span>JVM / Docker 依赖</span>
-          </div>
-          <div class="stat">
-            <strong>本地</strong>
-            <span>SQLite 与本地目录</span>
-          </div>
-          <div class="stat">
-            <strong>MCP / A2A</strong>
-            <span>开放协议接入</span>
-          </div>
+          <p class="relation-note">一句话理解：<b>易趋 EasyTrack</b> 提供企业级业务土壤与产品体系，<b>et-ai</b> 是其中沉淀出的 AI 引擎，<b>易趋灵犀</b> 把这套引擎装进个人电脑，独立运行、本地使用。</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="features">
+    <section class="section section-alt" id="features">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-kicker">Why pm-ai</span>
-          <h2>像桌面软件一样简单，<br>像 Agent 平台一样完整</h2>
-          <p>不用先装运行时、再配一堆环境变量。解压、运行、打开浏览器，就够了。</p>
+          <p class="kicker">Features · 产品特性</p>
+          <h2>把智能体工作台，收进一个文件里</h2>
+          <p>从启动、对话到扩展，尽量少折腾：没有安装器依赖，没有外部中间件，配置与数据都看得见、带得走。</p>
         </div>
-
-        <div class="value-grid">
-          <article class="value-card reveal">
-            <div class="value-icon">
-              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v14h14V5H5zm2.5 3.5L11 12l-3.5 3.5L9 17l5-5-5-5-1.5 1.5z"/></svg>
-            </div>
-            <h3>解压即用</h3>
-            <p>Windows 双击 <code>run.bat</code>，Linux 执行 <code>./run.sh</code>，再用浏览器打开本地地址即可。不用安装 JVM，也不用起容器。</p>
-          </article>
-          <article class="value-card reveal">
-            <div class="value-icon">
-              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 3 5v6c0 5.6 3.8 10.8 9 12 5.2-1.2 9-6.4 9-12V5l-9-4zm0 2.2 7 3.1V11c0 4.6-3 9-7 10.1C8 20 5 15.6 5 11V6.3l7-3.1zm0 3.3a3 3 0 0 0-3 3v1H8v6h8v-6h-1v-1a3 3 0 0 0-3-3zm0 2a1 1 0 0 1 1 1v1h-2v-1a1 1 0 0 1 1-1z"/></svg>
-            </div>
-            <h3>数据留在本机</h3>
-            <p>服务只监听本机，数据保存在 SQLite 与本地工作目录。可备份、可迁移，不强制上云，适合内网与隐私敏感场景。</p>
-          </article>
-          <article class="value-card reveal">
-            <div class="value-icon">
-              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 2h6a2 2 0 0 1 2 2v2h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3V4a2 2 0 0 1 2-2zm0 2v2h6V4H9zM4 8v10h16V8H4zm4 3h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>
-            </div>
-            <h3>完整 Agent 能力</h3>
-            <p>多轮对话、工具调用、Skill、脚本型 API 与插件扩展一套齐全，按需接入 MCP 工具与远程 A2A 智能体。</p>
-          </article>
-        </div>
-
         <div class="feature-grid">
           <article class="feature-card reveal">
-            <div class="feature-top">
-              <span class="feature-icon cyan">
-                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 2 7l10 5 10-5-10-5zm0 2.3L18.6 7 12 9.7 5.4 7 12 4.3zM2 12l10 5 10-5v2l-10 5-10-5v-2zm0 5 10 5 10-5v2l-10 5-10-5v-2z"/></svg>
-              </span>
-              <span class="tag">Native</span>
-            </div>
-            <h3>单文件原生可执行</h3>
-            <p>GraalVM Native Image 编译为 Windows <code>pm-ai.exe</code> / Linux 原生二进制，前端资源内嵌在二进制中，没有额外安装步骤。</p>
+            <div class="feature-icon">01</div>
+            <h3>单个原生可执行文件</h3>
+            <p>Windows 下是 <code>pm-ai.exe</code>，Linux 下是一个二进制文件；前端资源与运行时全部内嵌，解压即启动。</p>
+          </article>
+          <article class="feature-card reveal" style="--d:.06s">
+            <div class="feature-icon">02</div>
+            <h3>数据留在本机</h3>
+            <p>会话、记忆、文件与配置存放在本地 SQLite 与数据目录中，不依赖外部数据库，也便于备份与迁移。</p>
+          </article>
+          <article class="feature-card reveal" style="--d:.12s">
+            <div class="feature-icon">03</div>
+            <h3>模型自由接入</h3>
+            <p>在「模型接入」里配置自己的模型接口地址与 API Key，随包不携带任何供应商密钥。</p>
           </article>
           <article class="feature-card reveal">
-            <div class="feature-top">
-              <span class="feature-icon violet">
-                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 2c4.4 0 8 3.6 8 8 0 1.9-.7 3.7-1.8 5.1L17 11l-3.5 2.5L12 8l-1.5 5.5L7 11l-1.2 6.1A7.9 7.9 0 0 1 4 12c0-4.4 3.6-8 8-8z"/></svg>
-              </span>
-              <span class="tag">Local-first</span>
+            <div class="feature-icon">04</div>
+            <h3>七类能力形态</h3>
+            <p>API、Tool、Agent、Skill、MCP、A2A、脚本统一注册、统一检索、统一调度，能力边界清晰。</p>
+            <div class="cap-chips">
+              <span>API</span><span>Tool</span><span>Agent</span><span>Skill</span><span>MCP</span><span>A2A</span><span>脚本</span>
             </div>
-            <h3>本地优先的存储</h3>
-            <p>运行期数据保存在 <code>data/</code>、<code>ai-data-root/</code> 与 <code>logs/</code>，升级时保留；内置 <code>backup.bat</code> / <code>backup.sh</code> 一键备份。</p>
           </article>
-          <article class="feature-card reveal">
-            <div class="feature-top">
-              <span class="feature-icon green">
-                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4zm0 2a2 2 0 0 0-2 2v1h4V6a2 2 0 0 0-2-2zM7 9a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1H7zm5 2a3 3 0 0 1 1.5 5.6V18h-3v-1.4A3 3 0 0 1 12 11z"/></svg>
-              </span>
-              <span class="tag">Agent</span>
-            </div>
-            <h3>对话与工具调用</h3>
-            <p>面向任务的对话主循环，支持工具调用与执行过程展示，让分析数据、生成文档、构建页面在一个会话里完成。</p>
+          <article class="feature-card reveal" style="--d:.06s">
+            <div class="feature-icon">05</div>
+            <h3>Skill 与脚本沉淀流程</h3>
+            <p>把多步操作写成 Skill 或脚本型 API，注册后即可在对话里被检索和复用，例如 PPT 生成、PDF 处理、网页抓取。</p>
           </article>
-          <article class="feature-card reveal">
-            <div class="feature-top">
-              <span class="feature-icon amber">
-                <svg viewBox="0 0 24 24"><path fill="currentColor" d="m8 4-6 8 6 8 1.6-1.2L4.4 12l5.2-6.8L8 4zm8 0-1.6 1.2L19.6 12l-5.2 6.8L16 20l6-8-6-8zm-2.3 2.2-3.4 11.6 1.9.6 3.4-11.6-1.9-.6z"/></svg>
-              </span>
-              <span class="tag">Skill</span>
-            </div>
-            <h3>Skill 与脚本 API</h3>
-            <p>把高频流程沉淀为可复用的 Skill 与脚本型 API，让 Agent 按既定步骤稳定执行，也能被外部流程调用。</p>
-          </article>
-          <article class="feature-card reveal">
-            <div class="feature-top">
-              <span class="feature-icon blue">
-                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6zM6 6v2h2V6H6zm10 0v2h2V6h-2zM6 16v2h2v-2H6zm10 0v2h2v-2h-2z"/></svg>
-              </span>
-              <span class="tag">MCP / A2A</span>
-            </div>
-            <h3>开放协议接入</h3>
-            <p>支持接入 MCP 服务器扩展工具，也可连接远程 A2A 智能体，把本地工作台与外部能力连接起来。</p>
-          </article>
-          <article class="feature-card reveal">
-            <div class="feature-top">
-              <span class="feature-icon pink">
-                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M10.6 3.3a1 1 0 0 1 1.6-.8l1.3 1 1.6-.2a1 1 0 0 1 1.1.8l.5 1.5 1.4.9a1 1 0 0 1 .4 1.3l-.7 1.4.3 1.6a1 1 0 0 1-.8 1.1l-1.5.5-.9 1.4a1 1 0 0 1-1.3.4l-1.4-.7-1.6.3a1 1 0 0 1-1.1-.8l-.5-1.5-1.4-.9a1 1 0 0 1-.4-1.3l.7-1.4-.3-1.6a1 1 0 0 1 .8-1.1l1.5-.5.9-1.4zM12 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm-5 10h10v2H7v-2z"/></svg>
-              </span>
-              <span class="tag">Plugin</span>
-            </div>
-            <h3>插件扩展与自带模型</h3>
-            <p>通过插件机制扩展场景；模型 API Key 由你在应用内自行配置，发版包不携带任何供应商凭证。</p>
+          <article class="feature-card reveal" style="--d:.12s">
+            <div class="feature-icon">06</div>
+            <h3>定时任务与运行监控</h3>
+            <p>按周期自动执行任务；请求数、成功率、Token、成本、缓存命中率与能力总数在监控大盘集中呈现。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="download">
+    <section class="section" id="screens">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-kicker">Download</span>
-          <h2>选择你的平台，开始使用</h2>
-          <p>v1.0.0 已发布于 GitHub Releases。包内附带空白数据库与通用试用授权，解压即可启动。</p>
+          <p class="kicker">Screens · 界面实录</p>
+          <h2>真实界面，不画概念图</h2>
+          <p>以下截图来自本机全新实例自动截取（未配置模型、不含任何个人数据），展示易趋灵犀的登录、能力管理与运行监控界面。</p>
+        </div>
+
+        <div class="shots reveal">
+          <div class="shot-tabs" role="tablist" aria-label="界面截图切换">
+            <button class="shot-tab active" role="tab" aria-selected="true" data-shot="login">01 登录入口</button>
+            <button class="shot-tab" role="tab" aria-selected="false" data-shot="tools">02 工具矩阵</button>
+            <button class="shot-tab" role="tab" aria-selected="false" data-shot="scripts">03 脚本型 API</button>
+            <button class="shot-tab" role="tab" aria-selected="false" data-shot="monitor">04 运行监控</button>
+          </div>
+          <figure class="shot-stage">
+            <div class="shot-frame">
+              <div class="shot-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="shot-url">127.0.0.1:8090/pm</span></div>
+              <div class="shot-images">
+                <img class="shot-img active" data-shot="login" src="assets/screens/login.webp" width="1440" height="900" alt="易趋灵犀登录页：灵犀 AI 本地登录入口" loading="lazy">
+                <img class="shot-img" data-shot="tools" src="assets/screens/tools.webp" width="1440" height="900" alt="易趋灵犀工具管理页：内置本地工具卡片列表" loading="lazy">
+                <img class="shot-img" data-shot="scripts" src="assets/screens/scripts.webp" width="1440" height="900" alt="易趋灵犀脚本页面：抓取网页正文、本地语音合成、网页拍摄脚本 API" loading="lazy">
+                <img class="shot-img" data-shot="monitor" src="assets/screens/monitor.webp" width="1440" height="900" alt="易趋灵犀监控大盘：请求、Token、成本与能力总数" loading="lazy">
+                <div class="shot-scan" aria-hidden="true"></div>
+              </div>
+            </div>
+            <figcaption class="shot-caption" aria-live="polite">
+              <p class="shot-cap active" data-shot="login"><b>登录入口</b>固定公司、无验证码；首次启动自动生成本机管理员，首次登录会提示修改初始密码。</p>
+              <p class="shot-cap" data-shot="tools"><b>工具矩阵</b>内置工具以卡片呈现功能与使用时机，支持关键字搜索与分页，本机全新实例注册 153 个本地工具。</p>
+              <p class="shot-cap" data-shot="scripts"><b>脚本型 API</b>把网页抓取、语音合成、网页拍摄等脚本封装为可检索、可调用的能力（本机内置 3 个脚本 API）。</p>
+              <p class="shot-cap" data-shot="monitor"><b>运行监控</b>请求数、成功率、Token、成本、缓存命中率与能力总数集中呈现，支持时间范围切换与审计。</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt engine-section" id="engine">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Engine · 引擎架构</p>
+          <h2>一次对话，引擎里发生了什么</h2>
+          <p>易趋灵犀沿用了易趋 AI 引擎的核心链路：模型负责思考，拦截器负责秩序，能力注册中心负责把「想法」接到「可执行的动作」。</p>
+        </div>
+
+        <div class="pipeline reveal" aria-label="引擎分层结构">
+          <div class="pipe-col">
+            <h3>接入层</h3>
+            <ul>
+              <li>Web 工作台 / 内嵌对话页</li>
+              <li>本地 HTTP API</li>
+              <li>MCP / A2A 客户端接入</li>
+            </ul>
+          </div>
+          <div class="pipe-arrow" aria-hidden="true">⇄</div>
+          <div class="pipe-col core">
+            <h3>引擎层 · et-ai</h3>
+            <ul>
+              <li>对话主循环与上下文装配</li>
+              <li>拦截器链：注入 / 防护 / 确认 / 防呆</li>
+              <li>能力注册、检索与请求分派</li>
+              <li>上下文快照、执行日志与指标</li>
+            </ul>
+          </div>
+          <div class="pipe-arrow" aria-hidden="true">⇄</div>
+          <div class="pipe-col">
+            <h3>能力层</h3>
+            <ul>
+              <li>API · Tool · 脚本</li>
+              <li>Agent · 子 Agent</li>
+              <li>Skill · MCP · A2A</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flow-wrap">
+          <div class="flow-line" aria-hidden="true"></div>
+          <ol class="flow-steps">
+            <li class="flow-step reveal">
+              <span class="step-no">01</span>
+              <h3>会话与上下文</h3>
+              <p>接收用户消息，装配系统提示词、历史会话、记忆与业务上下文，并记录本次请求快照。</p>
+            </li>
+            <li class="flow-step reveal" style="--d:.08s">
+              <span class="step-no">02</span>
+              <h3>理解与规划</h3>
+              <p>模型识别意图与约束，判断直接回答还是调用能力，并规划后续步骤。</p>
+            </li>
+            <li class="flow-step reveal" style="--d:.16s">
+              <span class="step-no">03</span>
+              <h3>能力检索</h3>
+              <p>按意图在已注册的七类能力中检索候选，取回参数定义、说明与调用方式。</p>
+            </li>
+            <li class="flow-step reveal" style="--d:.24s">
+              <span class="step-no">04</span>
+              <h3>确认与执行</h3>
+              <p>有副作用的动作先下发确认卡片；确认后由分派器路由到对应执行器完成调用。</p>
+            </li>
+            <li class="flow-step reveal" style="--d:.32s">
+              <span class="step-no">05</span>
+              <h3>观测与回流</h3>
+              <p>执行结果、错误与日志回填上下文，模型继续推理、纠偏或补充调用，直到任务收敛。</p>
+            </li>
+            <li class="flow-step reveal" style="--d:.4s">
+              <span class="step-no">06</span>
+              <h3>交付与留痕</h3>
+              <p>以流式回答、文件或网页应用交付结果；执行记录与监控指标随时可回查。</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="defs-block">
+          <div class="sub-head reveal">
+            <h3>关键定义：七类能力形态</h3>
+            <p>统一注册到能力注册中心，供模型按意图检索与调用。</p>
+          </div>
+          <div class="defs-grid">
+            <article class="def-card reveal"><h4><span>API</span>平台接口能力</h4><p>以 <code>apiCode</code> 标识的可调用接口，既服务对话，也可被外部系统或脚本复用。</p></article>
+            <article class="def-card reveal" style="--d:.04s"><h4><span>Tool</span>原子工具</h4><p>封装单一动作的本地工具，覆盖读写文件、检索、生成内容、处理数据等。</p></article>
+            <article class="def-card reveal" style="--d:.08s"><h4><span>Agent</span>智能体</h4><p>带角色与任务边界的执行单元；复杂任务可拆给子 Agent，支持后台运行与结果回传。</p></article>
+            <article class="def-card reveal" style="--d:.12s"><h4><span>Skill</span>技能</h4><p>用目录、说明与脚本沉淀的可复用流程，例如 PPT 生成、PDF 处理、Mermaid 图表。</p></article>
+            <article class="def-card reveal" style="--d:.16s"><h4><span>MCP</span>外部工具协议</h4><p>通过 Model Context Protocol 接入外部工具服务器，发现并调用其工具。</p></article>
+            <article class="def-card reveal" style="--d:.2s"><h4><span>A2A</span>远程智能体协议</h4><p>通过 Agent-to-Agent 协议连接远程智能体，把任务委派给外部 Agent。</p></article>
+            <article class="def-card reveal" style="--d:.24s"><h4><span>脚本</span>脚本型能力</h4><p>把 Python 等脚本封装为 API，注册后与内置能力同等参与检索与调度。</p></article>
+          </div>
+        </div>
+
+        <div class="dev-block">
+          <div class="dev-copy reveal">
+            <p class="kicker">Development · 开发与扩展点</p>
+            <h3>从哪里接入你的能力？</h3>
+            <p>引擎通过注解、目录与标准协议发现能力，无需改动主循环。下面是几个典型扩展点：</p>
+            <ul class="dev-list">
+              <li><b>声明工具</b>：用 <code>@Tool</code> 声明工具名与用途，用 <code>@ToolParam</code> 描述参数、必填与别名，启动后进入工具注册表。</li>
+              <li><b>暴露平台 API</b>：通过 <code>@AiApiFunction</code> 或自定义 API 配置注册 <code>apiCode</code>，供对话与外部调用共享。</li>
+              <li><b>编写 Skill</b>：在技能目录中放置说明与脚本，启动扫描后注册为可复用流程。</li>
+              <li><b>接入协议生态</b>：在管理页配置 MCP 服务器或 A2A 远程智能体，将外部能力纳入同一检索与调度链路。</li>
+            </ul>
+          </div>
+          <div class="code-card reveal" style="--d:.1s">
+            <div class="code-head"><span>EchoTool.java</span><button class="copy-btn" data-copy="@Tool(name = &quot;et_demo_echo&quot;, description = &quot;回显输入文本。&quot;)&#10;public String echo(@ToolParam(description = &quot;要回显的文本&quot;) String text) {&#10;    return text;&#10;}">复制</button></div>
+            <pre><code><span class="c-ann">@Tool</span>(name = <span class="c-str">"et_demo_echo"</span>, description = <span class="c-str">"回显输入文本。"</span>)
+<span class="c-kw">public</span> String echo(
+    <span class="c-ann">@ToolParam</span>(description = <span class="c-str">"要回显的文本"</span>) String text) {
+    <span class="c-kw">return</span> text;
+}</code></pre>
+            <p class="code-note">示例为简化写法。模型只需知道「有这样一个能力、何时用」，路由与执行由引擎约定承担。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Download · 下载安装</p>
+          <h2>选一个平台，解压就用</h2>
+          <p>公开包内置 60 天通用试用授权，不限制试用次数；无需申请测试 Key，下载后即可启动体验。</p>
         </div>
 
         <div class="download-grid">
           <article class="download-card reveal">
-            <div class="download-head">
-              <div class="os-icon windows">
-                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M0 3.4 9.8 2v9.4H0V3.4zm10.9-1.6L24 0v11.4H10.9V1.8zM0 12.6h9.8V22L0 20.6v-8zm10.9 0H24V24l-13.1-1.8v-9.6z"/></svg>
-              </div>
-              <div>
-                <h3>Windows x64</h3>
-                <p>便携版 · <code>.zip</code></p>
-              </div>
-            </div>
-            <ol class="steps">
-              <li><span>1</span>解压 <code>pm-ai-win-x64.zip</code></li>
-              <li><span>2</span>双击 <code>run.bat</code> 启动</li>
-              <li><span>3</span>浏览器访问 <code>http://localhost:8000/pm/</code></li>
-            </ol>
-            <a class="btn btn-primary btn-block" href="https://github.com/suyouwanggang/pm-ai/releases/latest/download/pm-ai-win-x64.zip">
-              下载 Windows 版
-              <span aria-hidden="true">↓</span>
-            </a>
-            <p class="download-note">默认端口 8000，被占用时会在 8000–8010 之间自动顺延。</p>
-          </article>
-
-          <article class="download-card reveal">
-            <div class="download-head">
-              <div class="os-icon linux">
-                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c-1.7 0-3 1.5-3 3.5 0 1.2.5 2.2 1.2 2.9-.3.5-.6 1.1-.8 1.8-1.4 1-3 2.7-3.8 5-.9 2.4-.5 4.7.8 5.9.7.6 1.6.9 2.5.9.6 0 1.2-.1 1.8-.3.4.2.8.3 1.3.3s.9-.1 1.3-.3c.6.2 1.2.3 1.8.3.9 0 1.8-.3 2.5-.9 1.3-1.2 1.7-3.5.8-5.9-.8-2.3-2.4-4-3.8-5-.2-.7-.5-1.3-.8-1.8.7-.7 1.2-1.7 1.2-2.9C15 3.5 13.7 2 12 2zm-1.7 3.4a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm3.4 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zM10 8.3c.7.2 1.3.3 2 .3s1.3-.1 2-.3c.8 1 1.8 2.3 2.4 4 .7 1.9.5 3.4-.3 4.1-.9.8-2.5.7-3.7-.3h-.8c-1.2 1-2.8 1.1-3.7.3-.8-.7-1-2.2-.3-4.1.6-1.7 1.6-3 2.4-4z"/></svg>
-              </div>
-              <div>
-                <h3>Linux x64</h3>
-                <p>原生二进制 · <code>.tar.gz</code></p>
-              </div>
-            </div>
-            <div class="code-block">
-              <pre><code>tar -xzf pm-ai-linux-x64.tar.gz
-cd pm-ai-linux-x64
-./run.sh</code></pre>
-              <button class="copy-btn" data-copy="tar -xzf pm-ai-linux-x64.tar.gz
-cd pm-ai-linux-x64
-./run.sh" aria-label="复制 Linux 启动命令">复制</button>
-            </div>
-            <a class="btn btn-secondary btn-block" href="https://github.com/suyouwanggang/pm-ai/releases/latest/download/pm-ai-linux-x64.tar.gz">
-              下载 Linux 版
-              <span aria-hidden="true">↓</span>
-            </a>
-            <p class="download-note">需要 glibc ≥ 2.34；启动后访问 <code>http://localhost:8000/pm/</code>。</p>
-          </article>
-        </div>
-
-        <p class="download-foot reveal">
-          历史版本与完整资产见
-          <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">GitHub Releases</a>。
-          所有下载均来自本仓库 Release，不经过第三方镜像。
-        </p>
-      </div>
-    </section>
-
-    <section class="section" id="verify">
-      <div class="container">
-        <div class="verify-layout">
-          <div class="verify-copy reveal">
-            <span class="section-kicker">Verify</span>
-            <h2>干净、可校验的分发</h2>
-            <p>发布包经过统一清理与打包，不包含供应商 Key、本机个人数据或调试符号。每个压缩包都提供 SHA-256 校验和，并对校验和文件做 GPG 分离签名。</p>
-            <ul class="check-list">
-              <li><span class="check">✓</span><div><strong>无调试信息</strong><br>原生二进制已关闭调试信息，无 PDB、<code>.debug</code> 节与符号表。</div></li>
-              <li><span class="check">✓</span><div><strong>无凭证与个人数据</strong><br>发版包不携带任何模型 Key，数据库为空白初始化状态。</div></li>
-              <li><span class="check">✓</span><div><strong>可独立验证</strong><br>使用仓库公钥验证 <code>SHA256SUMS.txt.asc</code>，再核对压缩包摘要。</div></li>
+            <div class="os-badge">WIN</div>
+            <h3>Windows x64</h3>
+            <p class="os-meta">Windows 10 / 11 · 约 202 MB · 解压运行 <code>run.bat</code></p>
+            <a class="btn btn-primary btn-block" href="https://github.com/suyouwanggang/pm-ai/releases/download/v1.0.0/pm-ai-win-x64.zip" target="_blank" rel="noopener">下载 pm-ai-win-x64.zip</a>
+            <ul class="steps">
+              <li>解压到任意目录</li>
+              <li>双击 <code>run.bat</code>（8000–8010 自动顺延端口）</li>
+              <li>用浏览器打开提示的本地地址</li>
             </ul>
-          </div>
+          </article>
+          <article class="download-card reveal" style="--d:.1s">
+            <div class="os-badge linux">LNX</div>
+            <h3>Linux x64</h3>
+            <p class="os-meta">glibc ≥ 2.34 · 约 188 MB · 运行 <code>./run.sh</code></p>
+            <a class="btn btn-primary btn-block" href="https://github.com/suyouwanggang/pm-ai/releases/download/v1.0.0/pm-ai-linux-x64.tar.gz" target="_blank" rel="noopener">下载 pm-ai-linux-x64.tar.gz</a>
+            <ul class="steps">
+              <li>解压到任意目录</li>
+              <li>执行 <code>./run.sh</code></li>
+              <li>用浏览器打开提示的本地地址</li>
+            </ul>
+          </article>
+        </div>
 
-          <div class="verify-panel reveal">
-            <div class="panel-head">
-              <span class="panel-title">GPG 指纹</span>
-              <button class="copy-btn" data-copy="679829F19AFCF57309AD1E385D817847771C01F2" aria-label="复制 GPG 指纹">复制</button>
-            </div>
-            <div class="fingerprint">679829F1 9AFCF573 09AD1E38 5D817847 771C01F2</div>
-            <div class="panel-divider"></div>
-            <div class="panel-head">
-              <span class="panel-title">校验命令</span>
-              <button class="copy-btn" data-copy="gpg --import pm-ai-release-key.asc
-gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
-sha256sum -c SHA256SUMS.txt" aria-label="复制校验命令">复制</button>
-            </div>
-            <div class="code-block dark">
-              <pre><code><span class="cmd-comment"># 导入发布公钥并验证校验和文件</span>
-gpg --import pm-ai-release-key.asc
-gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
-sha256sum -c SHA256SUMS.txt</code></pre>
-            </div>
-            <div class="verify-links">
-              <a href="https://github.com/suyouwanggang/pm-ai/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
-              <a href="https://github.com/suyouwanggang/pm-ai/releases/latest/download/SHA256SUMS.txt.asc">SHA256SUMS.txt.asc</a>
-              <a href="https://github.com/suyouwanggang/pm-ai/releases/latest/download/pm-ai-release-key.asc">pm-ai-release-key.asc</a>
-            </div>
-            <p class="panel-note">Windows 可使用 <code>certutil -hashfile pm-ai-win-x64.zip SHA256</code> 核对摘要。</p>
+        <div class="download-note reveal">
+          <div>
+            <h3>首次启动说明</h3>
+            <p>初始管理员账号会改为当前系统用户名（或保留 <code>admin</code>），默认密码为 <code>admin123</code>，首次登录会提示修改。模型 API Key 需在「管理后台 → 模型接入」自行配置。试用授权写入 <code>license/license.lic</code>，到期后替换正式授权即可。</p>
+          </div>
+          <div class="release-links">
+            <a class="text-link" href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">查看全部 Release 与更新日志 <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">查看 GitHub 仓库 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="architecture">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker">Architecture</span>
-          <h2>一个进程，完整闭环</h2>
-          <p>浏览器界面、Web 服务、Agent 引擎与本地存储运行在同一个原生进程里，没有外部中间件依赖。</p>
-        </div>
-
-        <div class="arch-flow reveal" aria-label="pm-ai 架构示意">
-          <div class="arch-node">
-            <span class="arch-index">01</span>
-            <div class="arch-icon">
-              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6v2h3v2H7v-2h3v-2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v10h16V6H4zm2 2h8v2H6V8zm0 4h5v2H6v-2z"/></svg>
-            </div>
-            <h3>浏览器界面</h3>
-            <p>访问 <code>/pm/</code>，内嵌前端资源直接由服务提供</p>
-          </div>
-          <div class="arch-arrow" aria-hidden="true">→</div>
-          <div class="arch-node accent">
-            <span class="arch-index">02</span>
-            <div class="arch-icon">
-              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 2 7l10 5 10-5-10-5zm0 2.3L18.6 7 12 9.7 5.4 7 12 4.3zM2 12l10 5 10-5v2l-10 5-10-5v-2zm0 5 10 5 10-5v2l-10 5-10-5v-2z"/></svg>
-            </div>
-            <h3>Agent 引擎</h3>
-            <p>对话主循环、拦截器链、工具调度与 Skill 执行</p>
-          </div>
-          <div class="arch-arrow" aria-hidden="true">→</div>
-          <div class="arch-node">
-            <span class="arch-index">03</span>
-            <div class="arch-icon">
-              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C7 3 3 6 3 10c0 2 1.2 3.7 3 4.9V19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4.1c1.8-1.2 3-2.9 3-4.9 0-4-4-7-9-7zm0 2c3.9 0 7 2.2 7 5 0 1.4-.9 2.7-2.4 3.6L15 14.5V19H9v-4.5l-1.6-.9C5.9 12.7 5 11.4 5 10c0-2.8 3.1-5 7-5zm-2 5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm4 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
-            </div>
-            <h3>外部能力</h3>
-            <p>模型 API、MCP 服务器与 A2A 远程智能体</p>
-          </div>
-          <div class="arch-arrow" aria-hidden="true">→</div>
-          <div class="arch-node">
-            <span class="arch-index">04</span>
-            <div class="arch-icon">
-              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v14h14V5H5zm3 3h8v2H8V8zm0 4h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>
-            </div>
-            <h3>本地存储</h3>
-            <p>SQLite 数据库、<code>ai-data-root/</code> 与日志目录</p>
-          </div>
-        </div>
-
-        <div class="arch-notes reveal">
-          <div class="arch-note"><span>部署单位</span><strong>1 个可执行文件</strong></div>
-          <div class="arch-note"><span>运行方式</span><strong>本机进程 · 仅监听本机</strong></div>
-          <div class="arch-note"><span>数据管理</span><strong>可备份 · 可迁移 · 可离线</strong></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="license">
-      <div class="container">
-        <div class="license-card reveal">
-          <div class="license-copy">
-            <span class="section-kicker">License</span>
-            <h2>内置 60 天通用试用授权</h2>
-            <p>v1.0.0 发布包内附带 <code>license/license.lic</code>，不绑定机器，有效期 <strong>2026-12-23 至 2027-02-21</strong>。试用期内解压即可启动。</p>
-            <p>试用到期或需要正式授权时，联系发布者获取正式 <code>license.lic</code>，替换程序目录 <code>license/</code> 下的文件即可。</p>
-          </div>
-          <div class="license-badge" aria-hidden="true">
-            <div class="license-ring">
-              <span class="license-days">60</span>
-              <span class="license-unit">天试用</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="faq">
+    <section class="section section-alt" id="verify">
       <div class="container narrow">
         <div class="section-head reveal">
-          <span class="section-kicker">FAQ</span>
-          <h2>常见问题</h2>
+          <p class="kicker">Verify · 发布校验</p>
+          <h2>先验签，再安装</h2>
+          <p>每次发布同时产出 SHA-256 校验文件与 GPG 分离签名，公钥随 Release 一起提供。</p>
         </div>
+        <div class="verify-card reveal">
+          <div class="verify-row">
+            <span class="verify-label">GPG 公钥指纹</span>
+            <code class="fingerprint">6798 29F1 9AFD 0F57 309A D1E3 85D8 177C 71C0 1F2</code>
+            <button class="copy-btn" data-copy="679829F19AFCF57309AD1E385D817847771C01F2">复制</button>
+          </div>
+          <pre><code><span class="c-cmt"># 1. 导入发布公钥并校验指纹</span>
+gpg --import pm-ai-release-key.asc
+gpg --fingerprint 679829F19AFCF57309AD1E385D817847771C01F2
 
+<span class="c-cmt"># 2. 校验 SHA256SUMS 的签名</span>
+gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
+
+<span class="c-cmt"># 3. 校验下载文件的 SHA-256</span>
+sha256sum -c SHA256SUMS.txt</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container narrow">
+        <div class="section-head reveal">
+          <p class="kicker">FAQ · 常见问题</p>
+          <h2>你可能想先问清楚的事</h2>
+        </div>
         <div class="faq-list">
-          <details class="faq-item reveal" open>
-            <summary>需要安装 Java 吗？</summary>
-            <p>不需要。pm-ai 使用 GraalVM Native Image 编译为原生可执行文件，运行时不依赖 JVM，也不需要 Docker。</p>
+          <details class="reveal" open>
+            <summary>易趋灵犀和易趋 EasyTrack 是什么关系？</summary>
+            <p>易趋 EasyTrack 是企业级项目管理平台（官网 <a class="text-link" href="https://www.etppm.com/" target="_blank" rel="noopener">www.etppm.com</a>）。易趋灵犀（EasyTrack Mind，仓库名 <code>pm-ai</code>）是把易趋 AI 引擎封装成个人独立版的产品：共享同一套引擎能力，但以单机、本地、单文件的方式交付。</p>
           </details>
-          <details class="faq-item reveal">
-            <summary>数据保存在哪里？</summary>
-            <p>运行期数据保存在程序目录的 <code>data/</code>、<code>ai-data-root/</code> 与 <code>logs/</code> 中，升级时保留。可使用内置的 <code>backup.bat</code> / <code>backup.sh</code> 备份，也可以直接复制这些目录迁移。</p>
+          <details class="reveal">
+            <summary>需要安装 Java、Docker 或数据库吗？</summary>
+            <p>都不需要。原生包已内嵌运行时、前端资源与 SQLite，Windows 解压运行 <code>run.bat</code>，Linux 解压运行 <code>./run.sh</code>。</p>
           </details>
-          <details class="faq-item reveal">
-            <summary>支持哪些大模型？API Key 怎么配置？</summary>
-            <p>发版包不携带任何供应商 Key。启动后按页面提示登录，在应用内配置你自己的模型 API Key 与所需服务即可。</p>
+          <details class="reveal">
+            <summary>我的数据存在哪里？</summary>
+            <p>默认在解压目录的 <code>data/ppm_ai.db</code> 以及 <code>ai-data-root/</code> 数据目录中；删除目录前请先备份，升级时可保留数据目录。</p>
           </details>
-          <details class="faq-item reveal">
-            <summary>启动后端口被占用怎么办？</summary>
-            <p>默认监听 8000；如果 8000 已被占用，程序会在 8000–8010 之间自动顺延。请以启动日志中打印的访问地址为准。</p>
+          <details class="reveal">
+            <summary>没有模型 API Key 可以用吗？</summary>
+            <p>可以启动、登录和浏览管理后台，但对话需要先在「模型接入」配置可用的模型接口与 API Key。随包不包含任何供应商密钥。</p>
           </details>
-          <details class="faq-item reveal">
-            <summary>Linux 需要什么环境？</summary>
-            <p>Linux x64，glibc 版本需不低于 2.34。解压后执行 <code>./run.sh</code>，无需安装其他运行时。</p>
+          <details class="reveal">
+            <summary>试用授权包含哪些能力？</summary>
+            <p>公开包默认带 60 天通用试用授权，覆盖日常对话、Skill、定时任务、AIGC、插件等常用能力；MCP Server、A2A Server、连接器、多公司等进阶能力依授权范围开放。</p>
           </details>
-          <details class="faq-item reveal">
-            <summary>如何确认下载的包没有被篡改？</summary>
-            <p>从 Release 下载 <code>SHA256SUMS.txt</code>、<code>SHA256SUMS.txt.asc</code> 与 <code>pm-ai-release-key.asc</code>，按上方“校验”章节导入公钥、验证签名并核对 SHA-256 摘要。</p>
+          <details class="reveal">
+            <summary>可以接入外部 MCP 工具或远程 A2A 智能体吗？</summary>
+            <p>支持在管理后台配置外部 MCP 服务器与 A2A 远程智能体，把它们纳入统一的能力检索与调度；这部分属于对外部能力的接入，和对外提供 MCP/A2A 服务端能力不是同一件事。</p>
           </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-inner reveal">
+        <div>
+          <h2>灵犀一点，想法直接落地</h2>
+          <p>下载易趋灵犀，在自己的电脑上跑起一个 AI 智能体工作台。</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#download">立即下载</a>
+          <a class="btn btn-ghost" href="https://www.etppm.com/" target="_blank" rel="noopener">访问易趋官网</a>
         </div>
       </div>
     </section>
@@ -489,36 +514,47 @@ sha256sum -c SHA256SUMS.txt</code></pre>
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="#top" aria-label="回到顶部">
-          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-            <rect x="2" y="2" width="28" height="28" rx="8" fill="url(#brandGrad)"/>
-            <path d="M9 21V11h5.2c2.4 0 4 1.5 4 3.7s-1.6 3.8-4 3.8H12V21H9zm3-5.7h2c1 0 1.7-.6 1.7-1.5S15 12.3 14 12.3h-2v3zM20.5 21v-7.6h2.7l1.6 4.8 1.6-4.8h2.6V21h-2.2v-4.5L25.2 21h-1.7l-1.6-4.5V21h-1.4z" fill="#06101f"/>
-          </svg>
-          <span>pm-ai</span>
+        <a class="brand" href="#top">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+              <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+              <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+              <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+              <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+            </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
         </a>
-        <p>本地运行的 AI Agent 工作台。<br>一个可执行文件，完整闭环。</p>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
       </div>
       <div class="footer-col">
         <h4>产品</h4>
-        <a href="#features">特性</a>
-        <a href="#download">下载</a>
-        <a href="#verify">校验</a>
-        <a href="#license">授权</a>
+        <a href="#about">关于易趋</a>
+        <a href="#features">产品特性</a>
+        <a href="#screens">界面实录</a>
+        <a href="#engine">引擎架构</a>
       </div>
       <div class="footer-col">
-        <h4>资源</h4>
+        <h4>获取</h4>
+        <a href="#download">下载安装</a>
+        <a href="#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
         <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
-        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Releases</a>
-        <a href="https://github.com/suyouwanggang/pm-ai/issues" target="_blank" rel="noopener">问题反馈</a>
-        <a href="https://github.com/suyouwanggang/pm-ai/releases/latest/download/pm-ai-release-key.asc">发布公钥</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© <span id="year">2026</span> pm-ai</span>
-      <span>下载与版本信息以 GitHub Releases 为准</span>
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 本站为静态推广与分发页</span>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
