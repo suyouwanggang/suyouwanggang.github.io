@@ -136,7 +136,7 @@ content-digest = SHA1_hex(raw)            // SHA-1 十六进制字符串
 
 > ⚠️ **必选校验（对接规范）**：新接入方**必须**携带 `content-digest` 与 `content-date` 签名头；签名不匹配、或 `content-date` 时间与服务器差超过 30 分钟，请求将被拒绝。接入方必须保证请求体与签名 raw 串完全一致（字段顺序影响 SHA-1 结果）。
 >
-> 💡 **向后兼容**：后端对**完全未携带签名头**（`content-digest`）的旧调用方做兼容放行；但**一旦携带签名头即强制完整校验**，任何不一致直接拒绝。安全起见，新接入一律按「必选」实现，不要依赖放行逻辑。
+> 💡 **无兼容放行**：对话接口强制校验签名，缺少 `content-date` 或 `content-digest`、签名不匹配、时间超限一律拒绝（返回「非法请求！」或「页面参数被非法篡改！」）。
 
 ### 5.3 SSE 会话标识 `sse-client-id`
 
@@ -178,7 +178,6 @@ Content-Type: application/json
 | `model` | String | 否 | 模型名称，如 `gpt-3.5-turbo` |
 | `provider` | Object | 否 | 模型网关；结构 `{id, apiurl, apiFormat?}`，`apiFormat` 默认 `chat_completions` |
 | `stream` | Boolean | 否 | 是否流式（引擎固定 SSE 返回） |
-| `tools` / `tools_names` | Array | 否 | 指定本次可用的工具集合 / 工具名列表 |
 | `sessionId` | String | 否 | 会话 ID，用于上下文续接 |
 | `pageContext` | String | 否 | 页面上下文，注入页面顶级对象，供引擎理解当前页面状态 |
 | `agentDefineId` | Integer | 否 | 预定义 AI 智能体 ID，执行时引擎按智能体定义运行 |
@@ -275,7 +274,7 @@ Content-Type: application/json
 | `answer` | 完整回答 | 文本 |
 | `tool_calls` | 触发工具调用 | 工具调用对象数组 |
 | `tool_result` | 工具执行结果 | 工具结果 |
-| `bound_records` | 关联的业务记录 | 记录列表 |
+| `bound_records` | 全量轮次记录快照（请求结束前推一次；包含每轮的完整执行过程：回答、思考、工具调用与工具结果，用于前端恢复历史轮次并保持前缀缓存一致） | 轮次对象数组 |
 | `token_usage` | token 用量统计 | 对象 |
 | `plan_progress_data` | 多步骤计划进度（JSON，`type` 字段区分 page/batch/request） | 对象 |
 | `restart` | 触发重答/重启 | 对象 |
