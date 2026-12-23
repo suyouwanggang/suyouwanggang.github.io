@@ -35,6 +35,7 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="#daily">每日灵犀</a>
         <a href="#about">关于易趋</a>
         <a href="#features">特性</a>
         <a href="#screens">界面实录</a>
@@ -134,7 +135,64 @@
       </div>
     </section>
 
-    <section class="section" id="about">
+    <section class="section daily-section" id="daily">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Daily · 每日灵犀</p>
+          <h2>每天认识一个具体能力</h2>
+          <p>页面按北京时间自动轮换：同一天所有访客看到同一条，第二天自动换下一条。内容来自仓库里的 <code>daily.json</code>。</p>
+        </div>
+        <div class="daily-layout reveal">
+          <article class="daily-card" id="dailyCard">
+            <div class="daily-top">
+              <span class="daily-date" id="dailyDate">今日 · 2026年12月23日</span>
+              <span class="daily-day" id="dailyDay">Day 1</span>
+            </div>
+            <div class="daily-meta">
+              <span class="daily-cat" id="dailyCat">Tool</span>
+              <span class="daily-tag" id="dailyTag">开发扩展</span>
+            </div>
+            <h3 id="dailyTitle">正在加载今日能力…</h3>
+            <p class="daily-summary" id="dailySummary"></p>
+            <p class="daily-detail" id="dailyDetail"></p>
+            <pre class="daily-code" id="dailyCode" hidden><code id="dailyCodeText"></code></pre>
+            <p class="daily-codelang" id="dailyCodeLang" hidden></p>
+            <div class="daily-actions">
+              <a class="text-link" id="dailyLink" href="#engine">查看详情 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="daily-nav">
+              <button type="button" class="daily-btn" id="dailyPrev">← 前一天</button>
+              <span class="daily-pos" id="dailyPos">01 / 14</span>
+              <button type="button" class="daily-btn" id="dailyToday" hidden>回到今天</button>
+              <button type="button" class="daily-btn" id="dailyNext">后一天 →</button>
+            </div>
+          </article>
+          <aside class="daily-side">
+            <div class="feed-card">
+              <h3>产品动态</h3>
+              <ol class="feed-list" id="dailyChangelog">
+                <li class="feed-item">
+                  <span class="feed-date">2026-12-23</span>
+                  <b>v1.0.0</b>
+                  <p>易趋灵犀首个公开版本</p>
+                </li>
+              </ol>
+            </div>
+            <div class="daily-how">
+              <h3>怎么做到每天变</h3>
+              <ul>
+                <li>同一天所有访客看到同一条</li>
+                <li>按北京时间零点自动切到下一天</li>
+                <li>无需后端与构建，内容源为 <code>daily.json</code></li>
+                <li>发布新版本时追加 <code>changelog</code> 即可同步</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about">
       <div class="container">
         <div class="section-head reveal">
           <p class="kicker">About · 关于易趋</p>
@@ -530,6 +588,7 @@ sha256sum -c SHA256SUMS.txt</code></pre>
       </div>
       <div class="footer-col">
         <h4>产品</h4>
+        <a href="#daily">每日灵犀</a>
         <a href="#about">关于易趋</a>
         <a href="#features">产品特性</a>
         <a href="#screens">界面实录</a>
