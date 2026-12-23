@@ -10,7 +10,7 @@
 | ① 单机 | 开发 / 试点 / 小团队 | 1 | 本机 `{homedir}/ai-data-root` | 不需要 | 不需要 | 可选（生产建议开） | 无要求 |
 | ② 多节点 + 共享盘 | 2~5 节点，有 NFS/SMB 共享存储 | 2~5 | 共享挂载 | 不需要（`storage.type=local`） | 不需要（版本轮询兜底） | 每节点 / 独立沙箱宿主 | 按登录用户会话粘性 |
 | ③ 多节点 + 共享盘 + Redis | 2~N 节点，要求跨节点事件秒级生效 | 2~N | 共享挂载 | 不需要（`storage.type=local`） | 需要（`ai.cluster.redis.*`） | 每节点 / 独立沙箱宿主 | 无要求（Redis 承载跨节点状态与锁） |
-| ④ 多节点无共享盘（S3 + Redis，典型 3 节点） | K8s / 弹性扩缩 / 多机房 | 3 起 | 各节点本地盘 | **必须**（`ai.storage.type=s3`） | 推荐启用 | 每节点 / 独立沙箱宿主 | 无要求（Redis 承载跨节点状态与锁） |
+| ④ 多节点无共享盘（S3 + Redis） | K8s / 弹性扩缩 / 多机房 | 2~N | 各节点本地盘 | **必须**（`ai.storage.type=s3`） | **必须**（`ai.cluster.redis.*`） | 每节点 / 独立沙箱宿主 | 无要求（Redis 承载跨节点状态与锁） |
 
 多节点共性要求：
 - 除 `ai.config.server-url`（服务端本机可达地址，内网/回环优先）外，所有节点配置一致；
@@ -154,7 +154,7 @@ ai:
 
 ---
 
-## 5. 形态 ④：多节点无共享盘（S3 + Redis，典型 3 节点）
+## 5. 形态 ④：多节点无共享盘（S3 + Redis）
 
 ### 5.1 推荐规格
 
@@ -164,7 +164,7 @@ ai:
 | 本地磁盘 | 200GB 起：系统/应用/日志 50GB + 本地 `ai-data-root` 100GB（`workspace`、`aiCache` 本地缓存、`materialized` 懒拉取、`temp` 回源临时文件）+ Docker 50GB（若同机） |
 | 对象存储（S3 兼容） | bucket 起步 1TB 配额，按量扩容；所有节点可达 |
 | Redis | 单实例或主从 + Sentinel（典型 1 主 2 从 / 3 Sentinel） |
-| 节点数 | 3 起（按副本数扩展） |
+| 节点数 | 2 起，任意节点数（按副本数扩展） |
 
 ### 5.2 关键配置（对应 `s3-redis.yml`）
 
@@ -359,7 +359,7 @@ ai:
 
 1. **数据同源**：多节点任一节点写共享盘/S3 后，其他节点可见或可回源；各节点配置除 `server-url` 外一致。
 2. **共享挂载硬校验**：`mountpoint -q` 不通过直接启动失败；NFS 参数含 `noac,hard`。
-3. **Redis（若启用）**：`/api/ai/metric/cluster-nodes` 可见全部节点且 `redisAvailable=true`；断开 Redis 后 30s 内降级正常、业务不中断。
+3. **Redis（形态 ③④，④ 必须启用）**：`/api/ai/metric/cluster-nodes` 可见全部节点且 `redisAvailable=true`；断开 Redis 后 30s 内降级正常、业务不中断。
 4. **S3（若启用）**：日志出现「S3 对象存储已启用」；生成产出物后 `ai_file_cache.object_key=artifact/{fileId}` 且 bucket 存在对象；删除本地文件后下载可回源（含 Range/206 视频拖动）。
 5. **粘性（仅无 Redis 部署）**：同一登录用户连续请求落到同一节点；启用 Redis 时无需网关粘性。
 6. **Docker**：`/api/ai/metric/docker-hosts` 各副本 `configMatched=true`；镜像版本满足 Node ≥ 24.22.1、Bun ≥ 1.4.4；容器 `--restart always`。
