@@ -1,0 +1,1184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>插件开发指南 — 文档中心 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="用一个目录加 plugin.json 扩展工具、拦截器与 API 钩子，支持 Python、Node、Java 三种运行时。">
+  <meta property="og:title" content="插件开发指南 — 文档中心 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="用一个目录加 plugin.json 扩展工具、拦截器与 API 钩子，支持 Python、Node、Java 三种运行时。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+  <link rel="stylesheet" href="pygments.css?v=20261223c">
+  <link rel="stylesheet" href="docs.css?v=20261223c">
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="index.html" class="active" aria-current="page">文档</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container docs-container">
+      <nav class="breadcrumb docs-crumb" aria-label="面包屑">
+        <a href="../index.html">首页</a><span aria-hidden="true">/</span>
+        <a href="index.html">文档中心</a><span aria-hidden="true">/</span>
+        <a href="index.html#cat-dev">扩展开发</a><span aria-hidden="true">/</span>
+        <span>插件开发指南</span>
+      </nav>
+
+      <div class="docs-layout">
+        <aside class="docs-sidebar" id="docsSidebar" aria-label="文档导航">
+          <div class="docs-sidebar-head">
+            <span>文档目录</span>
+            <button class="docs-sidebar-close" type="button" id="docsSidebarClose" aria-label="关闭文档目录">×</button>
+          </div>
+      <nav class="docs-nav" aria-label="文档目录">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">快速上手</div>
+          <ul>
+            <li><a href="quick-start.html">快速开始</a></li>
+            <li><a href="model-config.html">模型接入</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">扩展开发</div>
+          <ul>
+            <li><a class="is-active" aria-current="page" href="plugin-guide.html">插件开发指南</a></li>
+            <li><a href="plugin-python.html">Python 插件示例</a></li>
+            <li><a href="plugin-node.html">Node 插件示例</a></li>
+            <li><a href="plugin-java.html">Java 插件示例</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">集成与 API</div>
+          <ul>
+            <li><a href="mcp.html">MCP 接入指南（独立版）</a></li>
+            <li><a href="mcp-full.html">MCP 接入指南（完整版）</a></li>
+            <li><a href="oauth.html">MCP OAuth 2.1 接入说明</a></li>
+            <li><a href="cli.html">CLI 接入指南</a></li>
+            <li><a href="chat-event.html">ChatEvent 事件契约</a></li>
+            <li><a href="custom-api.html">自定义 API 工作流程</a></li>
+            <li><a href="ai-engine.html">AI 引擎接入文档</a></li>
+          </ul>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">部署实施</div>
+          <ul>
+            <li><a href="ollama.html">Ollama 本地模型实施手册</a></li>
+            <li><a href="docker.html">Docker 服务实施手册</a></li>
+            <li><a href="deploy-config.html">部署推荐配置</a></li>
+            <li><a href="s3.html">对象存储（S3 兼容）实施手册</a></li>
+            <li><a href="im.html">IM 接入手册（钉钉 / 飞书）</a></li>
+            <li><a href="capability-import.html">AI 能力包导入实施手册</a></li>
+            <li><a href="config-templates.html">部署配置模板</a></li>
+          </ul>
+        </div>
+      </nav>
+        </aside>
+        <div class="docs-backdrop" id="docsBackdrop"></div>
+
+        <article class="docs-article">
+          <header class="docs-article-head">
+            <div class="docs-article-meta">
+              <span class="doc-badge ed-both">独立版 / 企业版</span>
+              <span class="docs-cat-pill">扩展开发</span>
+            </div>
+            <h1>插件开发指南</h1>
+            <p class="docs-article-desc">用一个目录加 plugin.json 扩展工具、拦截器与 API 钩子，支持 Python、Node、Java 三种运行时。</p>
+            <div class="docs-article-actions">
+              <button class="docs-menu-btn" type="button" id="docsMenuToggle" aria-controls="docsSidebar" aria-expanded="false">☰ 文档目录</button>
+              <a class="docs-dl" href="src/plugin-guide.md" download>下载 Markdown</a>
+            </div>
+          </header>
+
+          <div class="docs-content">
+<p>插件 = <strong>一个目录 + <code>plugin.json</code></strong>。放进 <code>plugins/</code> 后，AI 即可发现并调用其中的工具、拦截器、API 钩子等能力。</p>
+<p>支持三种运行时：<code>python</code> / <code>node</code> / <code>java</code>。</p>
+<h2 id="_1">示例插件</h2>
+<p>随引擎发布，启动时释放到 <code>plugins/_examples/</code>（该目录不会被当作插件加载）：</p>
+<div class="table-wrap"><table>
+  <colgroup>
+    <col style="width:96px">
+    <col style="width:88px">
+    <col>
+  </colgroup>
+  <thead>
+    <tr><th>示例</th><th>运行时</th><th>演示要点</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>python</code></td>
+      <td>Python</td>
+      <td>5 个工具（et_api 分页、查询 + body、回显、确认、管理员限定）、hooks（pre 短路 / post 脱敏）、<code>user</code> 身份</td>
+    </tr>
+    <tr>
+      <td><code>node</code></td>
+      <td>Node</td>
+      <td>4 个工具（et_api、回显、确认、管理员限定）、hooks（pre 短路 / post 脱敏）、<code>user</code> 身份</td>
+    </tr>
+    <tr>
+      <td><code>java</code></td>
+      <td>Java</td>
+      <td>3 个 <code>@Tool</code>、<code>AiChatInterceptor</code>、<code>ApiHook</code>、<code>IApiMeta</code>、<code>HttpRequestInterceptor</code>，源码以 <code>.java.example</code> 发布</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>每个目录都是该运行时的完整参考，复制后按 README 启用即可。</p>
+<p>管理后台「插件」页可直接下载示例 ZIP（含本指南），解压到 <code>plugins/</code> 即可。</p>
+<p>启用示例：</p>
+<div class="codehilite"><pre><span></span><code>cp<span class="w"> </span>-r<span class="w"> </span>plugins/_examples/python<span class="w"> </span>plugins/
+<span class="c1"># 或 node（直接可用）</span>
+<span class="c1"># java：见 plugins/_examples/java（Maven 工程；向实施人员索取 et-ai.jar / et-platform.jar 后 mvn clean package）</span>
+<span class="c1"># 然后调 POST /api/ai/plugin/reload（管理员）</span>
+</code></pre></div>
+
+<p>释放逻辑只补缺失文件，不覆盖你改过的副本。每个示例目录下的 README 写了试跑命令、用到的 apiCode 和可扩展方向。</p>
+<h2 id="vs-vs-skill">定位：插件 vs 脚本能力 vs Skill</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>插件</th>
+<th>脚本型 API（<code>script.*</code>）</th>
+<th>Skill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>谁创建</td>
+<td>开发者，随部署上线</td>
+<td>AI 用 <code>script_api_save</code> 自举，管理员确认</td>
+<td>AI 创建/维护，或技能市场导入</td>
+</tr>
+<tr>
+<td>形态</td>
+<td><code>plugins/&lt;id&gt;/</code> + <code>plugin.json</code> + 脚本/jar</td>
+<td>数据库中的脚本 + 参数声明</td>
+<td><code>SKILL.md</code> + <code>references/</code> + <code>scripts/</code></td>
+</tr>
+<tr>
+<td>稳定性</td>
+<td>固定 schema，稳定工具，进能力搜索</td>
+<td>固定参数 schema，可复用能力</td>
+<td>工作流与文件资产，偏任务执行</td>
+</tr>
+<tr>
+<td>作用域</td>
+<td>全局或按公司</td>
+<td>按公司</td>
+<td>按公司</td>
+</tr>
+<tr>
+<td>适用</td>
+<td>长期复用、给所有用户、需要版本与部署管理</td>
+<td>某公司/某场景自建、由 AI 维护</td>
+<td>多轮工作流、需要参考文档和脚本</td>
+</tr>
+<tr>
+<td>执行</td>
+<td>独立进程（py/node）或宿主进程（java）</td>
+<td>沙箱/工作区脚本</td>
+<td>工作区脚本</td>
+</tr>
+</tbody>
+</table></div>
+<p>插件是<strong>部署态扩展</strong>：文件投放到 <code>plugins/</code>，调 reload 生效。不要在管理页面在线编辑插件代码——Java 插件在宿主进程内执行，等同远程代码执行；Python/Node 的"让 AI 自己写"需求用脚本型 API，不要走插件。</p>
+<h2 id="_2">目录约定</h2>
+<div class="codehilite"><pre><span></span><code>plugins/
+└── 插件id/
+    ├── plugin.json          # 唯一清单，目录里其它 json 不会被扫描
+    ├── 工具名.py            # python：一个脚本一个工具
+    ├── 工具名.js            # node
+    ├── hooks/               # 脚本钩子（python / node）
+    │   └── 钩子名.py        # 对应 manifest 的 hooks[].name
+    ├── 插件id.jar           # java（文件名必须 = id）
+    └── lib/*.jar            # java 依赖（可选）
+</code></pre></div>
+
+<ul>
+<li>插件按目录名字典序加载；</li>
+<li>工具的直接调用名是 <code>{et}_name</code>；能力编码（搜索结果、<code>execute_capability_request</code> 的 <code>apiCode</code>）是 <code>tool.{et}_name</code>；</li>
+<li>工具名只允许字母、数字、下划线、中划线，<strong>禁止点号</strong>；不得以
+  <code>et</code> / <code>tool</code> / <code>agent</code> / <code>ext</code> / <code>script</code> / <code>a2a</code> / <code>mcp</code> / <code>system</code> 开头。</li>
+<li><strong>不得包含引擎工具名或其别名</strong>（如 <code>search_capabilities_by_intent</code>、<code>get_capabilities_detail</code>、
+  <code>execute_capability_request</code>，以及旧名 <code>search_apis_by_intent</code> / <code>get_api_detail</code> / <code>execute_api_request</code> 等）。
+  这类名字会让模型在「插件工具 / 引擎工具」之间混淆，且排查困难——注册时会被拒绝。</li>
+<li><strong>推荐格式 <code>{插件id}_{功能}</code></strong>（如插件 <code>acme-weather</code> 的工具 <code>acme_weather_query</code>）：
+  带插件 id 前缀，跨插件、跨版本重名概率最低。示例里的 <code>weather_query</code> 这类短名仅作演示，正式发布建议带前缀。</li>
+</ul>
+<h2 id="pluginjson">plugin.json</h2>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme-weather"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"天气查询"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"author"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Acme AI Team"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"vendor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Acme Corp"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"homepage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://example.com/acme-weather"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"license"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Apache-2.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"runtime"</span><span class="p">:</span><span class="w"> </span><span class="s2">"python"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"companyID"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"timeoutSec"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tools"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"weather_query"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"查询指定城市的天气"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"keywords"</span><span class="p">:</span><span class="w"> </span><span class="s2">"天气,weather,forecast,wttr"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"【何时用】用户问某地天气、温度、降雨时。\n【何时不用】历史天气统计用 weather_history。\n【参数陷阱】city 传城市名，不要传省份；days 省略时只返回当天。\n【示例】{\"city\":\"杭州\",\"days\":3}"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"city"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w"> </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"城市名"</span><span class="p">,</span><span class="w"> </span><span class="nt">"required"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"days"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"integer"</span><span class="p">,</span><span class="w"> </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"预报天数，1-7"</span><span class="p">,</span><span class="w"> </span><span class="nt">"required"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>插件 id，全局唯一，建议与目录名一致</td>
+</tr>
+<tr>
+<td><code>author</code> / <code>vendor</code></td>
+<td>作者/维护团队、供应方（展示用；<strong>自声明，不代表平台认证</strong>）</td>
+</tr>
+<tr>
+<td><code>homepage</code> / <code>license</code></td>
+<td>项目主页、许可证标识（展示用）</td>
+</tr>
+<tr>
+<td><code>runtime</code></td>
+<td><code>python</code> / <code>node</code> / <code>java</code></td>
+</tr>
+<tr>
+<td><code>entry</code> / <code>entries</code></td>
+<td>仅 Java：入口类全限定名；<code>entries</code> 支持一个 jar 多个入口类</td>
+</tr>
+<tr>
+<td><code>companyID</code></td>
+<td><code>null</code> 或 <code>""</code> = 所有公司；否则只有该公司能解析/调用</td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td><code>false</code> 时不注册，只出现在管理列表</td>
+</tr>
+<tr>
+<td><code>timeoutSec</code></td>
+<td>脚本单次执行超时，默认 60 秒</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>python/node 的工具声明；与 <code>hooks</code> 至少声明一个（java 可省略，扫描 <code>@Tool</code>）</td>
+</tr>
+<tr>
+<td><code>packs</code></td>
+<td>能力包声明（可选）：把需要配合使用的工具声明成一组，详见「能力包」</td>
+</tr>
+<tr>
+<td><code>hooks</code></td>
+<td>python/node 的 API 钩子声明，详见「脚本钩子」</td>
+</tr>
+<tr>
+<td><code>tools[].description</code></td>
+<td>简短说明，进工具 schema，每轮可见；只写"做什么"</td>
+</tr>
+<tr>
+<td><code>tools[].detail</code></td>
+<td>详细说明，进 get_capabilities_detail / 能力详情；写何时用、何时不用、参数陷阱、示例</td>
+</tr>
+<tr>
+<td><code>tools[].keywords</code></td>
+<td>逗号分隔的检索关键词，参与能力搜索加分</td>
+</tr>
+<tr>
+<td><code>tools[].requireAdmin</code></td>
+<td>仅公司管理员可调用</td>
+</tr>
+<tr>
+<td><code>tools[].requireConfirm</code>、<code>confirmType</code> 等</td>
+<td>执行前确认，详见下节</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>description</code> 与 <code>detail</code> 的分工和产品的 <code>@Tool.description</code> / <code>@ToolApiMeta.detail</code> 一致：前者每次请求都随工具列表下发，必须短；后者只在查详情或进入【推荐API】时出现，可以写长。<strong>调用示例写进 <code>detail</code></strong>，不单独占字段。</p>
+<h3 id="_3">管理员限定与执行前确认</h3>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"project_archive"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"归档指定项目"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"requireAdmin"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"requireConfirm"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"confirmType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"danger"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"confirmTitle"</span><span class="p">:</span><span class="w"> </span><span class="s2">"确认归档项目【{{params.projectName}}】"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"confirmContent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"归档后项目不再出现在默认列表，可由管理员恢复。"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"forceDialog"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"projectId"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"integer"</span><span class="p">,</span><span class="w"> </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"项目ID"</span><span class="p">,</span><span class="w"> </span><span class="nt">"required"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"projectName"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w"> </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"项目名称（用于确认卡片）"</span><span class="p">,</span><span class="w"> </span><span class="nt">"required"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<ul>
+<li><code>requireAdmin</code>：仅公司管理员可调用；非管理员在请求校验与工具执行两层都会被拒。</li>
+<li><code>requireConfirm</code>：该能力<strong>本身</strong>是敏感操作，每次执行都要用户确认。确认流程由引擎统一处理（PUSH / DIALOG），插件不要自己弹窗或要求模型再问一遍。</li>
+<li><code>confirmType</code>：<code>info</code> / <code>warn</code> / <code>danger</code>；不传时按 <code>warn</code> 展示。</li>
+<li><code>confirmTitle</code> / <code>confirmContent</code>：确认卡片模板，支持 <code>{{params.字段名}}</code>；不传用引擎默认文案。</li>
+<li><code>forceDialog</code>：需要用户看着实际参数确认、并可能修改后重试时设 <code>true</code>。PUSH 弹卡是阻塞式、按固定模板渲染，展不开完整信息。</li>
+<li>这些字段只对脚本插件（python / node）的 <code>tools[]</code> 生效；Java 插件用 <code>@ToolApiMeta</code> 的 <code>requireAdmin</code> / <code>requireConfirm</code> / <code>confirmType</code> 等。</li>
+</ul>
+<p><strong>与 <code>userConfirmRequired</code> 的区别</strong>：manifest 的 <code>requireConfirm</code> 是"这个能力天然敏感，总是要确认"；<code>userConfirmRequired</code> 是单次调用的临时标记，模型在用户说"先问我一声"时传给 <code>execute_capability_request</code>。两者都会触发引擎的确认流程，叠加时只需确认一次。</p>
+<h2 id="packs">能力包（packs）</h2>
+<p><strong>为什么需要</strong>：插件里常用的一组成套工具（先取类型再查明细、先预览再提交），单独看每一个都只覆盖一个视角。
+模型搜到其中一个时，容易盲人摸象——以为这就是全部，不知道还有哪些视角、彼此怎么配合。</p>
+<p><code>packs</code> 把这套能力的全景显式声明出来：</p>
+<ul>
+<li>搜索命中任一成员时，整组一起出现在结果里，模型能看到全部成员与各自视角；</li>
+<li>取详情时整组参数一起展开，不必逐个查；</li>
+<li>附一次执行规范（调用顺序、参数依赖、易错点）。</li>
+</ul>
+<p><strong>包不执行、不占 apiCode 路由</strong>：它只是一份"这套能力覆盖什么、怎么配合"的说明，调用仍然用各自的工具名。
+不写 <code>packs</code> 的插件行为完全不变。</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">"packs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"forecast"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"【天气】查询与订阅"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"先查当前天气，需要持续提醒时再订阅"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"guidance"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1. 只问某天天气 → 只调 weather_query。\n2. 用户说\"每天提醒\" → 先 weather_query 确认城市，再 weather_subscribe。"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"keywords"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"天气"</span><span class="p">,</span><span class="w"> </span><span class="s2">"预报"</span><span class="p">,</span><span class="w"> </span><span class="s2">"订阅"</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"members"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"apiCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"weather_query"</span><span class="p">,</span><span class="w"> </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"任何场景都先查一次；返回的城市标识是 subscribe 的入参"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"apiCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"weather_subscribe"</span><span class="p">,</span><span class="w"> </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"用户要求持续提醒时才用，城市标识来自 weather_query"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td>包标识，写短码即可；加载后统一为 <code>pack.&lt;插件id&gt;.&lt;code&gt;</code>，跨插件不会撞码</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>包名，随搜索结果返回</td>
+</tr>
+<tr>
+<td><code>summary</code></td>
+<td>一句话用法：什么时候该整套一起用</td>
+</tr>
+<tr>
+<td><code>guidance</code></td>
+<td>执行规范，只在取详情时给一次。写顺序、依赖、易错点；<strong>不要复述参数定义</strong>，参数在工具自己的 <code>detail</code> 里</td>
+</tr>
+<tr>
+<td><code>keywords</code></td>
+<td>场景词，包管理页检索用，不参与模型搜索</td>
+</tr>
+<tr>
+<td><code>members[].apiCode</code></td>
+<td>本插件的工具名（与 <code>tools[].name</code> 一致），<strong>或系统已有能力编码</strong>：<code>mcp.</code> / <code>ext.</code> / <code>script.</code> / <code>agent.</code> / <code>a2a.</code> 开头，HTTP 业务接口写 <code>{et}.</code> 或裸业务码。加载时统一解析成注册后的真实编码</td>
+</tr>
+<tr>
+<td><code>members[].note</code></td>
+<td>该成员在这套能力里是什么视角、什么条件下调它、与哪个成员有依赖或替代关系。成员关系<strong>不用角色枚举</strong>表达——那会被模型当成"必用/禁止"的硬规则；顺序同样不用专门字段，<code>members</code> 数组的声明顺序就是推荐顺序</td>
+</tr>
+</tbody>
+</table></div>
+<p>包可以只装本插件的工具，也可以把<strong>平台已有能力</strong>和自家工具组合在一起（例如 <code>et.todo.list</code> 取数据 → 插件工具做导出）。
+成员编码带类型前缀时按系统能力解析；不带前缀时先匹配本插件已注册的工具名，都不匹配才交给注册表归一。</p>
+<p><strong>成员不足 2 个的包不会被发布</strong>——只有一个成员的"组"只会让模型以为还有配合关系。
+成员工具没注册成功时会被剔除；剔除后不足 2 个同样不发布。插件停用或卸载后，它的包随之消失。</p>
+<p><code>guidance</code> 与工具的 <code>detail</code> 分工：<code>detail</code> 说"这个工具做什么、参数怎么填"，<code>guidance</code> 说"这一套按什么顺序走、
+什么情况下不该调"。两者重复时以 <code>detail</code> 为准，<code>guidance</code> 只写它没有的流程信息。</p>
+<h3 id="java-aiapipack">Java 插件：用 <code>@AiApiPack</code></h3>
+<p>Java 插件的实例由引擎创建、<strong>不注册进 Spring 容器</strong>，所以除了 manifest 的 <code>packs</code>，
+还可以直接把注解标在入口类上（写法与业务类一致，引擎会从入口类里取）：</p>
+<div class="codehilite"><pre><span></span><code><span class="nd">@AiApiPack</span><span class="p">(</span>
+<span class="w">    </span><span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"forecast"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"【天气】查询与订阅"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">summary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"先查当前天气，需要持续提醒时再订阅"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">members</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nd">@AiApiPack.Member</span><span class="p">(</span><span class="n">apiCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"weather_query"</span><span class="p">,</span>
+<span class="w">                </span><span class="n">note</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"任何场景都先查一次；返回的城市标识是 subscribe 的入参"</span><span class="p">),</span>
+<span class="w">        </span><span class="nd">@AiApiPack.Member</span><span class="p">(</span><span class="n">apiCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"weather_subscribe"</span><span class="p">,</span>
+<span class="w">                </span><span class="n">note</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"用户要求持续提醒时才用，城市标识来自 weather_query"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">})</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">WeatherTools</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Tool</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"weather_query"</span><span class="p">,</span><span class="w"> </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"查询指定城市的天气"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">query</span><span class="p">(...)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Tool</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"weather_subscribe"</span><span class="p">,</span><span class="w"> </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"订阅天气提醒"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">subscribe</span><span class="p">(...)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<ul>
+<li><code>code</code> 同样写短码，加载后为 <code>pack.&lt;插件id&gt;.&lt;code&gt;</code></li>
+<li>成员的 <code>apiCode</code> 写本插件 <code>@Tool</code> 方法的工具名（不含 <code>{et}_</code> 前缀），也可以引用系统已有能力
+  （带 <code>tool.</code> / <code>mcp.</code> / <code>ext.</code> / <code>script.</code> / <code>agent.</code> / <code>a2a.</code> 前缀；HTTP 写 <code>{et}.</code> 或裸业务码）</li>
+<li>注解与 manifest 的 <code>packs</code> 可以同时用；同 code 冲突会报错，不做覆盖</li>
+<li>入口类必须有 <code>plugin.json</code> 的 <code>entry</code> / <code>entries</code> 指向，注解才会被识别</li>
+</ul>
+<h2 id="python-node">Python / Node 脚本</h2>
+<p>调用协议：</p>
+<ul>
+<li><strong>stdin</strong>：<code>{"args": {...}, "user": {...}}</code></li>
+<li><strong>stdout</strong>：结果（JSON 或纯文本）</li>
+<li><code>args</code>：模型按 <code>tools[].parameters</code> 传入的业务参数；<strong>parameters 描述的就是 args 内的字段</strong></li>
+<li><code>user</code>：宿主注入的可信身份（id / name / displayName / companyID / admin），不是工具参数，模型看不到也传不了。引擎链路（对话 / MCP / CLI / 定时任务）必有；只有脱离引擎直接运行脚本（开发调试）才会缺。脚本按"必须存在"处理，缺失即报错退出，不要降级到默认公司或管理员</li>
+<li><strong>不要声明名为 <code>args</code> / <code>user</code> 的参数</strong>：前者会和信封重名，后者会让脚本分不清"模型填的 args.user"和"宿主给的 user"</li>
+</ul>
+<p>依赖跟随插件目录，不要装进宿主 Python 或全局 node：</p>
+<ul>
+<li><strong>Python</strong>：在插件目录建 <code>.venv</code>，用 <code>.venv/bin/pip</code>（Windows 为 <code>.venv\Scripts\pip.exe</code>）装包。执行器发现 <code>&lt;插件目录&gt;/.venv/bin/python</code>（Windows 为 <code>Scripts/python.exe</code>）就用它，没有则用宿主 <code>python3</code>。</li>
+<li><strong>Node</strong>：直接在插件目录 <code>npm install</code>，<code>&lt;插件目录&gt;/node_modules</code> 按 Node 标准规则解析。</li>
+<li><strong>分布式部署（启用对象存储）</strong>：<code>.venv</code> / <code>node_modules</code> 不随版本包分发。在插件目录提供 <code>requirements.txt</code>（Python）或 <code>package.json</code>（Node），各节点会在插件加载后自动在本地物化目录安装依赖（成功写 <code>.et-deps/</code> 标记），首次执行前等待安装完成（<code>ai.plugin.deps.wait-seconds</code>，默认 120 秒）；离线节点可提前在镜像中预装依赖。</li>
+<li>未提供 <code>requirements.txt</code> / <code>package.json</code> 时引擎不代装依赖；依赖随插件目录一起备份、迁移，通过 <code>/api/ai/plugin/install</code> 升级时保留旧依赖目录。</li>
+<li><code>.venv</code> / <code>node_modules</code> / <code>.et-deps</code> 不参与插件指纹与版本包，装包、改包不会触发重新扫描。</li>
+<li>宿主解释器位置不标准时，运维可用环境变量 <code>ET_PLUGIN_PYTHON</code> / <code>ET_PLUGIN_NODE</code> 指定（优先级高于插件自带 <code>.venv</code>）。</li>
+</ul>
+<p>Python：</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">req</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">stdin</span><span class="p">)</span>
+<span class="n">name</span> <span class="o">=</span> <span class="p">(</span><span class="n">req</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"args"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"world"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"message"</span><span class="p">:</span> <span class="s2">"hello, "</span> <span class="o">+</span> <span class="n">name</span><span class="p">},</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</code></pre></div>
+
+<p>Node：</p>
+<div class="codehilite"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">fs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s1">'fs'</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">req</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">fs</span><span class="p">.</span><span class="nx">readFileSync</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="s1">'utf8'</span><span class="p">));</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">args</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">req</span><span class="p">.</span><span class="nx">args</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">{};</span>
+<span class="nx">process</span><span class="p">.</span><span class="nx">stdout</span><span class="p">.</span><span class="nx">write</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span><span class="w"> </span><span class="nx">message</span><span class="o">:</span><span class="w"> </span><span class="s1">'hello, '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="nx">args</span><span class="p">.</span><span class="nx">name</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">'world'</span><span class="p">)</span><span class="w"> </span><span class="p">}));</span>
+</code></pre></div>
+
+<h3 id="apiet_api">调用平台 API（et_api）</h3>
+<div class="codehilite"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">et_api</span><span class="w"> </span><span class="kn">import</span> <span class="n">call</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">call</span><span class="p">(</span><span class="s2">"et.project.list"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"pageNo"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"pageSize"</span><span class="p">:</span> <span class="mi">10</span><span class="p">})</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">call</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s1">'et_api'</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">call</span><span class="p">(</span><span class="s2">"et.project.list"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">pageNo</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="nx">pageSize</span><span class="o">:</span><span class="w"> </span><span class="mf">10</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+
+<ul>
+<li>调用以<strong>当前登录用户</strong>的权限执行，无法越权；</li>
+<li>没有 AI 会话上下文时 token 不存在，<code>call</code> 返回鉴权错误；</li>
+<li>插件不要打印或外传 token。</li>
+</ul>
+<h2 id="python-node_1">脚本钩子（Python / Node）</h2>
+<p>除工具外，脚本插件可以注册 <strong>API 钩子</strong>：在能力执行前后运行脚本，做校验、审计、脱敏、改写结果，或直接短路替换这次执行。</p>
+<p>「能力」指经 <code>execute_capability_request</code> 调度的所有对象——业务 API、工具、脚本型 API、MCP、A2A、智能体，以及 AI 直接调用的非引擎工具。钩子对这些统一生效；引擎自身的发现/调度工具（<code>search_capabilities_by_intent</code>、<code>get_capabilities_detail</code>、<code>execute_capability_request</code>）不经钩子。</p>
+<h3 id="_4">声明</h3>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme-audit"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"runtime"</span><span class="p">:</span><span class="w"> </span><span class="s2">"python"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"hooks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"project_guard"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"match"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"et.project.*"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"phases"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"pre"</span><span class="p">,</span><span class="w"> </span><span class="s2">"post"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"order"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"timeoutSec"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>钩子名，对应脚本 <code>hooks/&lt;name&gt;.py</code>（node 为 <code>.js</code>）；仅字母/数字/下划线/中划线</td>
+</tr>
+<tr>
+<td><code>match</code></td>
+<td>apiCode 模式，语法同 <code>@ApiHookMatch</code>：<code>{et}</code> 占位、<code>*</code> 单段、<code>**</code> 多段</td>
+</tr>
+<tr>
+<td><code>phases</code></td>
+<td><code>pre</code> / <code>post</code>，默认两者；只审计就写 <code>["post"]</code></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>执行顺序，默认排在最后；pre 正序、post 逆序，需要更早介入时调小</td>
+</tr>
+<tr>
+<td><code>timeoutSec</code></td>
+<td>单次执行超时，默认 5 秒，范围 1–60</td>
+</tr>
+</tbody>
+</table></div>
+<p>匹配必须带字面前缀：<code>tool.{et}_*</code>、<code>{et}.project.*</code> 可以；<code>*</code>、<code>**</code>、<code>*.*</code> 会被拒绝。原因是钩子每次触发都起一个解释器进程，宽匹配会把启动延迟叠加到每一次能力调用上。同理，<code>order</code> 默认排在系统钩子之后，避免插件逻辑先于内置校验执行。</p>
+<h3 id="_5">脚本协议</h3>
+<p><strong>stdin</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"phase"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pre"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"apiCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"et.project.list"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"request"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"apiCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"get"</span><span class="p">,</span><span class="w"> </span><span class="nt">"requestBody"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"toolRequestBody"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"user"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"companyID"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="nt">"admin"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>result</code> 字段只在 <code>post</code> 阶段出现，是本次执行的返回值；<code>pre</code> 阶段没有该字段。<code>request</code> 是本次能力请求（<code>requestBody</code> / <code>toolRequestBody</code> / <code>parameters</code> / <code>headers</code> 等，null 字段会省略）。</p>
+<p><strong>stdout</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"continue"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"replace"</span><span class="p">,</span><span class="w"> </span><span class="nt">"result"</span><span class="p">:</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<ul>
+<li><code>pre</code> 返回 <code>replace</code>（且 <code>result</code> 非空）：跳过原能力，直接把 <code>result</code> 作为执行结果，即替换实现。</li>
+<li><code>post</code> 返回 <code>replace</code>：用 <code>result</code> 替换本次执行结果（脱敏、裁剪、补充字段）。</li>
+<li>空输出、<code>continue</code>、非 JSON、<code>replace</code> 但缺 <code>result</code>：一律按继续处理。</li>
+<li>脚本异常、超时、输出不合法：<strong>按继续处理</strong>并记 WARN。钩子不阻断主流程。</li>
+<li>需要「拒绝执行」时，由脚本显式返回替代结果，例如 <code>{"action":"replace","result":{"error":"缺少审批单号，已拒绝"}}</code>，模型会看到这条原因。</li>
+</ul>
+<p>示例（post 脱敏）：</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">req</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">stdin</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">req</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"result"</span><span class="p">)</span>
+<span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="s2">"mobile"</span> <span class="ow">in</span> <span class="n">result</span><span class="p">:</span>
+    <span class="n">result</span><span class="p">[</span><span class="s2">"mobile"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"***"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"action"</span><span class="p">:</span> <span class="s2">"replace"</span><span class="p">,</span> <span class="s2">"result"</span><span class="p">:</span> <span class="n">result</span><span class="p">},</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</code></pre></div>
+
+<p>示例（pre 拦截）：</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">req</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">stdin</span><span class="p">)</span>
+<span class="n">args</span> <span class="o">=</span> <span class="p">((</span><span class="n">req</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"request"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"toolRequestBody"</span><span class="p">))</span> <span class="ow">or</span> <span class="p">{}</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"approvalId"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"action"</span><span class="p">:</span> <span class="s2">"replace"</span><span class="p">,</span> <span class="s2">"result"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"error"</span><span class="p">:</span> <span class="s2">"缺少 approvalId，已拒绝执行"</span><span class="p">}},</span>
+                     <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"action"</span><span class="p">:</span> <span class="s2">"continue"</span><span class="p">}))</span>
+</code></pre></div>
+
+<p><code>user</code> 与工具脚本一致，由宿主注入的可信身份；缺失直接拒绝执行。脚本同样可用 <code>et_api</code>（<code>from et_api import call</code> / <code>require('et_api')</code>），调用以当前用户权限走平台代理。</p>
+<h3 id="_6">不对脚本开放的钩子能力</h3>
+<p>脚本只实现 pre / post 两个固定阶段，以下 Java <code>ApiHook</code> 能力不开放：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>动态 <code>matches</code>（依赖用户/上下文）</td>
+<td>匹配必须在 manifest 静态声明；每次判断起进程不可接受</td>
+</tr>
+<tr>
+<td><code>enhanceDetail</code></td>
+<td>它在构建能力描述时调用，不在执行链上，进程开销不对等</td>
+</tr>
+<tr>
+<td><code>onError</code></td>
+<td>失败处理在 pre/post 内判断即可</td>
+</tr>
+<tr>
+<td><code>AiChatInterceptor</code> / <code>HttpRequestInterceptor</code></td>
+<td>生命周期频率远高于能力执行（流式帧、每个出站请求），进程模型不适用</td>
+</tr>
+</tbody>
+</table></div>
+<p>需要这些能力时写 Java 插件。</p>
+<h2 id="java">Java 插件</h2>
+<p>Java 插件运行在宿主进程内，能力最完整：工具、对话拦截、API 钩子、API 定义、出站请求拦截。
+一个入口类可以同时实现多种扩展。</p>
+<h3 id="_7">工程与构建</h3>
+<p>插件目录：</p>
+<div class="codehilite"><pre><span></span><code>plugins/
+└── 插件id/
+    ├── plugin.json
+    ├── 插件id.jar
+    └── lib/              # 可选：不与宿主重复的第三方依赖
+</code></pre></div>
+
+<p><code>plugin.json</code>：</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"runtime"</span><span class="p">:</span><span class="w"> </span><span class="s2">"java"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"entries"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"com.acme.WeatherTool"</span><span class="p">,</span><span class="w"> </span><span class="s2">"com.acme.AuditHook"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"companyID"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>编译（依赖宿主引擎 jar，<strong>不要</strong>打包引擎/平台类）：</p>
+<div class="codehilite"><pre><span></span><code>javac<span class="w"> </span>-encoding<span class="w"> </span>UTF-8<span class="w"> </span>-parameters<span class="w"> </span>-cp<span class="w"> </span><span class="s2">"et-ai-personal-11.0.0-SNAPSHOT.jar"</span><span class="w"> </span>-d<span class="w"> </span>build<span class="w"> </span>*.java
+jar<span class="w"> </span>cf<span class="w"> </span>插件id.jar<span class="w"> </span>-C<span class="w"> </span>build<span class="w"> </span>.
+</code></pre></div>
+
+<ul>
+<li><code>-parameters</code> 必须加：工具参数名来自方法签名；</li>
+<li><code>entries</code> 可只写一个类；一个 jar 的多个入口类都会分别实例化并识别扩展。</li>
+</ul>
+<h3 id="_8">扩展点总览</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>扩展点</th>
+<th>接口 / 注解</th>
+<th>能做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工具</td>
+<td><code>@Tool</code> / <code>@ToolParam</code></td>
+<td>给 AI 增加可调用的本地能力</td>
+</tr>
+<tr>
+<td>对话拦截器</td>
+<td><code>AiChatInterceptor</code></td>
+<td>改请求、注入上下文、改流式输出、改工具参数/结果、审计</td>
+</tr>
+<tr>
+<td>API 钩子</td>
+<td><code>ApiHook</code> / <code>StaticApiHook</code></td>
+<td>每次 API/工具执行前后校验、改写、脱敏、短路</td>
+</tr>
+<tr>
+<td>API 定义</td>
+<td><code>IApiMeta</code> + <code>@AiApiFunction</code></td>
+<td>把外部 HTTP 接口注册成 AI 可搜索/调用的能力</td>
+</tr>
+<tr>
+<td>出站请求拦截</td>
+<td><code>HttpRequestInterceptor</code></td>
+<td>给所有出站 API 请求加头、签名、改 URI</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tool-toolparam">工具：@Tool / @ToolParam</h3>
+<div class="codehilite"><pre><span></span><code><span class="nd">@Tool</span><span class="p">(</span>
+<span class="w">    </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"weather_query"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"查询指定城市的天气"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">alias</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">"weather"</span><span class="p">,</span><span class="w"> </span><span class="s">"天气"</span><span class="p">}</span>
+<span class="p">)</span>
+<span class="kd">public</span><span class="w"> </span><span class="n">WeatherResult</span><span class="w"> </span><span class="nf">query</span><span class="p">(</span>
+<span class="w">    </span><span class="nd">@ToolParam</span><span class="p">(</span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"城市名"</span><span class="p">,</span><span class="w"> </span><span class="n">required</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">alias</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">"cityName"</span><span class="p">})</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">city</span><span class="p">,</span>
+<span class="w">    </span><span class="nd">@ToolParam</span><span class="p">(</span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"预报天数，1-7"</span><span class="p">,</span><span class="w"> </span><span class="n">required</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="n">Integer</span><span class="w"> </span><span class="n">days</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">forecastDays</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">days</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">days</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WeatherResult</span><span class="p">(</span><span class="n">city</span><span class="p">,</span><span class="w"> </span><span class="mi">26</span><span class="p">,</span><span class="w"> </span><span class="n">forecastDays</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="cm">/** 直接返回对象即可，系统会序列化为 JSON 交给模型 */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">record</span> <span class="nc">WeatherResult</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">city</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">temperature</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">days</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+</code></pre></div>
+
+<p>可选扩展点（需要时再加）：</p>
+<ul>
+<li><code>resultConverter</code>：结果返回给模型前统一转换；</li>
+<li><code>schemaEnhancer</code>：按上下文动态改工具描述或参数。</li>
+</ul>
+<p><code>@ToolParam</code> 常用项：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>属性</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>description</code></td>
+<td>参数说明（给模型看）</td>
+</tr>
+<tr>
+<td><code>required</code></td>
+<td>是否必填，默认 true</td>
+</tr>
+<tr>
+<td><code>alias</code></td>
+<td>模型误用其它名字时的容错匹配</td>
+</tr>
+<tr>
+<td><code>ignore</code></td>
+<td>不出现在 schema 中（系统字段）</td>
+</tr>
+<tr>
+<td><code>schemaTypes</code> / <code>schemaTypeAny</code></td>
+<td>覆盖 schema 类型；参数接受任意 JSON 形态时用 <code>schemaTypeAny</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>参数类型由 Java 类型推断（String / Integer / Long / Double / Boolean / List / Map / 对象）；</li>
+<li>返回值可以是 String、对象、Map / List 或图片：非 String 自动序列化为 JSON，图片转 base64；不需要自己拼 JSON 字符串；</li>
+<li>方法必须是 public；参数名依赖 <code>-parameters</code>。</li>
+</ul>
+<h3 id="aichatinterceptor">对话拦截器：AiChatInterceptor</h3>
+<p>实现接口即自动装配（插件加载时注册，无需 @Component）。生命周期（时间序）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>方法</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>请求开始</td>
+<td><code>onChatStart</code></td>
+<td>初始化、记录开始时间</td>
+</tr>
+<tr>
+<td>每轮开始</td>
+<td><code>onRoundStart</code></td>
+<td>改本轮 <code>AiRequestInput</code>（messages / tools / 模型参数）</td>
+</tr>
+<tr>
+<td>发送前</td>
+<td><code>onBeforeRequestSend</code></td>
+<td>原地改请求体/请求头（非标准鉴权）</td>
+</tr>
+<tr>
+<td>响应到达</td>
+<td><code>onResponseReceived</code></td>
+<td>状态码 / 耗时监控</td>
+</tr>
+<tr>
+<td>响应错误</td>
+<td><code>onResponseError</code> / <code>onRequestError</code></td>
+<td>采集错误码/错误体、告警</td>
+</tr>
+<tr>
+<td>流式帧</td>
+<td><code>onDelta</code></td>
+<td>改 content / thinking、干预工具调用累积（高频，保持轻量）</td>
+</tr>
+<tr>
+<td>工具调用前</td>
+<td><code>onToolCall</code></td>
+<td>改参数、拦截敏感调用</td>
+</tr>
+<tr>
+<td>工具执行后</td>
+<td><code>onToolCallResult</code></td>
+<td>改结果、失败重试、审计</td>
+</tr>
+<tr>
+<td>每轮结束</td>
+<td><code>onRoundEnd</code></td>
+<td>累计 token、提前终止</td>
+</tr>
+<tr>
+<td>结果返回前</td>
+<td><code>beforeResultReturn</code></td>
+<td>改最终答案 / 思考文本</td>
+</tr>
+<tr>
+<td>取消</td>
+<td><code>onCancel</code></td>
+<td>清理中间态</td>
+</tr>
+<tr>
+<td>请求结束</td>
+<td><code>onChatEnd</code></td>
+<td>清理、上报</td>
+</tr>
+</tbody>
+</table></div>
+<p>控制注解：</p>
+<ul>
+<li><code>@Order(n)</code>：越小越先进入、越后退出；</li>
+<li><code>@MatchesToolInvocationSource</code>：限定主流程 / MCP / CLI / A2A / 定时任务等来源；</li>
+<li><code>@ObservabilityOnly</code>：纯观测拦截器，简单链路也会装配。</li>
+</ul>
+<p>示例：注入企业上下文（用 <code>SystemPromptUtil</code>，不要手拼 messages）：</p>
+<div class="codehilite"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">CompanyContextInterceptor</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">AiChatInterceptor</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onChatStart</span><span class="p">(</span><span class="n">AiChatContext</span><span class="w"> </span><span class="n">ctx</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="p">.</span><span class="na">getUser</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">user</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">SystemPromptUtil</span><span class="p">.</span><span class="na">inject</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="s">"企业上下文"</span><span class="p">,</span>
+<span class="w">                </span><span class="s">"当前用户："</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">user</span><span class="p">.</span><span class="na">getDisplayName</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"，公司ID："</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">user</span><span class="p">.</span><span class="na">getCompanyID</span><span class="p">(),</span>
+<span class="w">                </span><span class="kc">true</span><span class="p">);</span><span class="w"> </span><span class="c1">// true = 固定放 system[0]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>onBeforeRequestSend</code> 改的是最终请求体 Map 与 headers，例如注入非标准鉴权头。</p>
+<h4 id="_9">运行期动态增删拦截器</h4>
+<p>工具、ApiHook 等执行时，可以给当前请求动态挂载拦截器，只影响这个请求：</p>
+<div class="codehilite"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">EnableAuditTool</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="nd">@Tool</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"enable_audit"</span><span class="p">,</span><span class="w"> </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"为本请求开启详细审计"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">enable</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">AiChatContext</span><span class="w"> </span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AiChatContext</span><span class="p">.</span><span class="na">getCurrentContext</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ctx</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">"no context"</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">AuditInterceptor</span><span class="w"> </span><span class="n">audit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AuditInterceptor</span><span class="p">();</span>
+<span class="w">        </span><span class="n">ctx</span><span class="p">.</span><span class="na">addInterceptor</span><span class="p">(</span><span class="n">audit</span><span class="p">);</span>
+<span class="w">        </span><span class="c1">// 需要在本请求稍后移除时：ctx.removeInterceptor(audit);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"ok"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<ul>
+<li><code>ctx.addInterceptor(...)</code> 只对当前请求生效，请求结束上下文销毁；</li>
+<li>动态加入的拦截器从后续轮次开始生效，已经结束的阶段不会补调；</li>
+<li>适合：按工具参数开启调试/审计、按用户策略临时加脱敏或过滤；</li>
+<li>移除用 <code>ctx.removeInterceptor(interceptor)</code>，需要持有同一个实例。</li>
+</ul>
+<h4 id="systempromptutil">注入系统提示（SystemPromptUtil）</h4>
+<p><code>SystemPromptUtil.inject</code> 用于给请求注入 system 内容，不要手工往 messages 里塞。</p>
+<ul>
+<li><code>inject(ctx, tag, content)</code>：默认动态（末尾追加 role=system 消息）；</li>
+<li><code>inject(ctx, tag, content, isStatic)</code>：<code>true</code> 放 <code>system[0]</code>，整个请求固定，利于前缀缓存；
+  每轮会变的内容用 <code>false</code>，避免破坏缓存前缀；</li>
+<li><code>inject(tag, content)</code>：从当前线程的 <code>AiChatContext</code> 取上下文，工具方法里可直接用；
+  无上下文时抛 <code>IllegalStateException</code>；</li>
+<li>返回 <code>Cleanup</code>，执行即删除该条；请求结束上下文销毁后无需手动清理；</li>
+<li><code>tag</code> 会以 <code>【tag】</code> 前缀出现在模型上下文中。</li>
+</ul>
+<h3 id="api-apihook">API 钩子：ApiHook</h3>
+<p>每次 AI 执行 API/工具前、后都会经过钩子：</p>
+<div class="codehilite"><pre><span></span><code><span class="nd">@ApiHookMatch</span><span class="p">({</span><span class="s">"tool.{et}_*"</span><span class="p">,</span><span class="w"> </span><span class="s">"{et}.project.*"</span><span class="p">})</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">AuditHook</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">StaticApiHook</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Object</span><span class="w"> </span><span class="nf">preHandle</span><span class="p">(</span><span class="n">ApiRequestBody</span><span class="w"> </span><span class="n">request</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 返回 null 继续；返回非 null 直接作为结果，跳过 API</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Object</span><span class="w"> </span><span class="nf">postHandle</span><span class="p">(</span><span class="n">ApiRequestBody</span><span class="w"> </span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">Object</span><span class="w"> </span><span class="n">result</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 可替换返回值：脱敏、裁剪、补充字段</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onError</span><span class="p">(</span><span class="n">ApiRequestBody</span><span class="w"> </span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">Throwable</span><span class="w"> </span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">enhanceDetail</span><span class="p">(</span><span class="n">AiApiDetail</span><span class="w"> </span><span class="n">detail</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 在能力描述注入给模型前增强参数说明/约束</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<ul>
+<li>静态钩子：继承 <code>StaticApiHook</code> + <code>@ApiHookMatch</code>（<code>{et}</code> / <code>*</code> / <code>**</code> 通配）；</li>
+<li>动态钩子：实现 <code>ApiHook</code> 并覆盖 <code>matches(String apiCode)</code>（可依赖用户/上下文）；</li>
+<li>执行顺序：静态正序 → 动态正序，退出逆序；<code>@Order</code> 控制先后；</li>
+<li><code>preHandle</code> 返回非 null 会短路，并逆序触发已执行钩子的 <code>postHandle</code>。</li>
+</ul>
+<h3 id="api-iapimeta">API 定义：IApiMeta</h3>
+<p>把外部 HTTP 接口注册成 AI 能力：</p>
+<div class="codehilite"><pre><span></span><code><span class="nd">@AiApiFunction</span><span class="p">(</span>
+<span class="w">    </span><span class="n">apiCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"weather.demo"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">apiName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"天气查询"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">apiPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"/api/demo/weather"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"GET"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">desc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"查询演示天气"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">bizTag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"system"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">resource</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"weather"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"query"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">keywords</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"天气,weather"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">requireConfirm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="p">)</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">WeatherApi</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">IApiMeta</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">AiApiDetail</span><span class="w"> </span><span class="nf">getApiDetail</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">AiApiDetail</span><span class="w"> </span><span class="n">detail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AiApiDetail</span><span class="p">();</span>
+<span class="w">        </span><span class="n">detail</span><span class="p">.</span><span class="na">setDefinition</span><span class="p">(</span><span class="n">getDefinition</span><span class="p">());</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">detail</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<ul>
+<li>执行时平台按 <code>apiPath</code> / <code>method</code> 发起 HTTP 请求（外部服务需真实存在）；</li>
+<li><code>requireConfirm</code> / <code>confirmType</code> / <code>confirmTitle</code> / <code>confirmContent</code> / <code>forceDialog</code> /
+  <code>requireAdmin</code> 控制确认卡片；</li>
+<li>也可以覆盖 <code>getDefinition()</code> 自行构造定义，不依赖注解。</li>
+</ul>
+<h3 id="httprequestinterceptor">出站请求拦截：HttpRequestInterceptor</h3>
+<p>对所有出站 API 请求生效（含平台 API 与外部 API）：</p>
+<div class="codehilite"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">SignInterceptor</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">HttpRequestInterceptor</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">intercept</span><span class="p">(</span><span class="n">ApiRequestBody</span><span class="w"> </span><span class="n">body</span><span class="p">,</span><span class="w"> </span><span class="n">HttpRequest</span><span class="p">.</span><span class="na">Builder</span><span class="w"> </span><span class="n">builder</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">builder</span><span class="p">.</span><span class="na">header</span><span class="p">(</span><span class="s">"X-Sign"</span><span class="p">,</span><span class="w"> </span><span class="n">sign</span><span class="p">(</span><span class="n">body</span><span class="p">));</span>
+<span class="w">        </span><span class="c1">// 也可以修改 URI、追加参数</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="bean">注入宿主 Bean</h3>
+<p>插件实例由 Spring <code>createBean</code> 创建：</p>
+<ul>
+<li><code>@Resource</code> / <code>@Autowired</code> / <code>@Value</code> / <code>@PostConstruct</code> 可用；</li>
+<li><code>@Component</code> 不生效：插件 jar 不在组件扫描路径，也不会进容器；</li>
+<li>插件不会被其他 Bean 注入；<code>@PreDestroy</code> 不会自动执行。</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MyPlugin</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Resource</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">AiManager</span><span class="w"> </span><span class="n">aiManager</span><span class="p">;</span>
+
+<span class="w">    </span><span class="nd">@Resource</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">ToolRegistry</span><span class="w"> </span><span class="n">toolRegistry</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>不要</strong>把引擎/平台类打进插件 jar：同名不同 Class 会导致注入和扩展识别失败。
+注入失败会让该插件加载失败，错误显示在插件页「加载错误」中。</p>
+<h3 id="aichatcontext">获取当前请求上下文（AiChatContext）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>获取方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拦截器</td>
+<td>方法参数直接给出 <code>AiChatContext ctx</code></td>
+</tr>
+<tr>
+<td>工具方法 / ApiHook / HttpRequestInterceptor</td>
+<td><code>AiChatContext.getCurrentContext()</code>（ThreadLocal，最权威）</td>
+</tr>
+<tr>
+<td>只需要调用者身份</td>
+<td><code>AiChatContext.getCurrentContext().getUser()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>AiChatContext</code> 常用内容：</p>
+<ul>
+<li><code>getUser()</code>：当前用户（id / name / displayName / companyID）；</li>
+<li><code>getContextUniqueId()</code> / <code>getSessionId()</code>：请求/会话标识；</li>
+<li><code>getCurrentRound()</code>：当前轮次；</li>
+<li><code>getAiRequestInput()</code>：本轮请求输入（messages / tools / 模型参数）；</li>
+<li><code>getContextCustomData(key)</code> / <code>setContextCustomData(key, value)</code>：请求内自定义数据。</li>
+</ul>
+<p>注意：</p>
+<ul>
+<li>系统内部直调、或切到自建的异步线程时，<code>getCurrentContext()</code> 可能为 <code>null</code>；
+  异步任务要在提交时捕获 <code>AiChatContext</code> / 用户信息，再传进线程；</li>
+<li>Java 插件一律用 <code>AiChatContext</code>：对话、定时任务、CLI、A2A 链路都会创建上下文。
+  不要用 HTTP 请求线程的用户替代 AI 上下文。</li>
+</ul>
+<h3 id="_10">实例、公司与调用者</h3>
+<ul>
+<li>每个入口类在进程内只创建一个实例；插件需要无状态或自行同步；</li>
+<li>需要公司级状态时用 <code>AiChatContext.getCurrentContext().getUser()</code> 获取调用者
+  （id / name / displayName / companyID），自行按公司隔离缓存/连接；</li>
+<li><code>plugin.json</code> 的 <code>companyID</code> 非空时，该插件的工具、拦截器、Hook、API、请求拦截器
+  只对该公司生效，其他公司直接跳过。</li>
+</ul>
+<h3 id="_11">调试与排错</h3>
+<ul>
+<li>插件加载错误：插件页「加载错误」或 <code>GET /api/ai/plugin/list</code> 的 <code>errors</code>；</li>
+<li>Java 插件改了 jar：类无法卸载，需要重启或「重新扫描」（会新建 ClassLoader）；</li>
+<li>常见失败：缺 <code>-parameters</code>（参数名变成 arg0）、入口类名写错、注入的 Bean 不存在、
+  插件包重复打包引擎类、jar 名与 id 不一致。</li>
+</ul>
+<h2 id="_12">安装与刷新</h2>
+<ol>
+<li>把插件目录放进 <code>plugins/</code>；</li>
+<li>点「重新扫描」，或重启服务；</li>
+<li>本页可查看已注册条目与加载错误。</li>
+</ol>
+<p>目录监听默认关闭，可在配置中开启：</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">ai</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">plugin</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">watch</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">debounce-seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span>
+</code></pre></div>
+
+<p>整个插件目录静默 60 秒后自动扫描。脚本/manifest 变化会自动重载；Java 插件（jar/lib）
+变化只标记待生效，需要重启或手动重新扫描——类无法卸载。</p>
+<h2 id="_13">常见问题</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因 / 处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工具没出现</td>
+<td>工具名不合规、脚本不存在、manifest 缺 id</td>
+</tr>
+<tr>
+<td>调用报「仅限指定公司使用」</td>
+<td><code>companyID</code> 与当前用户公司不符</td>
+</tr>
+<tr>
+<td>Java 插件加载失败</td>
+<td>入口类/jar 路径不对、注入的 Bean 不存在、重复打包了引擎类</td>
+</tr>
+<tr>
+<td>et_api 不可用</td>
+<td>插件目录不可写（<code>.et/</code> 注入失败）或没有 AI 上下文</td>
+</tr>
+<tr>
+<td>脚本要装第三方包</td>
+<td>装进插件目录：Python 用 <code>.venv</code>，Node 用 <code>node_modules</code>；分布式部署再放 <code>requirements.txt</code> / <code>package.json</code> 让各节点自动准备；不要装进宿主 Python 或全局 node</td>
+</tr>
+<tr>
+<td>脚本钩子没生效</td>
+<td><code>match</code> 与 apiCode 不符、脚本不在 <code>hooks/</code> 下、<code>phases</code> 未包含该阶段；加载错误见插件页</td>
+</tr>
+<tr>
+<td>Java 插件改了不生效</td>
+<td>类无法卸载：本地/远端 jar 变化只标记待生效，需重启或管理员手动 <code>POST /api/ai/plugin/reload</code>（显式重载）</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_14">安全边界</h2>
+<p>插件是与服务<strong>同权</strong>的本地代码。只安装可信来源的插件；本机制不提供插件级沙箱隔离。</p>
+<p>脚本钩子能拦截或替换任意能力执行，能力等同插件本身——安装前确认它能匹配哪些 apiCode、拿到哪些参数与结果。</p>
+<p>为什么不做沙箱：</p>
+<ul>
+<li>Java 插件的能力前提就是访问宿主：注入 <code>ToolRegistry</code> / <code>AiManager</code> / <code>ProfileManager</code> 等 Bean，
+  注册工具、拦截器与钩子。ClassLoader 或进程隔离会切断这些直接引用，深度集成无法成立；</li>
+<li>JVM 已移除 SecurityManager，没有可用的类级沙箱；独立进程方案需要完整的 IPC 与序列化，
+  延迟和复杂度远超当前定位；</li>
+<li>Python / Node 脚本插件虽然在独立进程里执行，但<strong>仍在宿主上运行</strong>，不随
+  <code>ai.skill.security.sandbox-mode=docker</code> 进容器；执行期只做超时清理（含进程树）和临时目录隔离。
+  依赖装进插件目录（<code>.venv</code> / <code>node_modules</code>），而不是宿主解释器；</li>
+<li>信任边界因此放在“安装”环节：插件目录由管理员控制，只安装经过审核的插件。
+  如果未来需要支持不可信的第三方插件市场，再引入签名校验与进程隔离。</li>
+</ul>
+          </div>
+
+          <nav class="docs-pager-nav" aria-label="上下篇">
+            <a class="docs-pager prev" href="model-config.html"><span>上一篇</span><strong>模型接入</strong></a>
+            <a class="docs-pager next" href="plugin-python.html"><span>下一篇</span><strong>Python 插件示例</strong></a>
+          </nav>
+        </article>
+
+      <aside class="docs-toc" aria-label="本页目录">
+        <div class="docs-toc-title">本页目录</div>
+        <ul class="docs-toc-list"><li><a href="#_1">示例插件</a></li><li><a href="#vs-vs-skill">定位：插件 vs 脚本能力 vs Skill</a></li><li><a href="#_2">目录约定</a></li><li><a href="#pluginjson">plugin.json</a><ul class="docs-toc-list"><li><a href="#_3">管理员限定与执行前确认</a></li></ul></li><li><a href="#packs">能力包（packs）</a><ul class="docs-toc-list"><li><a href="#java-aiapipack">Java 插件：用 @AiApiPack</a></li></ul></li><li><a href="#python-node">Python / Node 脚本</a><ul class="docs-toc-list"><li><a href="#apiet_api">调用平台 API（et_api）</a></li></ul></li><li><a href="#python-node_1">脚本钩子（Python / Node）</a><ul class="docs-toc-list"><li><a href="#_4">声明</a></li><li><a href="#_5">脚本协议</a></li><li><a href="#_6">不对脚本开放的钩子能力</a></li></ul></li><li><a href="#java">Java 插件</a><ul class="docs-toc-list"><li><a href="#_7">工程与构建</a></li><li><a href="#_8">扩展点总览</a></li><li><a href="#tool-toolparam">工具：@Tool / @ToolParam</a></li><li><a href="#aichatinterceptor">对话拦截器：AiChatInterceptor</a></li><li><a href="#api-apihook">API 钩子：ApiHook</a></li><li><a href="#api-iapimeta">API 定义：IApiMeta</a></li><li><a href="#httprequestinterceptor">出站请求拦截：HttpRequestInterceptor</a></li><li><a href="#bean">注入宿主 Bean</a></li><li><a href="#aichatcontext">获取当前请求上下文（AiChatContext）</a></li><li><a href="#_10">实例、公司与调用者</a></li><li><a href="#_11">调试与排错</a></li></ul></li><li><a href="#_12">安装与刷新</a></li><li><a href="#_13">常见问题</a></li><li><a href="#_14">安全边界</a></li></ul>
+      </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="index.html">文档中心</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="docs.js?v=20261223c" defer></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>
