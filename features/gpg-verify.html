@@ -83,16 +83,26 @@
       <div class="container feature-layout">
         <article class="feature-main">
           
-      <figure class="shot-card">
+      <figure class="shot-card shot-carousel" data-shot-carousel tabindex="0" aria-label="特性截图轮播">
         <div class="shot-window">
           <div class="shot-bar" aria-hidden="true">
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            <span class="shot-url">github.com/suyouwanggang/pm-ai/releases/tag/v1.0.0</span>
-            <span class="shot-tag">Release 页面</span>
+            <span class="shot-url" data-shot-url>github.com/suyouwanggang/pm-ai/releases/tag/v1.0.0</span>
+            <span class="shot-tag" data-shot-tag>Release 页面</span>
+            <span class="shot-count" data-shot-count aria-hidden="true">1 / 2</span>
           </div>
-          <img src="../assets/screens/release.webp" width="1440" height="1000" alt="GitHub Release v1.0.0 页面：发布说明、下载文件与 SHA-256 表格" loading="eager">
+          <div class="shot-viewport">
+            <div class="shot-slide is-active" data-shot-slide data-url="github.com/suyouwanggang/pm-ai/releases/tag/v1.0.0" data-tag="Release 页面" data-title="Release 发布页" data-caption="Release 页同时提供校验文件、签名与公钥；发布说明列出平台、大小与 SHA-256。"><img src="../assets/screens/release.webp" width="1440" height="1000" alt="GitHub Release v1.0.0 页面：发布说明、下载文件与 SHA-256 表格" loading="eager" decoding="async"></div>
+            <div class="shot-slide" data-shot-slide data-url="github.com/suyouwanggang/pm-ai/releases/tag/v1.0.0" data-tag="Release 页面" data-title="校验文件与签名附件" data-caption="展开 Assets 可以看到 SHA256SUMS.txt、SHA256SUMS.txt.asc 与发布公钥 pm-ai-release-key.asc；发布说明里给出指纹与校验命令。"><img src="../assets/screens/release-assets.webp" width="1440" height="900" alt="Release 的资源列表与校验步骤：公钥指纹、gpg --import / --verify 与 sha256sum -c 命令，以及 pm-ai-release-key.asc、SHA256SUMS.txt、SHA256SUMS.txt.asc 等附件" loading="lazy" decoding="async"></div>
+          </div>
+            <button class="shot-arrow prev" type="button" data-shot-prev aria-label="上一张"><span aria-hidden="true">‹</span></button>
+            <button class="shot-arrow next" type="button" data-shot-next aria-label="下一张"><span aria-hidden="true">›</span></button>
         </div>
-        <figcaption><strong>Release 发布页</strong><span>Release 页同时提供校验文件、签名与公钥；发布说明列出平台、大小与 SHA-256。</span></figcaption>
+        <figcaption data-shot-caption><strong>Release 发布页</strong><span>Release 页同时提供校验文件、签名与公钥；发布说明列出平台、大小与 SHA-256。</span></figcaption>
+        <div class="shot-thumbs" role="group" aria-label="截图缩略图">
+            <button class="shot-thumb is-active" type="button" data-shot-index="0" aria-label="查看第 1 张：Release 发布页" aria-current="true"><img src="../assets/screens/release.webp" alt="" loading="lazy" decoding="async"></button>
+            <button class="shot-thumb" type="button" data-shot-index="1" aria-label="查看第 2 张：校验文件与签名附件"><img src="../assets/screens/release-assets.webp" alt="" loading="lazy" decoding="async"></button>
+        </div>
       </figure>
     
           <div class="doc" id="doc">
@@ -192,6 +202,70 @@ sha256sum -c SHA256SUMS.txt</code></pre></section><section class="doc-section" i
       <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
     </div>
   </footer>
+
+  
+  <script>
+  (function () {
+    var root = document.querySelector("[data-shot-carousel]");
+    if (!root || !root.classList.contains("shot-carousel")) return;
+    var slides = Array.prototype.slice.call(root.querySelectorAll("[data-shot-slide]"));
+    var thumbs = Array.prototype.slice.call(root.querySelectorAll(".shot-thumb"));
+    var urlEl = root.querySelector("[data-shot-url]");
+    var tagEl = root.querySelector("[data-shot-tag]");
+    var countEl = root.querySelector("[data-shot-count]");
+    var capEl = root.querySelector("[data-shot-caption]");
+    var prev = root.querySelector("[data-shot-prev]");
+    var next = root.querySelector("[data-shot-next]");
+    var viewport = root.querySelector(".shot-viewport");
+    var cur = 0;
+    function show(n) {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle("is-active", i === cur); });
+      thumbs.forEach(function (t, i) {
+        var on = i === cur;
+        t.classList.toggle("is-active", on);
+        if (on) { t.setAttribute("aria-current", "true"); } else { t.removeAttribute("aria-current"); }
+      });
+      var s = slides[cur];
+      if (urlEl) urlEl.textContent = s.getAttribute("data-url") || "";
+      if (tagEl) tagEl.textContent = s.getAttribute("data-tag") || "";
+      if (countEl) countEl.textContent = (cur + 1) + " / " + slides.length;
+      if (capEl) {
+        capEl.textContent = "";
+        var st = document.createElement("strong");
+        st.textContent = s.getAttribute("data-title") || "";
+        var sp = document.createElement("span");
+        sp.textContent = s.getAttribute("data-caption") || "";
+        capEl.appendChild(st);
+        capEl.appendChild(sp);
+      }
+    }
+    if (prev) prev.addEventListener("click", function () { show(cur - 1); });
+    if (next) next.addEventListener("click", function () { show(cur + 1); });
+    thumbs.forEach(function (t) {
+      t.addEventListener("click", function () { show(Number(t.getAttribute("data-shot-index"))); });
+    });
+    root.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+    });
+    var sx = null, sy = null;
+    if (viewport) {
+      viewport.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      }, { passive: true });
+      viewport.addEventListener("touchend", function (e) {
+        if (sx === null) return;
+        var dx = e.changedTouches[0].clientX - sx;
+        var dy = e.changedTouches[0].clientY - sy;
+        sx = null; sy = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    }
+  })();
+  </script>
 
   <script src="../app.js" defer></script>
 </body>
