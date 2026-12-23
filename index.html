@@ -184,7 +184,7 @@
               <svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v14h14V5H5zm2.5 3.5L11 12l-3.5 3.5L9 17l5-5-5-5-1.5 1.5z"/></svg>
             </div>
             <h3>解压即用</h3>
-            <p>Windows 双击 <code>run.bat</code>，Linux 执行 <code>./run.sh</code>，浏览器自动打开工作台。不用安装 JVM，也不用起容器。</p>
+            <p>Windows 双击 <code>run.bat</code>，Linux 执行 <code>./run.sh</code>，再用浏览器打开本地地址即可。不用安装 JVM，也不用起容器。</p>
           </article>
           <article class="value-card reveal">
             <div class="value-icon">
@@ -295,7 +295,7 @@
               下载 Windows 版
               <span aria-hidden="true">↓</span>
             </a>
-            <p class="download-note">默认端口 8000，被占用时自动顺延到 8010。</p>
+            <p class="download-note">默认端口 8000，被占用时会在 8000–8010 之间自动顺延。</p>
           </article>
 
           <article class="download-card reveal">
@@ -471,7 +471,7 @@ sha256sum -c SHA256SUMS.txt</code></pre>
           </details>
           <details class="faq-item reveal">
             <summary>启动后端口被占用怎么办？</summary>
-            <p>默认监听 8000；如果 8000 已被占用，程序会自动顺延到 8010。请以启动日志中打印的访问地址为准。</p>
+            <p>默认监听 8000；如果 8000 已被占用，程序会在 8000–8010 之间自动顺延。请以启动日志中打印的访问地址为准。</p>
           </details>
           <details class="faq-item reveal">
             <summary>Linux 需要什么环境？</summary>
