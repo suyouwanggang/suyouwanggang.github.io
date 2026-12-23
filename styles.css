@@ -221,6 +221,7 @@ ul, ol {
 }
 
 .brand-sub {
+  margin-top: 3px;
   font-size: 0.58rem;
   font-weight: 600;
   letter-spacing: 0.18em;
