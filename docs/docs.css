@@ -15,7 +15,7 @@
 .docs-hero::before {
   content: "";
   position: absolute;
-  inset: -60% 40% auto -10%;
+  inset: -60% -10% auto -10%;
   height: 480px;
   background: radial-gradient(circle at 35% 45%, rgba(91, 124, 255, 0.22), transparent 62%);
   pointer-events: none;
