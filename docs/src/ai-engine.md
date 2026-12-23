@@ -17,7 +17,15 @@ EasyTrack 内置一套 **AI 智能引擎**（AI Agent 平台），对外统一�
 | **文档能力** | 附件上传/下载等辅助能力 |
 | **上下文快照** | 跨会话上下文持久化，支持 `sessionId` 续接 |
 
-引擎请求核心链路：`AiChatController` → `ETOpenAiChatClient.chatCompletions(AiChatConfig)` → 异步执行 → `AiChatContext` 通过 `SseEmitter` 向客户端推送事件。
+引擎请求核心链路：
+
+1. **入口与校验**：`AiChatController` 接收请求并校验登录态与请求签名；对话页、IM、MCP / A2A 客户端、定时任务、子智能体与 CLI 等内部链路最终也进入同一引擎。
+2. **上下文装配**：`ETOpenAiChatClient.chatCompletions(AiChatConfig)` 初始化 `AiChatContext`（模型、历史、页面上下文、会话与用户），按需复用结果缓存或挂接同 key 在跑请求，随后异步执行并返回 `SseEmitter`。
+3. **拦截与编排**：`AiChatInterceptor` 生命周期链（`onChatStart` / `onRoundStart` / `onBeforeRequestSend` / `onDelta` / `onToolCall` / `onToolCallResult` / `onChatEnd` 等）贯穿全程，负责上下文注入、会话裁剪、快照恢复、记忆与结构化输出；能力按 `search → get_api_detail → execute` 逐层召回注入本轮工具。
+4. **模型调用与工具闭环**：模型网关按 `apiFormat` 适配 `chat_completions` / `responses` / `anthropic`，流式解析思考、正文与工具调用；工具并行执行、结果回填后进入下一轮，直到产出最终答案或达到轮次上限（80 轮）。
+5. **事件推送**：执行过程中的帧进入 `ChatEventBus`，由 `AiChatSseWriter` 统一格式化为 SSE 事件（含心跳与错误帧）推送给客户端；订阅方也可通过 ChatEvent 实时外送。
+
+> `AiChatController` 只是对外 HTTP 入口之一：同一套引擎同时服务对话页、IM、MCP / A2A 与后台任务，接入方可从任一链路进入。
 
 ---
 
