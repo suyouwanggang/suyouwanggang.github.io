@@ -265,7 +265,7 @@
 
 .docs-layout {
   display: grid;
-  grid-template-columns: 244px minmax(0, 1fr) 188px;
+  grid-template-columns: 244px minmax(0, 1fr) 220px;
   gap: 28px;
   align-items: start;
   padding-bottom: 72px;
