@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一个原生可执行文件，解压就能启动 — 易趋灵犀 EasyTrack Mind</title>
+  <meta name="description" content="GraalVM Native Image 编译，前端资源内嵌；不需要安装 JVM、Docker 或外部数据库。">
+  <meta property="og:title" content="一个原生可执行文件，解压就能启动 — 易趋灵犀 EasyTrack Mind">
+  <meta property="og:description" content="GraalVM Native Image 编译，前端资源内嵌；不需要安装 JVM、Docker 或外部数据库。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../feature.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="易趋灵犀 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bm)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bm" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#features">特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+        <a href="../index.html#download">下载</a>
+        <a href="../index.html#verify">校验</a>
+        <a class="nav-cta" href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="feature-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="../index.html">首页</a><span>/</span>
+          <a href="../index.html#daily">每日灵犀</a><span>/</span>
+          <span aria-current="page">一个原生可执行文件，解压就能启动</span>
+        </nav>
+        <div class="feature-hero-grid">
+          <div class="feature-hero-copy">
+            <div class="feature-badges">
+              <span class="f-badge">交付</span>
+              <span class="f-badge tag">单文件运行</span>
+              <span class="f-issue">每日灵犀 · 第 13 期</span>
+            </div>
+            <h1>一个原生可执行文件，解压就能启动</h1>
+            <p class="feature-lead">GraalVM Native Image 编译，前端资源内嵌；不需要安装 JVM、Docker 或外部数据库。</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#doc">阅读完整文档</a>
+              <a class="btn btn-ghost" href="../index.html#download">下载体验</a>
+            </div>
+          </div>
+          <aside class="feature-facts" aria-label="特性信息">
+            <div><span>分类</span><strong>交付</strong></div>
+            <div><span>标签</span><strong>单文件运行</strong></div>
+            <div><span>阅读</span><strong>3 分钟</strong></div>
+            <div><span>版本</span><strong>v1.0.0</strong></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-body">
+      <div class="container feature-layout">
+        <article class="feature-main">
+          
+      <figure class="shot-card">
+        <div class="shot-window">
+          <div class="shot-bar" aria-hidden="true">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="shot-url">127.0.0.1:8000/pm/</span>
+            <span class="shot-tag">真实界面</span>
+          </div>
+          <img src="../assets/screens/login.webp" width="1440" height="900" alt="易趋灵犀登录入口：本地启动后的浏览器界面" loading="eager">
+        </div>
+        <figcaption><strong>解压即用的本地实例</strong><span>下载解压后运行启动脚本，浏览器打开 127.0.0.1:8000/pm/ 即可使用，无需安装 JVM、Docker 或外部数据库。</span></figcaption>
+      </figure>
+    
+          <div class="doc" id="doc">
+            <section class="doc-section" id="why"><h2>为什么能做到单文件</h2><p>易趋灵犀使用 GraalVM Native Image 编译为原生可执行文件，并把前端资源内嵌进程序；存储使用本地 SQLite。因此不需要安装 JDK、Docker 或外部数据库，复制程序即可运行。</p><p>Windows 下是 <code>pm-ai.exe</code>，Linux 下是一个可执行二进制文件；两者都自带运行时与 Web 界面。</p></section><section class="doc-section" id="how-to"><h2>启动步骤</h2><ol class="doc-steps"><li><strong>下载解压</strong>从 Release 下载对应平台的压缩包并解压到一个可写目录。</li><li><strong>运行启动脚本</strong>Windows 双击 <code>run.bat</code>；Linux 执行 <code>./run.sh</code>。默认监听 8000，被占用时自动顺延到 8010。</li><li><strong>打开浏览器</strong>访问 <code>http://127.0.0.1:8000/pm/</code>。</li><li><strong>登录</strong>首次启动会生成初始管理员，账号为当前系统用户名（或保留 <code>admin</code>），默认密码 <code>admin123</code>，首次登录会提示修改。</li><li><strong>配置模型</strong>进入「管理后台 → 模型接入」填写自己的模型接口与 API Key，然后开始对话。</li></ol></section><section class="doc-section" id="package"><h2>包内结构</h2><dl class="doc-kv"><div><dt><code>pm-ai.exe</code> / <code>pm-ai</code></dt><dd>原生主程序，包含运行时、引擎与内嵌前端。</dd></div><div><dt><code>run.bat</code> / <code>run.sh</code></dt><dd>启动脚本，设置运行目录并启动服务。</dd></div><div><dt><code>data/</code></dt><dd>本地 SQLite 数据目录，保存会话、记忆与配置。</dd></div><div><dt><code>ai-data-root/</code></dt><dd>运行时数据目录，保存文件与技能资源等。</dd></div><div><dt><code>license/</code></dt><dd>授权目录，公开包内置试用授权，替换 <code>license.lic</code> 即可更新授权。</dd></div></dl></section><section class="doc-section" id="notes"><h2>注意事项</h2><div class="doc-callout"><p><strong>升级保留数据。</strong>替换程序时保留 <code>data/</code>、<code>ai-data-root/</code> 与 <code>license/</code>，避免误删会话与配置。</p><p><strong>关闭进程即停止服务。</strong>个人版是本地服务，关闭终端或进程后网页将无法访问。</p></div><ul class="doc-list"><li>把程序解压到当前用户可写目录，避免受系统目录权限限制。</li><li>随包试用授权有期限，到期后替换正式授权文件即可继续使用。</li><li>下载后建议先按发布页核对 SHA-256 与 GPG 签名。</li></ul></section>
+          </div>
+          <nav class="feature-pager" aria-label="上一篇与下一篇">
+            <a class="pager-link prev" href="sub-agent.html">
+              <span>← 上一篇 · Agent</span>
+              <strong>把复杂任务拆给子 Agent</strong>
+            </a>
+            <a class="pager-link next" href="gpg-verify.html">
+              <span>下一篇 · 安全 →</span>
+              <strong>下载前先校验 SHA-256 与 GPG 签名</strong>
+            </a>
+          </nav>
+        </article>
+
+        <aside class="feature-side">
+          <div class="side-card toc-card">
+            <h3>本页目录</h3>
+            <ol><li><a href="#why">为什么能做到单文件</a></li><li><a href="#how-to">启动步骤</a></li><li><a href="#package">包内结构</a></li><li><a href="#notes">注意事项</a></li></ol>
+          </div>
+          <div class="side-card">
+            <h3>相关特性</h3>
+            <div class="related-list"><a href="local-data.html">SQLite 与数据目录，备份迁移都看得见</a><a href="byok.html">模型自由接入，不绑供应商</a><a href="gpg-verify.html">下载前先校验 SHA-256 与 GPG 签名</a></div>
+          </div>
+          <div class="side-card side-cta">
+            <h3>想亲手试试？</h3>
+            <p>下载 v1.0.0，本地几分钟内跑起来。</p>
+            <a class="btn btn-primary btn-block" href="../index.html#download">下载易趋灵犀</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="feature-cta">
+      <div class="container">
+        <div class="feature-cta-inner">
+          <div>
+            <h2>每天认识一个具体特性</h2>
+            <p>回到「每日灵犀」看看今天的内容，或继续浏览全部特性文档。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="../index.html#daily">回到每日灵犀</a>
+            <a class="btn btn-ghost" href="../index.html#features">全部特性</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="11" fill="url(#bf)"/>
+            <path d="M12 14.5C12 12.6 13.6 11 15.5 11h9C26.4 11 28 12.6 28 14.5v6c0 1.9-1.6 3.5-3.5 3.5H19l-4.4 3.6c-.6.5-1.6.1-1.6-.7V24h-.5C12.2 24 12 23.6 12 23V14.5Z" fill="#fff" fill-opacity=".94"/>
+            <path d="M27.2 6.8l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7Z" fill="#FFE58A"/>
+            <circle cx="17" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <circle cx="21.2" cy="17.3" r="1.4" fill="#2f6fed"/>
+            <defs><linearGradient id="bf" x1="4" y1="2" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#31A8F5"/><stop offset=".55" stop-color="#2F6FED"/><stop offset="1" stop-color="#6C5CE7"/></linearGradient></defs>
+          </svg>
+          </span>
+          <span class="brand-text">易趋灵犀<span class="brand-sub">EASYTRACK MIND</span></span>
+        </a>
+        <p>易趋 EasyTrack 出品的个人独立版 AI 智能体工作台。基于易趋 AI 引擎，本地运行、单文件交付。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="../index.html#daily">每日灵犀</a>
+        <a href="../index.html#about">关于易趋</a>
+        <a href="../index.html#features">产品特性</a>
+        <a href="../index.html#screens">界面实录</a>
+        <a href="../index.html#engine">引擎架构</a>
+      </div>
+      <div class="footer-col">
+        <h4>获取</h4>
+        <a href="../index.html#download">下载安装</a>
+        <a href="../index.html#verify">校验发布包</a>
+        <a href="https://github.com/suyouwanggang/pm-ai/releases" target="_blank" rel="noopener">Release 列表</a>
+        <a href="https://github.com/suyouwanggang/pm-ai" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="footer-col">
+        <h4>易趋 EasyTrack</h4>
+        <a href="https://www.etppm.com/" target="_blank" rel="noopener">易趋官网 ↗</a>
+        <span class="footer-muted">企业级项目管理平台</span>
+        <span class="footer-muted">易趋 AI 引擎 · 易趋灵犀</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> 易趋 EasyTrack · 易趋灵犀 EasyTrack Mind</span>
+      <span>独立版项目代号 pm-ai · 易趋 EasyTrack 出品</span>
+    </div>
+  </footer>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>
