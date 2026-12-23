@@ -1,311 +1,208 @@
-> 用户在 EasyTrack 后台定义外部 HTTP API → 注册为 AI 可调用的能力 → 在项目管理的多个场景中调用
->
-> **典型集成场景：** SAP 预算同步 / 金蝶财务凭证 / OA 审批流 / 供应商门户 / HR 系统
+把外部系统或本系统的 HTTP 接口配置成本系统能力，供 AI 搜索和调用。
 
----
+## 一、定位与入口
 
-## 一、前置概念
+自定义 API 面向的是**已有 HTTP 接口**：既可以是外部系统的接口，也可以是本系统内部的接口（填相对路径，自动带当前调用者登录态）。不需要写代码，由管理员在页面上把接口的地址、方法、参数和请求头配置进来，系统按配置代为发起请求。
 
-### 1.1 两层结构
+- 入口：管理后台 →「扩展」（自定义 API 能力列表）。
+- 能力编码（apiCode）自动生成，形式为 `ext.{实例名}.{编码}`，其中「编码」是你在表单里填写的值。
+- 中文名、编码保存后都可以修改；但编码已被智能体或脚本 API 引用后，修改需同步更新引用方。
 
-```
-API 项目（CustomApiProject）          ← 服务分组，包含 baseUrl/公共头/认证配置
-  └── API 定义（CustomApiDefine）      ← 具体接口，包含 路径/方法/参数/请求示例
-```
+## 二、先建 API 项目（公共地址与公共请求头）
 
-一个项目对应一个外部系统（如 SAP 接口），项目下的每个 API 对应该系统的一个具体功能。
+同一系统的接口通常共用一个域名和一套鉴权。把这些公共部分放到 API 项目里，组内接口不必重复填写。
 
-### 1.2 内部 API vs 外部 API
+入口：左栏「API 项目」→「管理」→「新建项目」。
 
-| 类型 | projectId | url | baseUrl | 典型用途 |
-|------|-----------|-----|---------|---------|
-| **内部 API** | =0 | `/api/...` | 无 | 注册系统自带但未在代码层注解的内部接口 |
-| **外部 API** | >0 | 相对路径或完整 URL | 项目配置 | 对接三方系统：SAP/金蝶/企微/钉钉/飞书/OA |
+| 字段 | 怎么填 |
+|---|---|
+| 名称 | 项目分组名，如「ERP 生产接口」 |
+| 服务器地址 | 组内共用地址前缀，如 `https://api.example.com`；留空则接口填完整 URL |
+| 公共请求头 | 组内接口统一带上的头，如 `Authorization: Bearer xxx` |
+| 说明 | 备注，仅展示 |
 
-### 1.3 企业集成场景
+- 接口自己的地址填**相对路径**（如 `/v1/orders/{orderId}`），实际请求地址 = 项目服务器地址 + 接口地址。
+- 项目「启用 / 停用」会级联处理组内所有接口：启用时一并发布草稿接口，停用时一并停用。
+- 删除项目不会删除接口，组内接口回到「未分组」。
+- 不建项目也可以：新建接口时地址直接填完整的 `http(s)://` 地址即可。
 
-| 外部系统 | 领域 | 示例 API |
-|---------|------|---------|
-| **SAP BPC** | 预算财务 | 查询项目 WBS 预算、回写实际成本、获取成本中心 |
-| **金蝶 K3** | 财务 | 同步付款计划、查询发票状态、获取科目余额 |
-| **企业微信/钉钉** | 通讯审批 | 发送审批通知、查询组织架构、同步消息 |
-| **OA 系统** | 审批流 | 发起审批流程、查询审批进度、撤回申请 |
-| **供应商门户** | 采购 | 查询 PO 状态、确认交期、上传验收单 |
+## 三、身份认证
 
----
+外部 HTTP 接口不会自动带本系统的登录态，按场景选择认证方式：
 
-## 二、完整工作流程
+| 场景 | 做法 |
+|---|---|
+| 外部接口 · 固定令牌 | 在项目或接口的请求头里配凭据 |
+| 调本系统自身接口 | 填相对路径，系统自动注入调用者登录态 |
+| 外部接口 · 动态签名 / 身份透传 | 写请求拦截器统一加签名头与身份头 |
 
-### 业务场景：对接 SAP BPC 预算系统
+**固定令牌 / API Key（最常用）**
 
-**背景：** EasyTrack 中的项目从 SAP BPC 获取年度预算数据，项目完工后回写实际成本至 SAP。
-项目经理需要 AI 能直接在对话中查询「项目编号 P2024-001 的年度预算执行情况」。
+- 在 API 项目的「公共请求头」放组内共用凭据（如 `Authorization: Bearer xxx`、`X-API-Key: xxx`），接口自己的「请求头」放仅该接口需要的头。
+- 接口头与项目头同名时，接口头覆盖项目头。
 
----
+**调用本系统自身接口**
 
-#### Step 1：创建 API 项目「SAP BPC 接口」
+- 请求路径**不要**写 `http(s)://`，填相对路径（如 `/api/et/project/...`）；系统按内部接口补全地址。
+- 系统以**当前调用者的登录态**发起请求，自动注入 `Cookie`、`ET-AUTH-TOKEN`、`ET-AUTH-TYPE`；CLI 调用时为 `X-CLI-Token` + `ET-AUTH-TOKEN` + `ET-AUTH-TYPE: JWT`。无需手工配置凭据。
 
-> 用户通过后台「项目API」→「新建项目」配置 SAP 服务器连接
+**动态签名、令牌交换、传递 ET 用户身份**
 
-| 用户操作 | 系统处理 |
-|---------|---------|
-| 1. 进入「后台开放平台」→「项目API」菜单 | 展示已有的外部 API 项目列表（分页） |
-| 2. 点击「新建项目」| 弹出创建表单 |
-| 3. 填写项目配置：<br>**项目名称：** SAP BPC 接口<br>**baseUrl：** `https://api.example.com:8443`<br>**公共请求头：** `{"Content-Type":"application/json"}`<br>**认证类型：** basic<br>**认证配置：** `{"username":"et_service","password":"xxxx"}`<br>**描述：** SAP BPC 预算业务数据接口 | 校验：<br> name ≤100、baseUrl ≤500、格式合法 |
-| 4. 点击「保存」| → `POST /api/ai/custom-api/project/save`<br>→ `CustomApiProjectBiz.save()`<br>→ 写入 `ai_custom_api_project` 表（状态=0草稿）<br>→ 返回 `{id: 1001, name: "SAP BPC 接口"}` |
-| 5. 列表页显示新项目「SAP BPC 接口」，状态「草稿」| |
+- 用于 HMAC 签名、按时间刷新的令牌、OAuth 取 token 等请求头里写不了的认证方式，以及把当前调用者身份传给对方系统。
+- 需要**请求拦截器**：开发者实现 `HttpRequestInterceptor`（`intercept(ApiRequestBody, HttpRequest.Builder)`），注册为 Spring Bean 或打成 Java 插件。每次请求发出前统一追加请求头、修改 URL 或参数，下面有完整示例。
+- 当前调用者通过 `AiChatContext.getCurrentContext().getUser()` 获取；内部请求和外部请求都会经过拦截器。
+- 如果按接口 / 按用户注入令牌、做权限校验或改写返回值，可以用 `ApiHook` / `StaticApiHook`（按 apiCode 匹配，在执行前后回调），说明与示例见「脚本 API 接入指南」和插件开发指南的「API 钩子：ApiHook」。
+- 插件写法见「监控看板 → 插件 → 开发指南」的「出站请求拦截」。
 
----
+> 填了 `http://` 或 `https://` 开头的地址即视为外部请求，不会注入系统登录态，凭据必须在请求头里配置或由拦截器补充。
 
-#### Step 2：在项目中创建 API 定义「预算查询」
+### 请求拦截器示例：HMAC 签名 + 传递 ET 用户身份
 
-> 在「SAP BPC 接口」项目下创建具体的预算查询接口
+外部系统还需要知道「是谁在 ET-AI 里发起的调用」，这个身份同样要在拦截器里取出来传给对方：从 `AiChatContext.getCurrentContext().getUser()` 拿到当前调用者（对话 / 定时任务 / CLI / MCP 等链路都有上下文），写进约定的请求头并**一并纳入签名**。
 
-| 用户操作 | 系统处理 |
-|---------|---------|
-| 1. 在项目列表点击「SAP BPC 接口」进入详情 | 展示该项目下的所有 API 列表 |
-| 2. 点击「新建 API」| 弹出 API 定义表单 |
-| 3. 填写基本信息：<br>**名称：** 项目预算查询<br>**编码：** `budget_query`<br>**URL：** `/sap/bpc/project/{projectCode}/budget`<br>**方法：** `POST`<br>**所属项目：** SAP BPC 接口（自动带入）<br>**描述：** 根据项目编码查询 SAP BPC 年度预算数据 | 校验：<br>name/code/url 必填<br>code 格式：字母数字下划线 |
-| 4. 配置参数定义（paramSchema）：<br>```json<br>{<br>  "pathParams": [<br>    {"name":"projectCode","desc":"项目编码","required":true,"type":"string"}<br>  ],<br>  "bodyFields": [<br>    {"name":"year","desc":"预算年度","required":true,"type":"string"},<br>    {"name":"costType","desc":"成本类型","required":false,"type":"string"}<br>  ]<br>}<br>``` | 系统保存 JSON Schema |
-| 5. 填写关键词：<br>**关键词：** `预算,项目预算,年度预算,BPC,budget`<br>**能力标签：** `query,finance,budget`<br>**补充说明：** `返回年度预算总额、已使用金额、剩余金额、预算执行率` | 用于 AI 意图搜索匹配 |
-| 6. 😊 **AI 智能辅助**：用户可让 AI 根据名称和描述自动生成参数定义 | AI 分析名称/描述 → 推荐匹配的 JSON Schema |
-| 7. 点击「保存」| → `POST /api/ai/custom-api/save`<br>→ 写入 `ai_custom_api` 表（状态=0草稿）<br>→ 返回 `{id: 5001, code:"budget_query"}` |
+以「对方要求 `X-Timestamp` + `X-Nonce` + `X-Sign` 头、签名串为 `方法\n路径\n时间戳\nnonce\n请求体\n用户ID\n公司ID`」为例（完整版放业务模块里加 `@Component`；Java 插件里去掉 `@Component` 写进插件 jar，同样生效）：
 
----
+```java
+@Component   // 注册为 Spring Bean 即自动生效，无需配置 bean 名
+public class ErpSignInterceptor implements HttpRequestInterceptor {
 
-#### Step 3：再创建第二个 API「成本回写」
+    @Value("${ext.erp.appSecret}")
+    private String appSecret;
 
-> 同一项目下继续添加 API
+    @Override
+    public void intercept(ApiRequestBody body, HttpRequest.Builder builder) {
+        String url = body.getUrl();
+        // 只给目标外部系统加签名与身份头，内部请求和其它接口不受影响
+        // （也可以按 body.getApiCode() 判断，如只处理 "ext." 开头的编码）
+        if (url == null || !url.startsWith("https://erp.example.com/")) return;
 
-| 用户操作 | 系统处理 |
-|---------|---------|
-| 重复 Step 2，填写：<br>**名称：** 实际成本回写<br>**编码：** `cost_writeback`<br>**URL：** `/sap/bpc/project/{projectCode}/actualCost`<br>**方法：** `POST`<br>**描述：** 将项目实际成本回写至 SAP BPC<br>**关键词：** `成本回写,实际成本,cost,writeback`<br>**能力标签：** `write,finance,cost`<br>**补充说明：** `写入后返回 SAP 确认凭证号`<br>**参数：** pathParams:[projectCode] / bodyFields:[amount,year,period] | → 写入 `ai_custom_api` 表<br>→ 返回 `{id: 5002, code:"cost_writeback"}` |
+        // 当前调用者；内部直调或自建异步线程可能没有上下文，需要判空
+        AiChatContext ctx = AiChatContext.getCurrentContext();
+        User user = ctx != null ? ctx.getUser() : null;
+        String userId = user != null ? String.valueOf(user.getId()) : "";
+        String userName = user != null ? user.getName() : "";
+        String companyId = user != null ? String.valueOf(user.getCompanyID()) : "";
+        String displayName = user != null && user.getDisplayName() != null
+                ? URLEncoder.encode(user.getDisplayName(), StandardCharsets.UTF_8) : "";
 
----
+        String ts = String.valueOf(System.currentTimeMillis() / 1000);
+        String nonce = UUID.randomUUID().toString().replace("-", "");
+        String path = url.contains("?") ? url.substring(0, url.indexOf('?')) : url;
+        String bodyText = body.getRequestBody() == null ? "" : body.getRequestBody();
+        // 身份信息并入签名串：对方验签通过即可确认身份头没有被篡改
+        String sign = hmacSha256(appSecret,
+                body.getMethod().toUpperCase() + "\n" + path + "\n" + ts + "\n" + nonce + "\n" + bodyText
+                        + "\n" + userId + "\n" + companyId);
 
-#### Step 4：发布项目和 API
+        builder.header("X-Timestamp", ts);
+        builder.header("X-Nonce", nonce);
+        builder.header("X-Sign", sign);
+        // ET 调用者身份：头名按双方约定，值用 ASCII 安全的编码
+        builder.header("X-ET-User-Id", userId);
+        builder.header("X-ET-User-Name", userName);
+        builder.header("X-ET-User-Display-Name", displayName);
+        builder.header("X-ET-Company-Id", companyId);
+    }
 
-> 发布后 AI 才能搜索到并调用
-
-| 用户操作 | 系统处理 |
-|---------|---------|
-| 1. 在 API 列表页勾选两个 API，点击「批量发布」| → API status = 1 (已发布) |
-| 2. 返回项目列表，点击「发布」「SAP BPC 接口」项目 | → 项目 status = 1<br>→ 触发 `CapabilityRegistryRefreshEvent`<br>→ `CustomHttpApiRegistry.refresh()` 重新加载<br>→ API 注册到 `ApiRegisterProviderManager` |
-| 3. 验证：在 ppm 命令行搜索 | `ppm list \| grep budget`<br>→ `[CUSTOM_HTTP] et.custom.budget_query - 项目预算查询` |
-
----
-
-## 三、定义完成后的系统效果
-
-### 3.1 注册为三层架构的能力
-
-```
-ICapabilityRegistry
-  └── CustomHttpApiRegistry (CapabilityType.CUSTOM_HTTP_API)
-        ├── et.custom.budget_query      → AiApiDetail (含参数/示例/拼装后的URL)
-        └── et.custom.cost_writeback    → AiApiDetail
-```
-
-### 3.2 AI 可通过三层架构搜索到
-
-```
-AI: search_apis_by_intent("查询项目预算") 
-  → 命中 et.custom.budget_query（评分 0.91）
-  → 返回 {apiCode, score, briefDesc}
-```
-
----
-
-## 四、调用场景
-
-### 场景 1：AI 智能对话（最常用）
-
-> **入口：** 用户在 AI 对话中提问
-
-**用户输入：**
-```
-查一下项目 P2024-001 今年的预算执行情况
+    private static String hmacSha256(String secret, String text) {
+        try {
+            Mac mac = Mac.getInstance("HmacSHA256");
+            mac.init(new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
+            return HexFormat.of().formatHex(mac.doFinal(text.getBytes(StandardCharsets.UTF_8)));
+        } catch (Exception e) {
+            throw new IllegalStateException("HMAC 签名失败", e);
+        }
+    }
+}
 ```
 
-**AI 执行链路：**
+**用户身份怎么落到对方系统**：
 
-```
-1. AI 意图识别 → "查询项目预算执行"
-2. search_apis_by_intent("查询项目预算")
-   → 匹配到 et.custom.budget_query（评分 0.91）
-3. get_api_detail("et.custom.budget_query")
-   → 获取完整 API 定义：
-     baseUrl = https://api.example.com:8443  (来自项目)
-     url = /sap/bpc/project/{projectCode}/budget
-     bodyFields: [{year, costType}]
-4. execute_api_request(
-     apiCode="et.custom.budget_query",
-     requestBody={projectCode:"P2024-001", year:"2024"})
-   → CustomHttpApiRegistry 拼装：
-     URL: https://api.example.com:8443/sap/bpc/project/P2024-001/budget
-     Headers: {"Content-Type":"application/json"} + AP自定义头
-     Body: {"projectCode":"P2024-001", "year":"2024"}
-   → HTTP POST → SAP BPC 响应
-5. AI 解析结果 → "P2024-001 项目年度预算 500 万，已执行 320 万，执行率 64%"
-```
+- ET 的 `userId` 是本公司内的用户序号，通常不能直接当对方系统的账号用。对方要按账号/工号映射：可在拦截器里查映射表（如按 `user.getJobNumber()` 或 `user.getName()` 换成对方 `account`）后再写 `X-ET-User-Name`，或把映射放在对方系统按工号查出本地用户。
+- 多公司共用同一套配置时务必带 `companyId`，否则对方无法区分不同租户的同名账号。
+- 身份头必须和签名绑定（如上例把 `userId`、`companyId` 放进签名串），否则对方无法判断 `X-ET-User-*` 是不是被中间人改过或伪造的。
+- 身份头的可信前提是双方 HTTPS 或内网直连、对方只接受带合法签名的请求。
 
-**前端展示：**
-```
-✅ 项目P2024-001 2024年度预算执行情况：
+要点：
 
-预算总额：5,000,000.00元
-已执行：  3,200,000.00元（64%）
-其中：
-  - 人工成本：1,800,000.00元
-  - 材料成本：1,000,000.00元
-  - 设备租赁：400,000.00元
+- `ApiRequestBody` 上可取 `getUrl()`（已完成项目地址拼接与路径参数替换）、`getMethod()`、`getRequestBody()`、`getHeaders()`、`getApiCode()`；
+- 拦截器对所有出站请求生效，**按目标地址或 apiCode 过滤**，不要给所有请求加签名头；
+- 拦截器抛出的异常会被捕获并记录日志，请求继续发出——签名出错时要看服务端日志排查；需要强校验时由对方系统拒绝缺少合法签名的请求；
+- 已配置的请求头在拦截器之前写入 `builder`，拦截器里可用 `builder.setHeader(...)` 覆盖同名头；
+- 当前用户通过 `AiChatContext.getCurrentContext().getUser()` 获取，可取 `getId()` / `getName()` / `getDisplayName()` / `getCompanyID()` / `getJobNumber()`。
 
-剩余预算：1,800,000.00元
-```
+## 四、新建 API
 
----
+入口：管理后台 →「扩展」→「新建」。保存后可在表单里继续编辑，或发布上线。
 
-### 场景 2：智能体中主动调用
+| 字段 | 怎么填 |
+|---|---|
+| 名称 | 给管理员和 AI 看的名字，如「查询订单详情」 |
+| 编码 | 业务对象-动作（如 `order-query`），成为 apiCode 末段 |
+| 请求路径 | 相对项目地址的路径，如 `/v1/orders/{orderId}` |
+| 请求方法 | `GET` / `POST` / `PUT` / `DELETE` / `PATCH` |
+| 描述 | 写清做什么、什么场景用（AI 判断何时调用的依据） |
+| 关键词 | 逗号分隔，参与能力搜索加分 |
+| 能力 | 逗号分隔，一般填 `execute` |
+| 补充说明 | 返回字段、注意事项与调用示例 |
+| 请求头 | 该接口独有请求头，同名时覆盖项目公共头 |
 
-> **入口：** 用户在智能体（如「项目预算监控助手」）中对话
+- 编码避免 `list`、`query` 这类离开上下文读不懂的名字。
+- 请求路径中的 `{参数名}` 是路径参数占位符；填完整 `http(s)://` 地址时不再拼项目地址。
 
-**智能体配置：**
+下方的参数子表（编辑态可增删、拖动排序）：
 
-```yaml
-name: 项目预算监控助手
-apis:
-  - et.custom.budget_query          ← 显式授权
-  - et.custom.cost_writeback        ← 显式授权
----
-## 指令
-1. 用户输入项目编号后，自动调用 budget_query 查询预算
-2. 如预算执行率 > 80%，提醒用户关注超支风险
-3. 用户确认后调用 cost_writeback 回写成本
-```
+| 子表 | 说明 |
+|---|---|
+| 路径参数 | 名称须与路径中的 `{参数名}` 一致 |
+| 查询参数 | 拼到 URL 查询串的参数 |
+| 请求体参数 | POST / PUT / PATCH 的请求体字段 |
 
-**AI 执行链路：**
+各子表每列填说明、类型、是否必填、示例。
 
-```
-用户：监控 P2024-001 的预算
-  → 智能体 agent_execute → 注入 system prompt
-  → AI 自动调 budget_query → 获取预算数据
-  → 发现执行率 64% < 80%，无需告警
-  → 输出：「P2024-001 预算执行率 64%，处于健康范围」
-```
+### 也可以直接用 AI 对话录入
 
----
+自定义 API 的管理接口已开放给 AI，不必手工逐项填表：
 
-### 场景 3：工作流节点触发
+- **对话创建 / 修改**：直接告诉 AI 要接哪个接口，例如「把 `https://api.example.com` 的 `GET /v1/orders/{id}` 接进来，用 `Authorization: Bearer xxx` 鉴权」。AI 会先确认再调用 `custom.api.project.save` / `custom.api.save` 创建 API 项目和 API 定义，发布用 `custom.api.publish`，停用用 `custom.api.disable`；查询用 `custom.api.list` / `custom.api.info`。
+- **权限**：这些管理接口要求**公司管理员**，普通用户让 AI 创建或发布会失败。
+- **状态**：AI 保存后同样是草稿，仍需发布才对 AI 可用；项目发布（`custom.api.project.publish`）会级联发布组内草稿接口。
+- **表单内 AI 助手**：打开某个自定义 API 后，右侧助手可以直接按对话修改当前配置（如「把方法改成 POST」「加 pageNo / pageSize 两个查询参数」），改动即时落库并刷新表单；删除、停用、发布这类操作会先说明影响。
+- **录入后核对**：AI 写进去的定义建议回表单核对一遍——请求路径与参数名是否与接口一致、请求头凭据是否齐全、状态是否已发布；再用日志页签或右侧助手实际试跑一次确认。
 
-> **入口：** 项目里程碑达成时，自动触发智能体
+## 五、状态、发布与验证
 
-**配置方式：** 在 AI 智能体中配置定时检查逻辑，或在业务事件（如项目阶段关口）中触发 auto-execute
+| 状态 | 含义 |
+|---|---|
+| 草稿 | 保存后默认状态；不会被 AI 搜索到，也不能被调用 |
+| 已发布 | 进入 AI 检索与工具列表，可被智能体和脚本调用 |
+| 已禁用 | 保留配置，但退出检索与调用；可重新发布 |
 
-```
-业务事件：项目 P2024-001 达到「设计评审完成」里程碑
-  → 触发智能体 auto-execute
-  → system prompt 指示 AI 自动查询预算执行情况
-  → AI 调 budget_query → 获取预算数据
-  → 输出预算执行报告
-  → 发送到企业微信群（调用企业微信 API）
-```
+- 每次保存都会留下历史版本，可在「版本历史」页签查看和恢复。
+- 验证：保存后可在右侧 AI 助手让模型用一组真实参数试跑；成功与失败都记录在「日志」页签（含耗时、错误信息）。
 
----
+### 仅管理员执行与敏感操作确认
 
-### 场景 4：页面菜单/报表集成
+接口涉及删除、修改、发布等敏感操作时，可开启两个保护开关：
 
-> **入口：** 在项目中嵌入「预算查询」按钮
+| 开关 | 字段 | 作用 |
+|---|---|---|
+| 仅管理员执行 | `requireAdmin` | 仅公司管理员可调用 |
+| 执行前确认 | `confirmRequired` | 执行前弹确认卡片让用户确认 |
 
-**配置方式：** 通过系统的菜单权限配置，将 AI 对话预填充特定 prompt
+- `requireAdmin`：非管理员调用直接报错「不是公司管理员，不能执行此操作」。
+- `confirmRequired` 配套字段：`confirmTitle` 标题（可带参数占位，如 `确认删除合同【{name}】`）、`confirmContent` 操作对象 + 后果 + 风险、`confirmType` 严重级别 `info` / `warn` / `danger`。
 
-```
-项目经理在项目详情页中点击「AI 预算分析」
-  → 前端调用 AI 对话接口，预填充：
-    "请分析当前项目【P2024-001】的预算执行情况"
-  → AI 自动调 et.custom.budget_query
-  → 结果直接展示在项目页面的侧边栏
-```
+- 当前配置表单没有这两个开关的字段，用 AI 对话设置即可，例如：「把订单删除接口设为仅管理员可执行，并在执行前二次确认：标题…，内容…，级别 danger」——AI 会调用 `custom.api.save` 写入这些字段。
+- 设置后可继续用 AI 修改或关闭；改动会记录在「配置变更」审计里，可核对 `confirmRequired`、`confirmTitle`、`confirmContent`、`confirmType`、`requireAdmin` 的变更。
 
----
+## 六、排障
 
-## 五、API 调用时的 URL 拼装规则
-
-### 5.1 外部 API（projectId > 0）
-
-```
-项目 baseUrl:    https://api.example.com:8443
-API 相对路径:    /sap/bpc/project/{projectCode}/budget
-路径变量替换:    projectCode = P2024-001
-完整请求 URL:    https://api.example.com:8443/sap/bpc/project/P2024-001/budget
-
-请求头合并:
-  项目公共头:     {"Content-Type":"application/json"}
-  API 自定义头:   {"X-Source-System":"EASYTRAK"}
-  合并结果:       {"Content-Type":"application/json","X-Source-System":"EASYTRAK"}
-
-认证传递:
-  auth_type=basic → Headers 自动追加 Authorization: Basic xxx
-```
-
-### 5.2 内部 API（projectId = 0）
-
-```
-URL = /api/xxx → 指向本系统内部接口
-→ 不走外部 HTTP，由当前系统处理
-→ 用于注册项目中需要的、但无 @AiApiFunction 注解的内部接口
-```
-
----
-
-## 六、权限与状态管理
-
-| 操作 | 权限 | 说明 |
-|------|------|------|
-| 查看项目/API 列表 | 登录用户 | 仅展示本公司数据 |
-| 创建/编辑项目 | 管理员 | 需要 `AdminAccessCheckAdapter` |
-| 创建/编辑 API | 管理员 | |
-| 发布项目 | 管理员 | 发布后项目下的 API 才对 AI 可见 |
-| 发布 API/批量发布 | 管理员 | API 被注册到能力注册表 |
-| 禁用 | 管理员 | AI 搜索不到禁用的 API |
-| AI 对话中调用 | 登录用户 | 由 `execute_api_request` 工具代理调用 |
-
-**状态流转：**
-
-```
-草稿 (0) ──发布──→ 已发布 (1) ──禁用──→ 已禁用 (-1)
-                ↑                      │
-                └─────── 启用 ──────────┘
-```
-
----
-
-## 七、API 注册与刷新链路
-
-```
-用户发布 API → status = 1
-  → CustomApiBiz.publish()
-  → 触发 CapabilityRegistryRefreshEvent
-  → CustomHttpApiRegistry.refresh()
-     → 扫描 ai_custom_api 表，过滤已发布 + 所属项目已发布的
-     → 为每条记录构建 AiApiDefinition + AiApiDetail
-     → 注册到 ApiRegisterProviderManager
-       apiCode 格式: {prefix}.custom.{code}
-       如: et.custom.budget_query
-  → 搜索索引重建
-  → AI 可搜索到
-```
-
----
-
-## 八、自定义 API 在能力体系中的位置
-
-```
-能力注册中心（ApiRegisterProviderManager）
-  ├── ToolCapabilityRegistry         ← @Tool 本地工具
-  ├── AgentCapabilityRegistry        ← 声明式智能体
-  ├── McpClientCapabilityRegistry    ← MCP 服务器工具
-  ├── CustomHttpApiRegistry          ← ← 自定义 API（本文）
-  └── HttpApiRegistry                ← 系统内部 HTTP API
-```
-
-自定义 API 与系统内置 API 在 AI 视角**完全一致**——统一通过 `search_apis_by_intent` 搜索、`execute_api_request` 调用，AI 不需要区分是内置还是自定义。
+| 现象 | 处理 |
+|---|---|
+| AI 搜不到 / 调不到 | 确认接口已发布、所属项目未停用 |
+| 404 | 检查项目地址与请求路径拼接是否正确 |
+| 401 / 403 | 检查请求头凭据；外部接口不自动带系统登录态 |
+| 调本系统接口报未登录 | 地址误写完整 `http(s)://` 会被当外部请求，改相对路径 |
+| 路径参数没替换 | 检查 `{参数名}` 与路径参数表名称是否一致 |
+| 参数校验报错 | 核对参数子表的名称、类型、是否必填 |
