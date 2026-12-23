@@ -312,7 +312,7 @@ Cache-Control: no-store
 </tr>
 <tr>
 <td><code>McpOAuthStore</code></td>
-<td>进程内存储（Caffeine）：client / code / refresh token</td>
+<td>授权数据存储：落库 <code>ai_mcp_oauth</code>（DCR client / 授权码 / refresh token），多节点共享</td>
 </tr>
 <tr>
 <td><code>McpUserInterceptor</code></td>
@@ -376,43 +376,51 @@ Cache-Control: no-store
 <h3 id="54">5.4 密钥</h3>
 <p>签名密钥解析顺序：</p>
 <ol>
-<li>配置 <code>ai.mcp.oauth.signing-secret</code>；</li>
-<li>数据目录 <code>{dataRoot}/mcp-oauth/signing-secret</code>：首次启动生成并持久化，重启不失效。</li>
+<li>配置 <code>ai.mcp.oauth.signing-secret</code>（最高优先级；强制统一或轮换密钥时用）；</li>
+<li>数据库共享密钥：<code>ai_runtime_state</code>（<code>state_type=MCP_OAUTH_SIGNING_SECRET</code>，键 <code>mcp-oauth-signing:{ai.config.name}</code>）。首次使用时生成并落库，各节点、各次重启读同一个值；多节点并发首次启动只有一份生效；</li>
+<li>升级兼容：数据目录 <code>{dataRoot}/mcp-oauth/signing-secret</code> 存在旧密钥时导入库并沿用，已签发的 access token 仍可验签；</li>
+<li>数据库不可用时退回数据目录文件 / 进程内临时密钥（仅作降级兜底，此时多节点间可能验签不一致）。</li>
 </ol>
+<p>因此连接同一数据库的多节点部署<strong>不需要</strong>显式配置 <code>signing-secret</code>；配置它只用于强制指定统一值或轮换密钥（轮换后旧 access token 至多 1 小时内失效，客户端会自动用 refresh token 换新）。</p>
 <p>不足 32 字节的值会做 SHA-256 派生（HMAC256 要求 32 字节，但不该因为配短了启动失败）。</p>
 <h3 id="55">5.5 存储与生命周期</h3>
-<p>当前为进程内缓存，不建表：</p>
+<p>授权数据落库 <code>ai_mcp_oauth</code>（全局 schema，<code>oauth_kind</code> 区分类型；company_id 只记录归属、不参与查询）。多节点共享同一数据库，因此 authorize / token / refresh 请求可以落到任意实例，<strong>无需会话粘性</strong>：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>数据</th>
-<th>位置</th>
+<th><code>oauth_kind</code></th>
 <th>有效期</th>
-<th>重启后</th>
+<th>重启 / 跨节点</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>client（DCR）</td>
-<td>Caffeine</td>
-<td>30 天</td>
-<td>丢失，客户端下次连接会重新注册</td>
+<td><code>CLIENT</code></td>
+<td>长期（不过期，清理任务不删）</td>
+<td>保留，客户端无需重新注册</td>
 </tr>
 <tr>
 <td>授权码</td>
-<td>Caffeine</td>
+<td><code>CODE</code></td>
 <td>5 分钟、单次</td>
-<td>丢失（5 分钟内也可能被重启清掉）</td>
+<td>保留，任意节点可兑换</td>
 </tr>
 <tr>
 <td>refresh token</td>
-<td>Caffeine</td>
-<td>30 天</td>
-<td><strong>丢失，用户需重新授权</strong></td>
+<td><code>TOKEN</code></td>
+<td>30 天、轮换</td>
+<td>保留，重启或换节点仍可刷新</td>
 </tr>
 </tbody>
 </table></div>
-<p>授权码的消费是原子操作（<code>computeIfPresent</code>），并发下同一码只能换一次 token。</p>
+<ul>
+<li>授权码消费为数据库原子更新（<code>used 0→1</code> 的 CAS），多节点并发兑换同一授权码只有一次成功；PKCE 与参数校验在消费之前完成，verifier 写错不会把码烧掉；</li>
+<li>refresh token 轮换同样用 <code>revoked 0→1</code> 的 CAS，两个节点并发刷新只有一个成功，旧 token 立即失效；</li>
+<li>过期记录由每日定时任务清理（分布式锁保证多节点只跑一次）；<code>CLIENT</code> 永久保留；</li>
+<li>多节点部署前提：各节点连同一个数据库（企业版多节点本身满足）；各节点对外基地址（<code>iss</code>/<code>aud</code>）须一致；节点间时钟偏差过大会导致 JWT 提前或延后过期。</li>
+</ul>
 <h3 id="56-pkce">5.6 PKCE</h3>
 <ul>
 <li>只支持 <code>S256</code>；</li>
@@ -421,6 +429,7 @@ Cache-Control: no-store
 </ul>
 <h3 id="57-refresh-token">5.7 refresh token 轮换</h3>
 <p>刷新时先吊销旧 token 再签发新 token。旧 token 再用返回 <code>invalid_grant</code>；若检测到已吊销 token 被重用，调用方可中断该客户端链（当前实现只返回错误，不做链式吊销）。</p>
+<p>吊销是数据库原子条件更新（<code>revoked 0→1</code>），两个节点并发刷新同一个 refresh token 时只有一个能成功签发新 token。</p>
 <h3 id="58">5.8 安全措施汇总</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -475,7 +484,7 @@ Cache-Control: no-store
 <div class="codehilite"><pre><span></span><code><span class="nt">ai</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">mcp</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">oauth</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">signing-secret</span><span class="p">:</span><span class="w"> </span><span class="s">''</span><span class="w">     </span><span class="c1"># 多实例必须显式配置且各实例一致；留空则自动生成并持久化</span>
+<span class="w">      </span><span class="nt">signing-secret</span><span class="p">:</span><span class="w"> </span><span class="s">''</span><span class="w">     </span><span class="c1"># 留空即可：多节点通过数据库共享签名密钥；显式配置时各节点须一致；用于强制统一或轮换</span>
 <span class="w">      </span><span class="nt">login-redirect</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">  </span><span class="c1"># 未登录访问授权页时 302 到前端登录并回跳（需前端配合，见 6.1）</span>
 </code></pre></div>
 
@@ -516,13 +525,13 @@ Cache-Control: no-store
 </ul>
 <h2 id="7">7. 限制与已知问题</h2>
 <ol>
-<li><strong>内存存储</strong>：服务重启后 refresh token 失效，所有客户端需要重新授权。若不可接受，把 <code>McpOAuthStore</code> 换成共享存储实现即可，对外方法签名不变。</li>
-<li><strong>多实例部署</strong>：授权码与 refresh token 不共享，authorize 与 token 请求必须落到同一实例；签名密钥必须显式配置一致。</li>
+<li><strong>多节点依赖共享数据库</strong>：授权数据落 <code>ai_mcp_oauth</code>、签名密钥落 <code>ai_runtime_state</code>，多节点须连同一数据库；数据库不可用时降级为单节点文件/进程内存储，此时重启失效且节点间不共享（独立版单机 SQLite 不存在该问题）。</li>
+<li><strong>DCR 注册限流按实例计数</strong>：每 IP 每分钟 10 次为单实例内存计数，多节点部署下实际阈值随节点数放宽；异常刷注册时才需关注。</li>
 <li><strong>RFC 8414 路径形式</strong>：issuer 带 contextPath（<code>/pm</code>）时，规范中的 path-insertion 地址是
    <code>https://host/.well-known/oauth-authorization-server/pm</code>，当前只在 <code>.../pm/.well-known/oauth-authorization-server</code> 提供。
    如果客户端的发现实现只认前一种，需要在网关层把该路径转发进来。</li>
 <li><strong>scope 不参与工具过滤</strong>：目前所有已授权用户看到全部工具。需要按用户/部门限制工具时，在 <code>tools/list</code> 按 scope 过滤。</li>
-<li><strong>无客户端认证</strong>：public client + PKCE，适用于原生/桌面客户端。若客户是服务端对服务端调用，后续可增加 <code>client_credentials</code>。</li>
+<li><strong>无客户端认证</strong>：public client + PKCE，适用于原生/桌面客户端；服务端到服务端调用如需应用级凭据，可增加 <code>client_credentials</code>。</li>
 </ol>
 <h2 id="8">8. 排障</h2>
 <div class="table-wrap"><table>
@@ -547,7 +556,7 @@ Cache-Control: no-store
 </tr>
 <tr>
 <td><code>invalid_grant: 授权码无效或已过期</code></td>
-<td>超过 5 分钟、已被使用、或服务重启</td>
+<td>超过 5 分钟或已被使用（含多节点并发兑换）</td>
 </tr>
 <tr>
 <td><code>invalid_grant: PKCE 校验失败</code></td>
@@ -563,7 +572,7 @@ Cache-Control: no-store
 </tr>
 <tr>
 <td>多实例 A 签发、B 验签失败</td>
-<td><code>ai.mcp.oauth.signing-secret</code> 未统一配置</td>
+<td>检查各节点是否连同一数据库、<code>ai.config.name</code> 是否一致（共享密钥按此区分）；若显式配置了 <code>ai.mcp.oauth.signing-secret</code> 须各节点一致；再检查各节点对外基地址推导的 <code>iss</code>/<code>aud</code> 是否一致（反向代理需透传 <code>Host</code> / <code>X-Forwarded-*</code>）</td>
 </tr>
 </tbody>
 </table></div>
@@ -640,8 +649,8 @@ Cache-Control: no-store
 <p>该路径已加入平台登录白名单（<code>GlobalInterceptor</code>），安全边界由一次性 state（10 分钟）保证。</p>
 <h3 id="104-token">10.4 token 存储</h3>
 <ul>
-<li>用户级 token：<code>{dataRoot}/mcp-oauth-tokens/{companyId}.json</code>，按 <code>serverName + userId</code> 存；</li>
-<li>内存 Caffeine 缓存，写操作只标脏，<strong>每 2 秒合并落盘</strong>（原子写），避免并发互覆盖；</li>
+<li>用户级 token 落库 <code>ai_mcp_oauth</code>（<code>oauth_kind=USER_TOKEN</code>，键 <code>companyId:serverName:userId</code>，单条 upsert），多节点共享，并发保存不同用户不会互相覆盖；</li>
+<li>授权 state 跨节点：先查本节点内存，未命中再读 Redis（可用时，TTL 自动过期）或 <code>ai_runtime_state</code> 兜底；因此外部 AS 回调可以落到任意节点（Redis 与数据库都不可用时退化为单节点生效）；</li>
 <li>access token 过期前 60 秒自动用 refresh token 刷新；401 时强制刷新一次，失败转为重新授权引导。</li>
 </ul>
 <h3 id="105">10.5 已知限制</h3>
