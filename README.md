@@ -61,7 +61,7 @@
     <td align="center"><img src="assets/screens/tools.webp" alt="工具矩阵"><br><sub>工具矩阵</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="assets/screens/sub-agent.webp" alt="子智能体"><br><sub>子智能体</sub></td>
+    <td align="center"><img src="assets/screens/sub-agent-agents.webp" alt="AI 智能体"><br><sub>AI 智能体</sub></td>
     <td align="center"><img src="assets/screens/confirm-card.webp" alt="确认卡片"><br><sub>确认卡片</sub></td>
   </tr>
   <tr>
