@@ -322,6 +322,139 @@
     }
   }
 
+  // 操作实录视频切换与播放控制
+  var demoTabs = Array.prototype.slice.call(document.querySelectorAll(".demo-tab"));
+  var demoVideos = Array.prototype.slice.call(document.querySelectorAll(".demo-video"));
+  var demoCaps = Array.prototype.slice.call(document.querySelectorAll(".demo-cap"));
+  var demoScreens = document.getElementById("demoScreens");
+  var demoStage = document.querySelector(".demo-stage");
+  if (demoTabs.length && demoVideos.length && demoScreens) {
+    var demoIndex = 0;
+    var demoInView = false;
+    var demoUserPaused = false;
+
+    var demoSetPaused = function (paused) {
+      demoScreens.classList.toggle("is-paused", paused);
+    };
+
+    var demoTryPlay = function (video) {
+      var attempt = video.play();
+      if (attempt && typeof attempt.catch === "function") {
+        attempt.catch(function () {});
+      }
+    };
+
+    var pauseDemos = function () {
+      demoVideos.forEach(function (video) {
+        video.pause();
+      });
+    };
+
+    var playActiveDemo = function () {
+      if (!demoInView || demoUserPaused || reduceMotion || document.hidden) {
+        return;
+      }
+      var video = demoVideos[demoIndex];
+      if (video) {
+        demoTryPlay(video);
+      }
+    };
+
+    var renderDemo = function (index, resetVideo) {
+      demoIndex = index;
+      var key = demoTabs[index].getAttribute("data-demo");
+      demoTabs.forEach(function (tab, i) {
+        var active = i === index;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      demoVideos.forEach(function (video) {
+        var active = video.getAttribute("data-demo") === key;
+        video.classList.toggle("active", active);
+        if (!active) {
+          video.pause();
+          try {
+            video.currentTime = 0;
+          } catch (err) {
+            /* 元数据尚未加载时忽略 */
+          }
+        } else if (resetVideo) {
+          try {
+            video.currentTime = 0;
+          } catch (err) {
+            /* 元数据尚未加载时忽略 */
+          }
+        }
+      });
+      demoCaps.forEach(function (cap) {
+        cap.classList.toggle("active", cap.getAttribute("data-demo") === key);
+      });
+      demoUserPaused = false;
+      demoSetPaused(false);
+      playActiveDemo();
+    };
+
+    demoTabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () {
+        renderDemo(i, true);
+      });
+      tab.addEventListener("keydown", function (event) {
+        var next = null;
+        if (event.key === "ArrowRight") {
+          next = (i + 1) % demoTabs.length;
+        } else if (event.key === "ArrowLeft") {
+          next = (i - 1 + demoTabs.length) % demoTabs.length;
+        }
+        if (next !== null) {
+          event.preventDefault();
+          demoTabs[next].focus();
+          renderDemo(next, true);
+        }
+      });
+    });
+
+    demoScreens.addEventListener("click", function () {
+      var video = demoVideos[demoIndex];
+      if (!video) {
+        return;
+      }
+      if (video.paused) {
+        demoUserPaused = false;
+        demoSetPaused(false);
+        demoTryPlay(video);
+      } else {
+        demoUserPaused = true;
+        video.pause();
+        demoSetPaused(true);
+      }
+    });
+
+    if ("IntersectionObserver" in window) {
+      var demoObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          demoInView = entry.isIntersecting;
+          if (demoInView) {
+            playActiveDemo();
+          } else {
+            pauseDemos();
+          }
+        });
+      }, { threshold: 0.35 });
+      demoObserver.observe(demoStage || demoScreens);
+    } else {
+      demoInView = true;
+      playActiveDemo();
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        pauseDemos();
+      } else {
+        playActiveDemo();
+      }
+    });
+  }
+
   // 卡片聚光跟随
   var spotlightCards = document.querySelectorAll(".about-card");
   Array.prototype.forEach.call(spotlightCards, function (card) {

@@ -10,7 +10,7 @@
   <meta property="og:description" content="来自易趋 EasyTrack 的个人独立版 AI 智能体工作台。一个原生可执行文件，灵犀一点，想法直接落地。">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261223n">
+  <link rel="stylesheet" href="styles.css?v=20261224a">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -37,6 +37,7 @@
       <nav class="site-nav" id="siteNav" aria-label="主导航">
         <a href="#features">特性</a>
         <a href="#screens">界面实录</a>
+        <a href="#demos">操作实录</a>
         <a href="#engine">引擎架构</a>
         <a href="#download">下载</a>
         <a href="#verify">校验</a>
@@ -218,7 +219,52 @@
       </div>
     </section>
 
-    <section class="section section-alt engine-section" id="engine">
+    <section class="section section-alt" id="demos">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Demos · 操作实录</p>
+          <h2>不是概念图，是真实执行过程</h2>
+          <p>以下视频录制自真实运行的易趋灵犀界面（测试数据、倍速剪辑）：从输入一句需求，到检索能力、调用数据、交付结果，完整呈现一次任务的执行过程。</p>
+        </div>
+
+        <div class="demos reveal">
+          <div class="demo-tabs" role="tablist" aria-label="操作实录切换">
+            <button class="demo-tab active" role="tab" aria-selected="true" data-demo="report">01 项目进度分析</button>
+            <button class="demo-tab" role="tab" aria-selected="false" data-demo="todo">02 待办与逾期整理</button>
+            <button class="demo-tab" role="tab" aria-selected="false" data-demo="gantt">03 甘特图与延期风险</button>
+            <button class="demo-tab" role="tab" aria-selected="false" data-demo="ppt">04 生成周会 PPT</button>
+          </div>
+          <figure class="demo-stage">
+            <div class="demo-frame">
+              <div class="shot-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="shot-url">127.0.0.1:8000/pm</span><span class="demo-badge">真实录屏 · 倍速播放</span></div>
+              <div class="demo-screens" id="demoScreens">
+                <video class="demo-video active" data-demo="report" muted loop playsinline preload="metadata" poster="assets/demos/demo-report.webp" width="1440" height="900" aria-label="项目进度分析操作实录">
+                  <source src="assets/demos/demo-report.mp4" type="video/mp4">
+                </video>
+                <video class="demo-video" data-demo="todo" muted loop playsinline preload="metadata" poster="assets/demos/demo-todo.webp" width="1440" height="900" aria-label="待办与逾期整理操作实录">
+                  <source src="assets/demos/demo-todo.mp4" type="video/mp4">
+                </video>
+                <video class="demo-video" data-demo="gantt" muted loop playsinline preload="metadata" poster="assets/demos/demo-gantt.webp" width="1440" height="900" aria-label="甘特图与延期风险操作实录">
+                  <source src="assets/demos/demo-gantt.mp4" type="video/mp4">
+                </video>
+                <video class="demo-video" data-demo="ppt" muted loop playsinline preload="metadata" poster="assets/demos/demo-ppt.webp" width="1440" height="900" aria-label="生成周会 PPT 操作实录">
+                  <source src="assets/demos/demo-ppt.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <figcaption class="demo-caption" aria-live="polite">
+              <p class="demo-cap active" data-demo="report"><b>项目进度分析</b><span class="demo-meta">12 秒 · 4× 倍速</span>「汇总本月我负责的项目进度，标出有风险的项目，并给出下周建议」—— AI 自动检索能力并批量调用 30 个接口，6 轮推理后汇总进度、标出风险项与下周建议。</p>
+              <p class="demo-cap" data-demo="todo"><b>待办与逾期整理</b><span class="demo-meta">18 秒 · 4× 倍速</span>「查询今日待办和逾期未完成的任务，按优先级整理，并提醒哪些需要今天处理」—— 拉取 602 条逾期任务，按紧急度分级，给出今日必办清单与批量处理建议。</p>
+              <p class="demo-cap" data-demo="gantt"><b>甘特图与延期风险</b><span class="demo-meta">11 秒 · 5× 倍速</span>「把项目各阶段的计划和当前实际进度画成一张 Mermaid 甘特图，并简要说明延期风险」—— 读取阶段计划与实际进度，直接渲染甘特图与各阶段明细。</p>
+              <p class="demo-cap" data-demo="ppt"><b>生成周会 PPT</b><span class="demo-meta">48 秒 · 5× 倍速</span>「以项目最新进度生成一份项目周会 PPT，包含总体进展、风险与下周计划」—— 生成 .pptx 并存入 AI 文件，点击即可在文件视图中在线预览幻灯片。</p>
+            </figcaption>
+          </figure>
+          <p class="demo-hint">点击画面可暂停 / 继续播放；切换到其他标签查看不同场景。完整尺寸视频与 GIF 见仓库 <code>assets/demos/</code>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section engine-section" id="engine">
       <div class="container">
         <div class="section-head reveal">
           <p class="kicker">Engine · 引擎架构</p>
@@ -515,7 +561,7 @@
       </div>
     </section>
 
-    <section class="section" id="download">
+    <section class="section section-alt" id="download">
       <div class="container">
         <div class="section-head reveal">
           <p class="kicker">Download · 下载安装</p>
@@ -561,7 +607,7 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="verify">
+    <section class="section" id="verify">
       <div class="container narrow">
         <div class="section-head reveal">
           <p class="kicker">Verify · 发布校验</p>
@@ -587,7 +633,7 @@ sha256sum -c SHA256SUMS.txt</code></pre>
       </div>
     </section>
 
-    <section class="section daily-section" id="daily">
+    <section class="section section-alt daily-section" id="daily">
       <div class="container">
         <div class="section-head reveal">
           <p class="kicker">Daily · 每日灵犀</p>
@@ -632,7 +678,7 @@ sha256sum -c SHA256SUMS.txt</code></pre>
       </div>
     </section>
 
-    <section class="section section-alt" id="about">
+    <section class="section" id="about">
       <div class="container">
         <div class="section-head reveal">
           <p class="kicker">About · 关于易趋</p>
@@ -691,7 +737,7 @@ sha256sum -c SHA256SUMS.txt</code></pre>
       </div>
     </section>
 
-    <section class="section" id="faq">
+    <section class="section section-alt" id="faq">
       <div class="container narrow">
         <div class="section-head reveal">
           <p class="kicker">FAQ · 常见问题</p>
@@ -763,6 +809,7 @@ sha256sum -c SHA256SUMS.txt</code></pre>
         <a href="#about">关于易趋</a>
         <a href="#features">产品特性</a>
         <a href="#screens">界面实录</a>
+        <a href="#demos">操作实录</a>
         <a href="#engine">引擎架构</a>
         <a href="docs/index.html">文档中心</a>
       </div>
@@ -786,6 +833,6 @@ sha256sum -c SHA256SUMS.txt</code></pre>
     </div>
   </footer>
 
-  <script src="app.js" defer></script>
+  <script src="app.js?v=20261224a" defer></script>
 </body>
 </html>

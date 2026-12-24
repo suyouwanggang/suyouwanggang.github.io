@@ -29,6 +29,7 @@
 
 - [核心亮点](#核心亮点)
 - [界面实录](#界面实录)
+- [操作实录](#操作实录)
 - [易趋 EasyTrack、et-ai 与易趋灵犀](#易趋-easytracket-ai-与易趋灵犀)
 - [七类能力形态](#七类能力形态)
 - [一次请求如何被处理](#一次请求如何被处理)
@@ -74,6 +75,25 @@
 </table>
 
 更多界面与每个特性的完整介绍见推广站「界面实录」「特性」与文档中心。
+
+## 操作实录
+
+以下视频录制自真实运行的易趋灵犀界面（测试数据，4–5 倍速剪辑），完整呈现从输入一句需求到交付结果的过程：
+
+![项目进度分析：一句话汇总本月负责的项目进度，标出风险并给出下周建议](assets/demos/demo-report.gif)
+
+<table>
+  <tr>
+    <td align="center"><a href="assets/demos/demo-report.mp4"><img src="assets/demos/demo-report.webp" alt="项目进度分析操作实录"></a><br><sub>项目进度分析 · 12 秒（MP4）</sub></td>
+    <td align="center"><a href="assets/demos/demo-todo.mp4"><img src="assets/demos/demo-todo.webp" alt="待办与逾期整理操作实录"></a><br><sub>待办与逾期整理 · 18 秒（MP4）</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="assets/demos/demo-gantt.mp4"><img src="assets/demos/demo-gantt.webp" alt="甘特图与延期风险操作实录"></a><br><sub>甘特图与延期风险 · 11 秒（MP4）</sub></td>
+    <td align="center"><a href="assets/demos/demo-ppt.mp4"><img src="assets/demos/demo-ppt.webp" alt="生成周会 PPT 操作实录"></a><br><sub>生成周会 PPT · 48 秒（MP4）</sub></td>
+  </tr>
+</table>
+
+也可以在推广站 [操作实录](https://suyouwanggang.github.io/#demos) 中在线观看全部视频。
 
 ## 易趋 EasyTrack、et-ai 与易趋灵犀
 
