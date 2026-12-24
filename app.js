@@ -471,6 +471,8 @@
     var dailyEls = {
       date: document.getElementById("dailyDate"),
       day: document.getElementById("dailyDay"),
+      media: document.getElementById("dailyMedia"),
+      gif: document.getElementById("dailyGif"),
       cat: document.getElementById("dailyCat"),
       tag: document.getElementById("dailyTag"),
       title: document.getElementById("dailyTitle"),
@@ -554,6 +556,17 @@
           dailyEls.tag.hidden = !item.tag;
           dailyEls.title.textContent = item.title || "";
           dailyEls.summary.textContent = item.summary || "";
+
+          if (dailyEls.media && dailyEls.gif) {
+            var gifSrc = item.gif || "";
+            dailyEls.media.hidden = !gifSrc;
+            if (gifSrc) {
+              if (dailyEls.gif.getAttribute("src") !== gifSrc) {
+                dailyEls.gif.setAttribute("src", gifSrc);
+              }
+              dailyEls.gif.setAttribute("alt", (item.title || "今日特性") + " 界面动图");
+            }
+          }
 
           dailyEls.link.setAttribute("href", item.link || "#engine");
           dailyEls.link.textContent = (item.linkText || "查看详情") + " ↗";

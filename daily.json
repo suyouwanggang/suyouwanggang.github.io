@@ -5,6 +5,7 @@
   "items": [
     {
       "id": "tool-annotation",
+      "gif": "assets/daily/tool-annotation.gif",
       "category": "Tool",
       "tag": "开发扩展",
       "title": "用 @Tool 把一个动作注册成工具",
@@ -17,6 +18,7 @@
     },
     {
       "id": "skill-flow",
+      "gif": "assets/daily/skill-flow.gif",
       "category": "Skill",
       "tag": "流程复用",
       "title": "把多步流程沉淀成一个 Skill",
@@ -29,6 +31,7 @@
     },
     {
       "id": "script-api",
+      "gif": "assets/daily/script-api.gif",
       "category": "脚本",
       "tag": "脚本型 API",
       "title": "把脚本封装成可检索的 API",
@@ -41,6 +44,7 @@
     },
     {
       "id": "api-reuse",
+      "gif": "assets/daily/api-reuse.gif",
       "category": "API",
       "tag": "一次封装多处复用",
       "title": "一个 apiCode，对话和外部系统共用",
@@ -53,6 +57,7 @@
     },
     {
       "id": "mcp-client",
+      "gif": "assets/daily/mcp-client.gif",
       "category": "MCP",
       "tag": "接入外部工具",
       "title": "把外部 MCP 服务器的工具接进来",
@@ -65,6 +70,7 @@
     },
     {
       "id": "a2a-client",
+      "gif": "assets/daily/a2a-client.gif",
       "category": "A2A",
       "tag": "远程智能体",
       "title": "把任务委派给远程 A2A 智能体",
@@ -77,6 +83,7 @@
     },
     {
       "id": "confirm-card",
+      "gif": "assets/daily/confirm-card.gif",
       "category": "确认",
       "tag": "先确认再执行",
       "title": "有副作用的动作，先发一张确认卡片",
@@ -89,6 +96,7 @@
     },
     {
       "id": "schedule-task",
+      "gif": "assets/daily/schedule-task.gif",
       "category": "定时任务",
       "tag": "按周期自动跑",
       "title": "让重复工作按周期自动执行",
@@ -101,6 +109,7 @@
     },
     {
       "id": "monitor",
+      "gif": "assets/daily/monitor.gif",
       "category": "监控",
       "tag": "运行结果看得见",
       "title": "请求、Token、成本与能力总数，一屏看清",
@@ -113,6 +122,7 @@
     },
     {
       "id": "local-data",
+      "gif": "assets/daily/local-data.gif",
       "category": "本地优先",
       "tag": "数据在自己电脑",
       "title": "SQLite 与数据目录，备份迁移都看得见",
@@ -125,6 +135,7 @@
     },
     {
       "id": "byok",
+      "gif": "assets/daily/byok.gif",
       "category": "模型接入",
       "tag": "自备 API Key",
       "title": "模型自由接入，不绑供应商",
@@ -137,6 +148,7 @@
     },
     {
       "id": "sub-agent",
+      "gif": "assets/daily/sub-agent.gif",
       "category": "Agent",
       "tag": "复杂任务拆解",
       "title": "把复杂任务拆给子 Agent",
@@ -149,6 +161,7 @@
     },
     {
       "id": "single-binary",
+      "gif": "assets/daily/single-binary.gif",
       "category": "交付",
       "tag": "单文件运行",
       "title": "一个原生可执行文件，解压就能启动",
@@ -161,6 +174,7 @@
     },
     {
       "id": "gpg-verify",
+      "gif": "assets/daily/gpg-verify.gif",
       "category": "安全",
       "tag": "先验签再安装",
       "title": "下载前先校验 SHA-256 与 GPG 签名",
